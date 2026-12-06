@@ -107,6 +107,11 @@ def test_server_api_version(indigo: IndigoMock):
 
 Before and after each test that uses this fixture, the mock is reset: ids, devices and server state are cleared, `indigo.activePlugin` goes back to its default, and `indigo.server.apiVersion` is set from the [`indigo_api_version` mark](#indigo_api_version-mark) or [fixture](#indigo_api_version). If a test changes `indigo` state without requesting the fixture, the change leaks until the next test that requests it. Request `indigo` in any test that changes Indigo state.
 
+#### Enumerations
+Indigo's enumerations, such as `indigo.kHvacMode` and `indigo.kStateImageSel`, are available from `import indigo` as soon as pytest-indigo loads, so plugins can use them in module-level constants. Each member is an `int` subclass that prints like Indigo's: `str(indigo.kHvacMode.Cool)` is `"Cool"` and `repr()` is `indigo.kHvacMode.Cool`.
+
+Indigo doesn't document the numbers behind its enumerations, so members are numbered from 0 in the order of the Indigo stubs. Compare members to each other (`mode == indigo.kHvacMode.Cool`), not to numbers.
+
 ### `indigo_api_version`
 The Indigo Server plugin API version reported by `indigo.server.apiVersion`. Defaults to the [`indigo_api_version`](#configuration) ini option, which is `"3"` unless you configure it.
 

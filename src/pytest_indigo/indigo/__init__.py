@@ -1,12 +1,34 @@
 from .base import ElemKey as ElemKey
 from .collections import Dict as Dict
 from .collections import List as List
+from .enums import kAcctCommResult as kAcctCommResult
+from .enums import kAllDeviceSel as kAllDeviceSel
+from .enums import kDateType as kDateType
+from .enums import kDeprecatedTypeId as kDeprecatedTypeId
+from .enums import kDeviceAction as kDeviceAction
+from .enums import kDeviceSourceType as kDeviceSourceType
+from .enums import kDimmerRelayAction as kDimmerRelayAction
+from .enums import kElemTypeId as kElemTypeId
+from .enums import kEmailFilter as kEmailFilter
+from .enums import kFanMode as kFanMode
+from .enums import kHvacMode as kHvacMode
+from .enums import kInsteonCmd as kInsteonCmd
+from .enums import kInterface as kInterface
+from .enums import kLicenseStatus as kLicenseStatus
+from .enums import kProgressDescType as kProgressDescType
+from .enums import kProtocol as kProtocol
+from .enums import kSensorAction as kSensorAction
+from .enums import kSpeedControlAction as kSpeedControlAction
+from .enums import kSprinklerAction as kSprinklerAction
+from .enums import kStateChange as kStateChange
+from .enums import kStateImageSel as kStateImageSel
+from .enums import kSubAtomicTypeId as kSubAtomicTypeId
+from .enums import kThermostatAction as kThermostatAction
+from .enums import kTimeType as kTimeType
+from .enums import kTriggerKeyType as kTriggerKeyType
+from .enums import kUniversalAction as kUniversalAction
+from .enums import kVarChange as kVarChange
+from .enums import kX10AvButton as kX10AvButton
+from .enums import kX10Cmd as kX10Cmd
 from .plugin_base import IndigoLogger as IndigoLogger
 from .plugin_base import PluginBase as PluginBase
-
-
-class kProtocol(int):
-    Insteon: "kProtocol"
-    X10 = 1
-    ZWave = 2
-    Plugin = 3
