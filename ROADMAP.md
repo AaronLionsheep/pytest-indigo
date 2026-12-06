@@ -274,7 +274,10 @@ def test_version_menu_follows_plugin(plugin, config_ui):
     dialog = config_ui.action("updateToVersion")
 
     dialog.set("plugin", "com.example.weather")  # runs the field's CallbackMethod
-    assert dialog.list_items("version") == [("1.3.0", "1.3.0"), ("1.2.0", "1.2.0 (installed)")]
+    assert dialog.list_items("version") == [
+        ("1.3.0", "1.3.0"),
+        ("1.2.0", "1.2.0 (installed)"),
+    ]
 
     dialog.set("version", "1.3.0")
     dialog.save()  # validate, then closed...ConfigUi; raises with the errors if validation fails
@@ -314,7 +317,9 @@ Plugins serve pages and JSON at `/message/<plugin id>/<action id>/`. The web ser
 
 ```python
 def test_post_without_csrf_token_rejected(plugin, http_request):
-    reply = http_request("POST", "/message/com.example.updater/api/install", json={"plugin": "x"})
+    reply = http_request(
+        "POST", "/message/com.example.updater/api/install", json={"plugin": "x"}
+    )
 
     assert reply.status == 403
 ```
@@ -325,14 +330,20 @@ Before building it, confirm exactly what goes into `action.props` and what the r
 Tests need to say "this trigger ran, with these parameters, this many times" without patching `indigo.trigger.execute`. Every `indigo.trigger.execute` and `indigo.actionGroup.execute` call is recorded with the element's id and the call's arguments (`ignoreConditions` for triggers, `event_data` for action groups). The record belongs to pytest-indigo, so the plugin can't see it.
 
 ```python
-def test_button_press_fires_trigger(plugin, create_device, create_trigger, executed_triggers):
+def test_button_press_fires_trigger(
+    plugin, create_device, create_trigger, executed_triggers
+):
     dev = create_device("shellyBluButton1")
-    single = create_trigger("buttonPressed", props={"device": str(dev.id), "press": "single"})
-    double = create_trigger("buttonPressed", props={"device": str(dev.id), "press": "double"})
+    single = create_trigger(
+        "buttonPressed", props={"device": str(dev.id), "press": "single"}
+    )
+    double = create_trigger(
+        "buttonPressed", props={"device": str(dev.id), "press": "double"}
+    )
 
     plugin.handle_button(dev, "single_push")
 
-    executed_triggers.assert_executed(single)                     # exactly once by default
+    executed_triggers.assert_executed(single)  # exactly once by default
     executed_triggers.assert_executed(single, times=1, ignoreConditions=False)
     executed_triggers.assert_not_executed(double)
     assert executed_triggers.count(single) == 1
@@ -355,7 +366,8 @@ def test_scene_passes_event_data(plugin, create_action_group, executed_action_gr
 def test_scene_on_old_server(plugin, create_action_group, executed_action_groups):
     scene = create_action_group("Evening Scene")
 
-    plugin.run_scene("Evening Scene", source="button")  # raises ApiVersionException if it passes event_data
+    # Raises ApiVersionException if the plugin passes event_data
+    plugin.run_scene("Evening Scene", source="button")
 
     executed_action_groups.assert_executed(scene, event_data=None)
 ```
