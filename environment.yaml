@@ -10,6 +10,7 @@ dependencies:
   - typing_extensions >=4.12
   - mypy
   - ruff
+  - gh
   - pip
   - pip:
       - -e .
