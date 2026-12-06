@@ -135,6 +135,24 @@ Until then, `trigger_data` on `indigo.trigger.execute` is `@partially_implemente
 - pytest-indigo's own tests check every gated API on both sides of its version: refused on the version before, allowed from its version on.
 - Plugins use the existing mark and parametrizing to cover the versions they support, for example `@pytest.mark.parametrize("indigo_api_version", ["3.6", "3.7"])`.
 
+### Running the whole suite against several versions
+Parametrizing works one test at a time. To run every test against several versions, a plugin can already parametrize the fixture in its `conftest.py`:
+
+```python
+@pytest.fixture(params=["3.4", "3.6", "3.7"])
+def indigo_api_version(request):
+    return request.param
+```
+
+This works, but each plugin has to know about it and maintain the list. pytest-indigo should make it a first-class option, so a plugin can test its whole supported range locally in one run instead of with a CI job matrix:
+
+- An `--indigo-api-versions` command-line option and a matching ini option take a list of versions, such as `--indigo-api-versions=3.4,3.7`. A `pytest_generate_tests` hook parametrizes `indigo_api_version` for every test that uses it, so test ids read `test_startup[api3.4]`.
+- `--indigo-api-versions=supported` runs every version in `api_versions.toml` from the plugin's `ServerApiVersion` in `Info.plist` up to the latest. When the plugin raises its minimum, the matrix follows.
+- An `indigo_api_version` mark takes precedence over the fixture, so a marked test would run once per version, all at the marked version. Instead, a test that has the mark runs only once, at its marked version, and isn't parametrized.
+- A test that parametrizes `indigo_api_version` itself keeps its own versions.
+
+The matrix only catches problems when the mock enforces versions. Today only `ServerInfo.getPlugin` is gated, so this is most useful after `params=` gating, `api_versions.toml` and version-aware `event_data` dispatch land.
+
 ## Phase 0: Coverage audit
 An earlier attempt used mypy's stubtest (`indigo_coverage.sh`). It was fragile, for two reasons:
 - It analyses the mock as a static module. Our `indigo` is a `ModuleType` subclass whose attributes (`devices`, `server`, ...) only exist after `reset()`.
@@ -397,7 +415,7 @@ Add a CI job that runs the ShellyNGMQTT and SmartRent test suites against the py
 Some behaviours can't be read from the stubs: error messages, callback order, when `deviceUpdated` fires, and what an invalid state update does. A small probe plugin, in the style of `indigo-stubs-generator`, would run scripted scenarios on a real Indigo server and write the results to fixture files. pytest-indigo's own tests would then check the mock against those files. This is lower priority than Phases 0 and 1, but it is the long-term answer to whether the mock behaves like Indigo.
 
 ## Order of work
-1. Phase 0: audit, then `--usage` on ShellyNGMQTT and SmartRent, then `--scaffold`, then make `--check` required in CI. Extend `@min_api_version` with `params=` and start `api_versions.toml` at the same time, so the audit can report versions from the start.
+1. Phase 0: audit, then `--usage` on ShellyNGMQTT and SmartRent, then `--scaffold`, then make `--check` required in CI. Extend `@min_api_version` with `params=` and start `api_versions.toml` at the same time, so the audit can report versions from the start. Add `--indigo-api-versions` once the version map has entries to derive `supported` from.
 2. Phase 1a → 1g, ported tests landing with 1f.
 3. Phase 2: the concurrent thread, then config UI dialogs.
 4. Phase 3, ordered by the merged usage report and by what PluginUpdater is building at the time.
