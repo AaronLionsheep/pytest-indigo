@@ -369,8 +369,57 @@ class TestAuditModules:
         result = audit(stubs("x: int"), SimpleNamespace(x=1))
 
         assert result.modules[0].members == [
-            MemberResult("x", Kind.ATTRIBUTE, Status.IMPLEMENTED)
+            MemberResult("x", Kind.ATTRIBUTE, Status.IMPLEMENTED, "int")
         ]
+
+    def test_member_result_has_no_annotation_for_methods(self):
+        result = audit(stubs("def f(): ..."), SimpleNamespace(f=returns_value))
+
+        assert result.modules[0].members == [
+            MemberResult("f", Kind.METHOD, Status.IMPLEMENTED, None)
+        ]
+
+    def test_class_member_annotation(self):
+        class Thing:
+            x: int
+
+        classes = audit_classes(
+            'class Thing:\n    x: "int"', SimpleNamespace(Thing=Thing)
+        )
+
+        assert classes["indigo.Thing"].members == [
+            MemberResult("x", Kind.ATTRIBUTE, Status.IMPLEMENTED, "int")
+        ]
+
+    def test_class_bases_keep_only_stub_classes_with_full_names(self):
+        classes = audit_classes(
+            """
+            class Base: ...
+            class Other: ...
+            class Sub(Base, Unknown, dict[str, int], mod.Other, Other): ...
+            """,
+            SimpleNamespace(),
+        )
+
+        assert classes["indigo.Base"].bases == []
+        assert classes["indigo.Sub"].bases == ["indigo.Base", "indigo.Other"]
+
+    def test_class_bases_are_in_the_classs_own_module(self):
+        classes = audit_classes(
+            "class Base: ...",
+            SimpleNamespace(),
+            utils="class Base: ...\nclass Sub(Base): ...",
+        )
+
+        assert classes["indigo.utils.Sub"].bases == ["indigo.utils.Base"]
+
+    def test_nested_class_is_a_base_by_qualname(self):
+        classes = audit_classes(
+            "class Outer:\n    class Inner: ...\nclass Sub(Outer.Inner): ...",
+            SimpleNamespace(),
+        )
+
+        assert classes["indigo.Sub"].bases == ["indigo.Outer.Inner"]
 
     def test_instance_attribute_of_the_mock(self):
         result = audit(stubs("x: int"), SimpleNamespace(x=1))

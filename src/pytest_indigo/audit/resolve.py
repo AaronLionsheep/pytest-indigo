@@ -2,7 +2,7 @@
 
 import ast
 import inspect
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from enum import StrEnum
 from functools import cache
 from pathlib import Path
@@ -30,6 +30,8 @@ class MemberResult:
     name: str
     kind: Kind
     status: Status
+    annotation: str | None = None
+    """The stub's annotation of an attribute, for example ``DeviceList``."""
 
 
 @dataclass
@@ -48,6 +50,8 @@ class ClassResult:
     via: str | None
     """How the runtime class was found, for example ``indigo.devices``."""
     members: list[MemberResult]
+    bases: list[str] = field(default_factory=list)
+    """The full names of the stub's base classes that are stub classes too, for example ``indigo.Device``."""
 
 
 @dataclass
@@ -209,6 +213,11 @@ def audit(stub_modules: list[StubModule], mock: Any) -> AuditResult:
                     runtime,
                     via,
                     _members(stub_class.members.values(), target),
+                    bases=[
+                        f"{module.name}.{base}"
+                        for base in stub_class.bases
+                        if base in module.classes
+                    ],
                 )
             )
 
@@ -236,7 +245,9 @@ def _members(members, target: Any) -> list[MemberResult]:
             status = Status.IMPLEMENTED
         else:
             status = classify(lookup(target, member.name))
-        results.append(MemberResult(member.name, member.kind, status))
+        results.append(
+            MemberResult(member.name, member.kind, status, member.annotation)
+        )
 
     return results
 
