@@ -6,10 +6,20 @@ from collections import Counter
 
 import pytest
 
-from pytest_indigo.audit import DEFAULT_STUBS, ClassResult, Status, run, summarize
+from pytest_indigo.audit import (
+    DEFAULT_STUBS,
+    ClassResult,
+    Status,
+    read_stubs,
+    run,
+    run_usage,
+    summarize,
+)
 from pytest_indigo.audit.layout import GROUPS, OTHER, arrange
 from pytest_indigo.audit.report import to_json, to_markdown
 from pytest_indigo.audit.stubs import Kind
+from pytest_indigo.audit.usage import Api, Source, _Stubs
+from pytest_indigo.audit.usage_report import to_usage_json, to_usage_markdown
 from pytest_indigo.indigo.base.element import BaseElem
 from pytest_indigo.indigo.device.models import Device
 from pytest_indigo.indigo.folder import Folder, FolderCmds
@@ -183,6 +193,119 @@ class TestArrange:
         )
 
         assert "indigo.RelayDevice" in entry.inherits
+
+
+# MARK: PluginBase attributes
+class TestPluginBaseAttributes:
+    @pytest.mark.parametrize("name", ["logger", "pluginPrefs", "indigo_log_handler"])
+    def test_attributes_set_in_init_are_implemented(self, classes, name):
+        members = {m.name: m.status for m in classes["indigo.PluginBase"].members}
+
+        assert members[name] is Status.IMPLEMENTED
+
+
+# MARK: run_usage()
+PLUGIN = """
+import indigo
+
+
+class Plugin(PluginBase):
+    def go(self, device, action):
+        indigo.devices.iter()
+        indigo.devices.folders.create("a")
+        device.updateStateOnServer("x", True)
+        indigo.kDeviceAction.TurnOn
+        self.logger.info("x")
+        self.pluginPrefs
+        indigo.activePlugin.sleep(1)
+        action.not_in_the_stubs
+"""
+
+
+@pytest.fixture(scope="module")
+def usage(tmp_path_factory):
+    folder = tmp_path_factory.mktemp("plugins") / "SyntheticPlugin"
+    folder.mkdir()
+    (folder / "plugin.py").write_text(PLUGIN)
+    (folder / ".venv").mkdir()
+    (folder / ".venv" / "skipped.py").write_text("indigo.nothing_to_see")
+    return run_usage([folder])
+
+
+def by_written(usage, written: str):
+    return next(u for u in usage.apis.values() if written in u.shown_as)
+
+
+class TestRunUsage:
+    def test_plugin_and_excluded_files(self, usage):
+        assert usage.plugins == {"SyntheticPlugin": 1}
+        assert usage.unreadable == []
+        assert "indigo.nothing_to_see" not in usage.not_in_stubs
+
+    def test_collection_method_resolves_to_a_stub_class(self, usage):
+        use = by_written(usage, "indigo.devices.iter")
+        stub_classes = {
+            c.name for m in read_stubs(DEFAULT_STUBS) for c in m.classes.values()
+        }
+
+        assert use.api.name == "iter"
+        assert use.api.scope in stub_classes
+        assert use.sources == {Source.CHAIN}
+        assert use.uses == {"SyntheticPlugin": 1}
+
+    def test_attribute_chain_through_several_levels(self, usage):
+        assert by_written(usage, "indigo.devices").api == Api("indigo", "devices")
+        assert by_written(usage, "indigo.devices.folders.create").api == Api(
+            "indigo.FolderCmds", "create"
+        )
+
+    def test_device_method_resolves_to_the_device_family(self, usage):
+        use = by_written(usage, "device.updateStateOnServer")
+        stubs = _Stubs(read_stubs(DEFAULT_STUBS), run())
+
+        assert use.api.name == "updateStateOnServer"
+        assert use.api.scope in stubs.family("Device")
+        assert use.sources == {Source.NAME}
+
+    def test_constants_the_stubs_lack_are_not_in_stubs(self, usage):
+        assert usage.not_in_stubs == {
+            "indigo.kDeviceAction.TurnOn": Counter({"SyntheticPlugin": 1})
+        }
+
+    def test_plugin_base_members(self, usage):
+        logger = by_written(usage, "self.logger")
+        prefs = by_written(usage, "self.pluginPrefs")
+
+        assert logger.api == Api("indigo.PluginBase", "logger")
+        assert logger.status is Status.IMPLEMENTED
+        assert prefs.status is Status.IMPLEMENTED
+        assert by_written(usage, "indigo.activePlugin.sleep").api == Api(
+            "indigo.PluginBase", "sleep"
+        )
+
+    def test_unresolved_action_attribute(self, usage):
+        assert usage.probably_not_in_stubs == {
+            "action.not_in_the_stubs": Counter({"SyntheticPlugin": 1})
+        }
+
+    def test_statuses_come_from_a_real_audit(self, usage):
+        statuses = {u.display: u.status for u in usage.apis.values()}
+
+        assert statuses["indigo.devices.folders.create"] is Status.IMPLEMENTED
+        assert statuses["indigo.devices"] is Status.IMPLEMENTED
+
+    def test_ranked_leaves_out_implemented_apis(self, usage):
+        assert all(u.status is not Status.IMPLEMENTED for u in usage.ranked())
+        assert "indigo.devices.folders.create" not in [
+            u.display for u in usage.ranked()
+        ]
+
+    def test_markdown_and_json_render(self, usage):
+        markdown = to_usage_markdown(usage, "cmd")
+        data = json.loads(to_usage_json(usage))
+
+        assert "`indigo.kDeviceAction.TurnOn`" in markdown
+        assert data["plugins"] == {"SyntheticPlugin": 1}
 
 
 # MARK: signature drift
