@@ -185,7 +185,8 @@ class TestRuntimeParams:
         assert runtime_params(lambda: None) is None
 
     def test_c_callable_with_a_signature(self):
-        assert runtime_params(dict.keys) == (p("self", POSITIONAL_ONLY),)
+        # len() has a readable signature on every supported Python; dict.keys only from 3.13
+        assert runtime_params(len) == (p("obj", POSITIONAL_ONLY),)
 
 
 # MARK: compare() parameters
