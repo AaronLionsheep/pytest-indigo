@@ -25,6 +25,37 @@ from pytest_indigo.indigo.device.models import (
     SprinklerDevice,
     ThermostatDevice,
 )
+from pytest_indigo.indigo.enums import (
+    kAcctCommResult,
+    kAllDeviceSel,
+    kDateType,
+    kDeprecatedTypeId,
+    kDeviceAction,
+    kDeviceSourceType,
+    kDimmerRelayAction,
+    kElemTypeId,
+    kEmailFilter,
+    kFanMode,
+    kHvacMode,
+    kInsteonCmd,
+    kInterface,
+    kLicenseStatus,
+    kProgressDescType,
+    kProtocol,
+    kSensorAction,
+    kSpeedControlAction,
+    kSprinklerAction,
+    kStateChange,
+    kStateImageSel,
+    kSubAtomicTypeId,
+    kThermostatAction,
+    kTimeType,
+    kTriggerKeyType,
+    kUniversalAction,
+    kVarChange,
+    kX10AvButton,
+    kX10Cmd,
+)
 from pytest_indigo.indigo.ids import IndigoIds
 from pytest_indigo.indigo.plugin_base import IndigoLogger, PluginBase
 from pytest_indigo.indigo.server import ServerInfo
@@ -60,6 +91,37 @@ class IndigoMock(ModuleType, Generic[PluginT]):
 
     IndigoLogger = IndigoLogger
     PluginBase = PluginBase
+
+    # ---- Enumerations ----
+    kProtocol = kProtocol
+    kAllDeviceSel = kAllDeviceSel
+    kStateImageSel = kStateImageSel
+    kHvacMode = kHvacMode
+    kFanMode = kFanMode
+    kDateType = kDateType
+    kTimeType = kTimeType
+    kDeviceSourceType = kDeviceSourceType
+    kInterface = kInterface
+    kTriggerKeyType = kTriggerKeyType
+    kStateChange = kStateChange
+    kVarChange = kVarChange
+    kLicenseStatus = kLicenseStatus
+    kAcctCommResult = kAcctCommResult
+    kDeviceAction = kDeviceAction
+    kDimmerRelayAction = kDimmerRelayAction
+    kSensorAction = kSensorAction
+    kSpeedControlAction = kSpeedControlAction
+    kSprinklerAction = kSprinklerAction
+    kThermostatAction = kThermostatAction
+    kUniversalAction = kUniversalAction
+    kInsteonCmd = kInsteonCmd
+    kX10Cmd = kX10Cmd
+    kX10AvButton = kX10AvButton
+    kEmailFilter = kEmailFilter
+    kElemTypeId = kElemTypeId
+    kSubAtomicTypeId = kSubAtomicTypeId
+    kProgressDescType = kProgressDescType
+    kDeprecatedTypeId = kDeprecatedTypeId
 
     # ---- Collections ----
     devices: DeviceList

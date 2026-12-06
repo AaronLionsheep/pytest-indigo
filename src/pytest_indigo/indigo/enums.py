@@ -1,3 +1,12 @@
+"""
+Indigo's enumerations (ex: indigo.kHvacMode.Cool).
+
+Each class declares its members in the order of indigo-stubs. Indigo defines these with Boost.Python, which doesn't
+document the underlying values, so members are numbered from 0 in that order. Compare members to each other (ex:
+``mode == indigo.kHvacMode.Cool``), not to numbers.
+"""
+
+
 class kProtocol(int):
     """Device protocol type enumeration (indigo.kProtocol.*)."""
 
@@ -534,3 +543,69 @@ class DeviceSubTypes:
 
 kDeviceSubType: DeviceSubTypes
 """String sub-type constants for generic devices (indigo.kDeviceSubType.*)."""
+
+
+# MARK: Members
+def _enum_repr(self: int) -> str:
+    """Boost.Python enums repr as indigo.<enum>.<member>"""
+    name = type(self)._names.get(int(self))  # type: ignore[attr-defined]
+    if name is None:
+        return f"indigo.{type(self).__name__}({int(self)})"
+    return f"indigo.{type(self).__name__}.{name}"
+
+
+def _enum_str(self: int) -> str:
+    """Boost.Python enums print as their member name"""
+    return type(self)._names.get(int(self), str(int(self)))  # type: ignore[attr-defined]
+
+
+def _add_members(enum: type[int]) -> None:
+    """Replace the member annotations of an enumeration with members, numbered in declaration order."""
+    enum._names = {}  # type: ignore[attr-defined]
+    enum.__repr__ = _enum_repr  # type: ignore[method-assign, assignment]
+    enum.__str__ = _enum_str  # type: ignore[method-assign, assignment]
+
+    for value, name in enumerate(enum.__annotations__):
+        setattr(enum, name, enum(value))
+        enum._names[value] = name  # type: ignore[attr-defined]
+
+
+ENUMS: tuple[type[int], ...] = (
+    kProtocol,
+    kAllDeviceSel,
+    kStateImageSel,
+    kHvacMode,
+    kFanMode,
+    kDateType,
+    kTimeType,
+    kDeviceSourceType,
+    kInterface,
+    kTriggerKeyType,
+    kStateChange,
+    kVarChange,
+    kLicenseStatus,
+    kAcctCommResult,
+    kDeviceAction,
+    kDimmerRelayAction,
+    kSensorAction,
+    kSpeedControlAction,
+    kSprinklerAction,
+    kThermostatAction,
+    kUniversalAction,
+    kInsteonCmd,
+    kX10Cmd,
+    kX10AvButton,
+    kEmailFilter,
+    kElemTypeId,
+    kSubAtomicTypeId,
+    kProgressDescType,
+    kDeprecatedTypeId,
+)
+"""Every enumeration in the indigo module"""
+
+for _enum in ENUMS:
+    _add_members(_enum)
+del _enum
+
+# None is a keyword, so Indigo also offers kStateImageSel.NoImage
+setattr(kStateImageSel, "None", kStateImageSel.NoImage)
