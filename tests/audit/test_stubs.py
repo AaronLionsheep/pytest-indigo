@@ -3,6 +3,7 @@ import textwrap
 
 import pytest
 
+from pytest_indigo.audit.signatures import Param, ParamKind
 from pytest_indigo.audit.stubs import (
     Kind,
     StubMember,
@@ -12,6 +13,8 @@ from pytest_indigo.audit.stubs import (
 )
 
 from .conftest import WriteStubs
+
+SELF = Param("self", ParamKind.POSITIONAL_OR_KEYWORD)
 
 
 def module_of(source: str, name: str = "indigo"):
@@ -44,7 +47,9 @@ class TestReadStubs:
     def test_submodule_members(self, write_stubs: WriteStubs):
         modules = read_stubs(write_stubs("", utils="def helper() -> None: ..."))
 
-        assert modules[1].members == {"helper": StubMember("helper", Kind.METHOD)}
+        assert modules[1].members == {
+            "helper": StubMember("helper", Kind.METHOD, params=())
+        }
 
     def test_ignores_other_files(self, write_stubs: WriteStubs):
         path = write_stubs("")
@@ -59,8 +64,8 @@ class TestReadModuleMembers:
         module = module_of("def f(): ...\nasync def g(): ...")
 
         assert module.members == {
-            "f": StubMember("f", Kind.METHOD),
-            "g": StubMember("g", Kind.METHOD),
+            "f": StubMember("f", Kind.METHOD, params=()),
+            "g": StubMember("g", Kind.METHOD, params=()),
         }
 
     def test_annotated_attribute(self):
@@ -183,10 +188,10 @@ class TestReadModuleClasses:
 
         assert module.classes["Device"].members == {
             "name": StubMember("name", Kind.PROPERTY),
-            "make": StubMember("make", Kind.METHOD),
+            "make": StubMember("make", Kind.METHOD, params=()),
             "value": StubMember("value", Kind.ATTRIBUTE, "int"),
             "other": StubMember("other", Kind.ATTRIBUTE),
-            "run": StubMember("run", Kind.METHOD),
+            "run": StubMember("run", Kind.METHOD, params=(SELF,)),
         }
 
     def test_setter_only_counts_as_property(self):
@@ -254,7 +259,7 @@ class TestReadModuleClasses:
             "Thread": StubMember("Thread", Kind.CLASS)
         }
         assert module.classes["Plugin.Thread"].members == {
-            "run": StubMember("run", Kind.METHOD),
+            "run": StubMember("run", Kind.METHOD, params=(SELF,)),
             "Deep": StubMember("Deep", Kind.CLASS),
         }
 

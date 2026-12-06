@@ -9,12 +9,14 @@ from pytest_indigo.audit.resolve import (
     AuditResult,
     MemberResult,
     Status,
+    _drift,
     audit,
     classify,
     classify_function,
     is_empty,
     lookup,
 )
+from pytest_indigo.audit.signatures import Param, ParamKind
 from pytest_indigo.audit.stubs import Kind, StubModule, read_module
 from pytest_indigo.decorators import (
     min_api_version,
@@ -1063,3 +1065,122 @@ class TestAnchorStubSubclasses:
         )
 
         assert classes["indigo.Base"].runtime is None
+
+
+# MARK: _drift()
+REGULAR = ParamKind.POSITIONAL_OR_KEYWORD
+STUB_A = (Param("a", REGULAR),)
+
+
+class TestDrift:
+    def test_matching_function(self):
+        def func(a): ...
+
+        assert _drift(STUB_A, func) == ()
+
+    def test_differing_function(self):
+        def func(b): ...
+
+        assert _drift(STUB_A, func) == ("missing `a`", "extra `b`")
+
+    def test_staticmethod_is_unwrapped(self):
+        def func(b): ...
+
+        assert _drift(STUB_A, staticmethod(func)) == ("missing `a`", "extra `b`")
+
+    def test_matching_staticmethod(self):
+        def func(a): ...
+
+        assert _drift(STUB_A, staticmethod(func)) == ()
+
+    def test_classmethod_ignores_cls(self):
+        def func(cls, a): ...
+
+        assert _drift(STUB_A, classmethod(func)) == ()
+
+    def test_differing_classmethod(self):
+        def func(cls, b): ...
+
+        assert _drift(STUB_A, classmethod(func)) == ("missing `a`", "extra `b`")
+
+    def test_decorated_function_is_seen_through(self):
+        def func(b): ...
+
+        assert _drift(STUB_A, not_implemented(func)) == ("missing `a`", "extra `b`")
+
+    def test_no_stub_parameters_to_compare(self):
+        def func(b): ...
+
+        assert _drift(None, func) == ()
+
+    def test_property_is_not_compared(self):
+        class Thing:
+            @property
+            def a(self): ...
+
+        assert _drift(STUB_A, vars(Thing)["a"]) == ()
+
+    def test_class_is_not_compared(self):
+        class Thing:
+            def __init__(self, b): ...
+
+        assert _drift(STUB_A, Thing) == ()
+
+    @pytest.mark.parametrize("value", [1, "text", None, [], _MISSING])
+    def test_values_are_not_compared(self, value):
+        assert _drift(STUB_A, value) == ()
+
+    def test_c_callable_without_a_signature_is_not_compared(self):
+        assert _drift(STUB_A, max) == ()
+
+    def test_audit_reports_drift_on_module_and_class_members(self):
+        class Thing:
+            def run(self, b): ...
+
+            @staticmethod
+            def make(b): ...
+
+            @classmethod
+            def build(cls, b): ...
+
+            @property
+            def prop(self): ...
+
+            def same(self, a): ...
+
+        classes = audit_classes(
+            """
+            class Thing:
+                def run(self, a): ...
+                def make(a): ...
+                def build(cls, a): ...
+                def prop(self, a): ...
+                def same(self, a): ...
+                def absent(self, a): ...
+                attr: int
+            """,
+            SimpleNamespace(Thing=Thing),
+        )
+        drifts = {m.name: m.drift for m in classes["indigo.Thing"].members}
+
+        missing_a = ("missing `a`", "extra `b`")
+        assert drifts == {
+            "run": missing_a,
+            "make": missing_a,
+            "build": missing_a,
+            "prop": (),
+            "same": (),
+            "absent": (),
+            "attr": (),
+        }
+
+    def test_audit_reports_drift_on_module_functions(self):
+        result = audit(
+            stubs("def f(a): ...\ndef g(a): ..."),
+            SimpleNamespace(f=returns_value, g=lambda a: None),
+        )
+
+        assert [(m.name, m.drift) for m in result.modules[0].members] == [
+            ("f", ("missing `a`",)),
+            ("g", ()),
+        ]

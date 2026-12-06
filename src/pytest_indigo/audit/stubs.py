@@ -5,6 +5,8 @@ from dataclasses import dataclass, field
 from enum import StrEnum
 from pathlib import Path
 
+from .signatures import Param, stub_params
+
 
 class Kind(StrEnum):
     """What a stub member is."""
@@ -22,6 +24,8 @@ class StubMember:
     kind: Kind
     annotation: str | None = None
     """The annotation of an attribute, as written in the stub."""
+    params: tuple[Param, ...] | None = None
+    """A method's parameters, ``self`` included."""
 
 
 @dataclass
@@ -124,7 +128,7 @@ def _member(node: ast.stmt) -> StubMember | None:
             d.endswith((".setter", ".deleter")) for d in decorators
         ):
             return StubMember(node.name, Kind.PROPERTY)
-        return StubMember(node.name, Kind.METHOD)
+        return StubMember(node.name, Kind.METHOD, params=stub_params(node))
 
     if isinstance(node, ast.AnnAssign) and isinstance(node.target, ast.Name):
         return StubMember(node.target.id, Kind.ATTRIBUTE, _annotation(node.annotation))

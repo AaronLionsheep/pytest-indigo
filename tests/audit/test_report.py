@@ -1,4 +1,5 @@
 import json
+from dataclasses import replace
 
 import pytest
 
@@ -13,6 +14,8 @@ from pytest_indigo.audit.layout import (
 from pytest_indigo.audit.report import (
     WORD_JOINER,
     _anchors,
+    _drift_list,
+    _drift_sentence,
     _title,
     coverage,
     summarize,
@@ -100,7 +103,19 @@ class TestSummarize:
             "partial": 1,
             "implemented": 2,
             "coverage": 0.3333,
+            "drift": 0,
         }
+
+    def test_counts_members_with_drift(self):
+        summary = summarize(
+            [
+                replace(member("a", Status.IMPLEMENTED), drift=("missing `x`",)),
+                replace(member("b", Status.PARTIAL), drift=("a", "b")),
+                member("c", Status.IMPLEMENTED),
+            ]
+        )
+
+        assert summary["drift"] == 2
 
     def test_no_members_is_fully_covered(self):
         summary = summarize([])
@@ -174,14 +189,41 @@ class TestToJson:
             {
                 "name": "indigo",
                 "present": True,
-                "members": [{"name": "run", "kind": "method", "status": "implemented"}],
+                "members": [
+                    {
+                        "name": "run",
+                        "kind": "method",
+                        "status": "implemented",
+                        "drift": [],
+                    }
+                ],
             },
             {
                 "name": "indigo.utils",
                 "present": False,
-                "members": [{"name": "helper", "kind": "method", "status": "missing"}],
+                "members": [
+                    {
+                        "name": "helper",
+                        "kind": "method",
+                        "status": "missing",
+                        "drift": [],
+                    }
+                ],
             },
         ]
+
+    def test_drift_is_listed_per_member(self, result):
+        result.modules[0].members[0] = replace(
+            result.modules[0].members[0], drift=("missing `a`", "extra `b`")
+        )
+
+        data = json.loads(to_json(result, stubs="indigo-stubs/"))
+
+        assert data["modules"][0]["members"][0]["drift"] == [
+            "missing `a`",
+            "extra `b`",
+        ]
+        assert data["summary"]["drift"] == 1
 
     def test_classes(self, result):
         data = json.loads(to_json(result, stubs="indigo-stubs/"))
@@ -273,6 +315,52 @@ class TestAnchors:
 
     def test_empty(self):
         assert _anchors([]) == {}
+
+
+# MARK: _drift_sentence()
+class TestDriftSentence:
+    def test_zero(self):
+        assert _drift_sentence(0) == (
+            "Signature drift: every member's parameters match the stub's."
+        )
+
+    def test_one(self):
+        assert _drift_sentence(1) == (
+            "Signature drift: 1 member's parameters differ from the stub's, "
+            "listed under their entries."
+        )
+
+    def test_several(self):
+        assert _drift_sentence(2) == (
+            "Signature drift: 2 members' parameters differ from the stub's, "
+            "listed under their entries."
+        )
+
+
+# MARK: _drift_list()
+class TestDriftList:
+    def test_no_members(self):
+        assert _drift_list([]) == []
+
+    def test_no_drift(self):
+        assert _drift_list([member("a"), member("b")]) == []
+
+    def test_lists_only_members_with_drift(self):
+        members = [
+            member("a"),
+            replace(member("b"), drift=("missing `x`", "extra `y`")),
+            replace(
+                member("c"), drift=("`z` defaults to `1`, the stub's has no default",)
+            ),
+        ]
+
+        assert _drift_list(members) == [
+            "",
+            "Parameters that differ from the stub's:",
+            "",
+            "- `b`: missing `x`; extra `y`.",
+            "- `c`: `z` defaults to `1`, the stub's has no default.",
+        ]
 
 
 # MARK: to_markdown()
@@ -422,7 +510,7 @@ class TestToMarkdown:
         ]
 
     def test_status_table(self, lines):
-        assert section(lines, "## Summary", 12) == [
+        assert section(lines, "## Summary", 14) == [
             "## Summary",
             "",
             "| Status | Members |",
@@ -433,6 +521,8 @@ class TestToMarkdown:
             "| 🔴 Empty | 2 |",
             "| 🔴 Missing | 2 |",
             "| **Total** | **11** |",
+            "",
+            "Signature drift: every member's parameters match the stub's.",
             "",
             "| API | Coverage | Implemented |",
         ]
@@ -517,6 +607,38 @@ class TestToMarkdown:
 
         assert data["summary"]["total"] == 12
         assert data["summary"]["implemented"] == 6
+
+    def test_drift_is_summarized_and_listed(self, markdown_result, monkeypatch):
+        monkeypatch.setattr(report, "arrange", lambda r: arrange(r, GROUPS))
+        device = markdown_result.classes[2]
+        device.members[1] = replace(
+            device.members[1], drift=("missing `a`", "extra `b`")
+        )
+        lines = (
+            report.to_markdown(markdown_result, stubs="s/")
+            .replace(WORD_JOINER, "")
+            .splitlines()
+        )
+
+        start = lines.index("| **Total** | **11** |")
+        assert lines[start + 1 : start + 4] == [
+            "",
+            "Signature drift: 1 member's parameters differ from the stub's, listed under their entries.",
+            "",
+        ]
+        table_end = lines.index("| `empty` | method | 🔴 Empty |")
+        assert lines[table_end : table_end + 6] == [
+            "| `empty` | method | 🔴 Empty |",
+            "",
+            "Parameters that differ from the stub's:",
+            "",
+            "- `todo`: missing `a`; extra `b`.",
+            "",
+        ]
+        assert lines.count("Parameters that differ from the stub's:") == 1
+
+    def test_no_drift_list_when_nothing_drifts(self, text):
+        assert "Parameters that differ" not in text
 
     def test_no_consecutive_blank_lines(self, text):
         assert "\n\n\n" not in text

@@ -10,6 +10,7 @@ from typing import Any
 
 from pytest_indigo.decorators import STATUS_ATTRIBUTE
 
+from .signatures import Param, compare, runtime_params
 from .stubs import Kind, StubClass, StubMember, StubModule
 
 
@@ -32,6 +33,8 @@ class MemberResult:
     status: Status
     annotation: str | None = None
     """The stub's annotation of an attribute, for example ``DeviceList``."""
+    drift: tuple[str, ...] = ()
+    """How a method's parameters differ from the stub's. Empty when they match, or when it can't be compared."""
 
 
 @dataclass
@@ -234,6 +237,7 @@ def _module_target(name: str, package: str, mock: Any) -> Any:
 def _members(members, target: Any) -> list[MemberResult]:
     results = []
     for member in members:
+        drift: tuple[str, ...] = ()
         if target is _MISSING:
             status = Status.MISSING
         elif (
@@ -244,12 +248,24 @@ def _members(members, target: Any) -> list[MemberResult]:
             # Declared on the class and only set on instances
             status = Status.IMPLEMENTED
         else:
-            status = classify(lookup(target, member.name))
+            value = lookup(target, member.name)
+            status = classify(value)
+            drift = _drift(member.params, value)
         results.append(
-            MemberResult(member.name, member.kind, status, member.annotation)
+            MemberResult(member.name, member.kind, status, member.annotation, drift)
         )
 
     return results
+
+
+def _drift(stub: tuple[Param, ...] | None, value: Any) -> tuple[str, ...]:
+    """How a method on the mock differs from the stub's signature. Properties and values aren't compared."""
+    if isinstance(value, staticmethod | classmethod):
+        value = value.__func__
+    if stub is None or not callable(value) or isinstance(value, type):
+        return ()
+    runtime = runtime_params(value)
+    return () if runtime is None else tuple(compare(stub, runtime))
 
 
 def _is_annotated(klass: type, name: str) -> bool:
