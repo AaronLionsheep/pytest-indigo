@@ -2,6 +2,7 @@
 
 import ast
 import inspect
+import textwrap
 from dataclasses import dataclass, field
 from enum import StrEnum
 from functools import cache
@@ -243,9 +244,9 @@ def _members(members, target: Any) -> list[MemberResult]:
         elif (
             isinstance(target, type)
             and member.kind is Kind.ATTRIBUTE
-            and _is_annotated(target, member.name)
+            and _is_instance_attribute(target, member.name)
         ):
-            # Declared on the class and only set on instances
+            # Only set on instances
             status = Status.IMPLEMENTED
         else:
             value = lookup(target, member.name)
@@ -268,11 +269,31 @@ def _drift(stub: tuple[Param, ...] | None, value: Any) -> tuple[str, ...]:
     return () if runtime is None else tuple(compare(stub, runtime))
 
 
-def _is_annotated(klass: type, name: str) -> bool:
+def _is_instance_attribute(klass: type, name: str) -> bool:
+    """True when ``klass`` or a base declares ``name`` as an annotation, or one of their methods sets ``self.name``."""
+    bases = [base for base in klass.__mro__ if base is not object]
     return any(
-        name in inspect.get_annotations(base)
-        for base in klass.__mro__
-        if base is not object
+        name in inspect.get_annotations(base) or name in _assigned_to_self(base)
+        for base in bases
+    )
+
+
+@cache
+def _assigned_to_self(klass: type) -> frozenset[str]:
+    """The attributes a class's own methods assign to ``self``, such as ``self.logger = ...`` in ``__init__``."""
+    try:
+        tree = ast.parse(textwrap.dedent(inspect.getsource(klass)))
+    except (OSError, TypeError):
+        # A builtin, or a class defined outside a file
+        return frozenset()
+
+    return frozenset(
+        node.attr
+        for node in ast.walk(tree)
+        if isinstance(node, ast.Attribute)
+        and isinstance(node.ctx, ast.Store)
+        and isinstance(node.value, ast.Name)
+        and node.value.id == "self"
     )
 
 

@@ -22,18 +22,18 @@ Coverage is the share of members that are implemented:
 
 | Status | Members |
 |---|---:|
-| 🟢 Implemented | 401 |
+| 🟢 Implemented | 412 |
 | 🟡 Partial | 3 |
 | 🔴 Not implemented | 15 |
 | 🔴 Empty | 203 |
-| 🔴 Missing | 553 |
+| 🔴 Missing | 542 |
 | **Total** | **1175** |
 
 Signature drift: 1 member's parameters differ from the stub's, listed under their entries.
 
 | API | Coverage | Implemented |
 |---|---|---:|
-| **Total** | 🟨⁠🟨⁠🟨⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 34% | 401 / 1175 |
+| **Total** | 🟨⁠🟨⁠🟨⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 35% | 412 / 1175 |
 | **[All elements](#all-elements)** | 🟨⁠🟨⁠🟨⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 39% | 9 / 23 |
 | [Every element](#every-element) | 🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩 100% | 8 / 8 |
 | [Every collection](#every-collection) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 6% | 1 / 15 |
@@ -98,8 +98,8 @@ Signature drift: 1 member's parameters differ from the stub's, listed under thei
 | [`indigo.host.*`](#indigohost) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0% | 0 / 5 |
 | [`indigo.PluginInfo`](#indigoplugininfo) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0% | 0 / 23 |
 | | | |
-| **[Plugins](#plugins)** | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 16% | 14 / 85 |
-| [`indigo.PluginBase`](#indigopluginbase) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 15% | 12 / 78 |
+| **[Plugins](#plugins)** | 🟨⁠🟨⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 29% | 25 / 85 |
+| [`indigo.PluginBase`](#indigopluginbase) | 🟨⁠🟨⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 29% | 23 / 78 |
 | [`indigo.IndigoLogger`](#indigoindigologger) | 🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩 100% | 2 / 2 |
 | [`indigo.CallbackCompleteHandler`](#indigocallbackcompletehandler) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0% | 0 / 5 |
 | | | |
@@ -1167,11 +1167,11 @@ Stub class `PluginInfo`. Not in the mock.
 
 ## Plugins
 
-Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 16%: 14 implemented, 0 partial, 0 not implemented, 1 empty, 70 missing.
+Coverage: 🟨⁠🟨⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 29%: 25 implemented, 0 partial, 0 not implemented, 1 empty, 59 missing.
 
 ### `indigo.PluginBase`
 
-Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 15%: 12 implemented, 0 partial, 0 not implemented, 1 empty, 65 missing.
+Coverage: 🟨⁠🟨⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 29%: 23 implemented, 0 partial, 0 not implemented, 1 empty, 54 missing.
 
 The base class of a plugin, and `indigo.activePlugin`.
 
@@ -1187,17 +1187,17 @@ Stub class `PluginBase`, mocked by `pytest_indigo.indigo.plugin_base.PluginBase`
 | `InvalidAction` | class | 🟢 Implemented |
 | `InvalidParameter` | class | 🟢 Implemented |
 | `StopThread` | class | 🟢 Implemented |
-| `plugin_id` | attribute | 🔴 Missing |
-| `plugin_display_name` | attribute | 🔴 Missing |
-| `plugin_version` | attribute | 🔴 Missing |
-| `plugin_prefs` | attribute | 🔴 Missing |
-| `pluginPrefs` | attribute | 🔴 Missing |
-| `plugin_folder_path` | attribute | 🔴 Missing |
-| `plugin_support_url` | attribute | 🔴 Missing |
-| `logger` | attribute | 🔴 Missing |
-| `indigo_log_handler` | attribute | 🔴 Missing |
-| `plugin_file_handler` | attribute | 🔴 Missing |
-| `stop_thread` | attribute | 🔴 Missing |
+| `plugin_id` | attribute | 🟢 Implemented |
+| `plugin_display_name` | attribute | 🟢 Implemented |
+| `plugin_version` | attribute | 🟢 Implemented |
+| `plugin_prefs` | attribute | 🟢 Implemented |
+| `pluginPrefs` | attribute | 🟢 Implemented |
+| `plugin_folder_path` | attribute | 🟢 Implemented |
+| `plugin_support_url` | attribute | 🟢 Implemented |
+| `logger` | attribute | 🟢 Implemented |
+| `indigo_log_handler` | attribute | 🟢 Implemented |
+| `plugin_file_handler` | attribute | 🟢 Implemented |
+| `stop_thread` | attribute | 🟢 Implemented |
 | `debug` | property | 🟢 Implemented |
 | `__getattr__` | method | 🔴 Missing |
 | `__init__` | method | 🟢 Implemented |
