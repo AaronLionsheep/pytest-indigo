@@ -185,6 +185,36 @@ class TestArrange:
         assert "indigo.RelayDevice" in entry.inherits
 
 
+# MARK: signature drift
+class TestSignatureDrift:
+    def test_folder_create_name_default(self, audit_result):
+        folder_cmds = next(
+            c for c in audit_result.classes if c.name == "indigo.FolderCmds"
+        )
+        create = next(m for m in folder_cmds.members if m.name == "create")
+
+        assert "`name` defaults to `''`, the stub's has no default" in create.drift
+
+    def test_markdown_lists_it(self, audit_result):
+        markdown = to_markdown(audit_result, stubs="indigo-stubs/")
+
+        assert (
+            "- `create`: `name` defaults to `''`, the stub's has no default."
+            in markdown
+        )
+        assert "Signature drift: " in markdown
+
+    def test_json_has_it(self, audit_result):
+        data = json.loads(to_json(audit_result, stubs="indigo-stubs/"))
+        folder_cmds = next(
+            c for c in data["classes"] if c["name"] == "indigo.FolderCmds"
+        )
+        create = next(m for m in folder_cmds["members"] if m["name"] == "create")
+
+        assert "`name` defaults to `''`, the stub's has no default" in create["drift"]
+        assert data["summary"]["drift"] >= 1
+
+
 # MARK: to_markdown()
 class TestMarkdown:
     def test_every_link_matches_a_heading_anchor(self, audit_result):

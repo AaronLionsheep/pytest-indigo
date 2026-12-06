@@ -29,6 +29,8 @@ Coverage is the share of members that are implemented:
 | 🔴 Missing | 553 |
 | **Total** | **1175** |
 
+Signature drift: 1 member's parameters differ from the stub's, listed under their entries.
+
 | API | Coverage | Implemented |
 |---|---|---:|
 | **Total** | 🟨⁠🟨⁠🟨⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 34% | 401 / 1175 |
@@ -1048,6 +1050,10 @@ Stub class `FolderCmds`, mocked by `pytest_indigo.indigo.folder.commands.FolderC
 | `duplicate` | method | 🟢 Implemented |
 | `delete` | method | 🟢 Implemented |
 | `displayInRemoteUI` | method | 🟢 Implemented |
+
+Parameters that differ from the stub's:
+
+- `create`: `name` defaults to `''`, the stub's has no default.
 
 ### `indigo.Folder`
 

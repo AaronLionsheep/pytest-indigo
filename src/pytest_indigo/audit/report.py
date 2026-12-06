@@ -50,20 +50,29 @@ WORD_JOINER = "\u2060"
 
 
 def summarize(members: list[MemberResult]) -> dict:
-    """Counts per status, and coverage: the share of members that are fully implemented."""
+    """
+    Counts per status, coverage (the share of members that are fully implemented), and how many members' parameters
+    differ from the stub's.
+    """
     counts = Counter(member.status for member in members)
     summary: dict = {"total": len(members)}
     summary.update({status.value: counts[status] for status in Status})
     summary["coverage"] = (
         round(counts[Status.IMPLEMENTED] / len(members), 4) if members else 1.0
     )
+    summary["drift"] = sum(1 for member in members if member.drift)
     return summary
 
 
 def to_json(result: AuditResult, stubs: str) -> str:
     def members(items: list[MemberResult]) -> list[dict]:
         return [
-            {"name": m.name, "kind": m.kind.value, "status": m.status.value}
+            {
+                "name": m.name,
+                "kind": m.kind.value,
+                "status": m.status.value,
+                "drift": list(m.drift),
+            }
             for m in items
         ]
 
@@ -122,6 +131,8 @@ def to_markdown(result: AuditResult, stubs: str) -> str:
         "",
         *_status_table(total),
         "",
+        _drift_sentence(total["drift"]),
+        "",
         "| API | Coverage | Implemented |",
         "|---|---|---:|",
         _summary_row("**Total**", total),
@@ -155,6 +166,7 @@ def to_markdown(result: AuditResult, stubs: str) -> str:
                 *_entry_details(entry, anchors),
             ]
             lines += _member_table(entry.members)
+            lines += _drift_list(entry.members)
 
     # Sections end with a blank line when they have no note, so drop the repeats
     lines = [
@@ -269,6 +281,27 @@ def _coverage_line(members: list[MemberResult]) -> list[str]:
         for status, label in STATUS_LABELS.items()
     )
     return [f"Coverage: {coverage(summary)}: {counts}.", ""]
+
+
+def _drift_sentence(count: int) -> str:
+    if count == 0:
+        return "Signature drift: every member's parameters match the stub's."
+    members = (
+        "1 member's parameters differ"
+        if count == 1
+        else f"{count} members' parameters differ"
+    )
+    return f"Signature drift: {members} from the stub's, listed under their entries."
+
+
+def _drift_list(members: list[MemberResult]) -> list[str]:
+    """The members whose parameters differ from the stub's, below an entry's member table."""
+    drifted = [member for member in members if member.drift]
+    if not drifted:
+        return []
+    lines = ["", "Parameters that differ from the stub's:", ""]
+    lines += [f"- `{m.name}`: {'; '.join(m.drift)}." for m in drifted]
+    return lines
 
 
 def _status(status: Status, bold: bool = False) -> str:
