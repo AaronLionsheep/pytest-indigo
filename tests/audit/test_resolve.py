@@ -1,4 +1,5 @@
 import ast
+import sys
 import textwrap
 from types import SimpleNamespace
 
@@ -9,6 +10,7 @@ from pytest_indigo.audit.resolve import (
     AuditResult,
     MemberResult,
     Status,
+    _assigned_to_self,
     _drift,
     audit,
     classify,
@@ -1184,3 +1186,145 @@ class TestDrift:
             ("f", ("missing `a`",)),
             ("g", ()),
         ]
+
+
+# MARK: _assigned_to_self()
+class AssignsToSelf:
+    annotation_only: int
+
+    def __init__(self):
+        self.plain = 1
+        self.annotated: int = 2
+        self.first, self.second = 1, 2
+        sys.not_self = 3
+        print(self.just_read)
+
+    def later(self):
+        self.in_another_method = 4
+
+        def inner():
+            self.in_nested_function = 5
+
+        class Local:
+            def method(self):
+                self.in_nested_class = 6
+
+
+class InheritsFromAssigner(AssignsToSelf):
+    def __init__(self):
+        self.own = 1
+
+
+class TestAssignedToSelf:
+    def test_assignments_in_any_method(self):
+        assigned = _assigned_to_self(AssignsToSelf)
+
+        assert {"plain", "in_another_method"} <= assigned
+
+    def test_annotated_and_tuple_assignments(self):
+        assigned = _assigned_to_self(AssignsToSelf)
+
+        assert {"annotated", "first", "second"} <= assigned
+
+    def test_nested_functions_and_classes_are_included(self):
+        assert {"in_nested_function", "in_nested_class"} <= _assigned_to_self(
+            AssignsToSelf
+        )
+
+    def test_exactly_the_assigned_names(self):
+        assert _assigned_to_self(AssignsToSelf) == frozenset(
+            {
+                "plain",
+                "annotated",
+                "first",
+                "second",
+                "in_another_method",
+                "in_nested_function",
+                "in_nested_class",
+            }
+        )
+
+    def test_other_objects_and_reads_are_not_included(self):
+        assigned = _assigned_to_self(AssignsToSelf)
+
+        assert "not_self" not in assigned
+        assert "just_read" not in assigned
+        assert "annotation_only" not in assigned
+
+    def test_only_the_classs_own_methods(self):
+        assert _assigned_to_self(InheritsFromAssigner) == frozenset({"own"})
+
+    def test_class_without_assignments(self):
+        class Empty:
+            def method(self):
+                return 1
+
+        assert _assigned_to_self(Empty) == frozenset()
+
+    def test_builtin_class(self):
+        assert _assigned_to_self(dict) == frozenset()
+        assert _assigned_to_self(int) == frozenset()
+
+    def test_class_without_source(self):
+        namespace = {}
+        exec("class Dynamic:\n    def __init__(self):\n        self.x = 1", namespace)  # noqa: S102
+
+        assert _assigned_to_self(namespace["Dynamic"]) == frozenset()
+
+    def test_class_defined_in_a_function_is_dedented(self):
+        class Local:
+            def __init__(self):
+                self.value = 1
+
+        assert _assigned_to_self(Local) == frozenset({"value"})
+
+    def test_instance_attribute_set_in_init_is_implemented(self):
+        classes = audit_classes(
+            "class Thing:\n    logger: str\n    other: str",
+            SimpleNamespace(Thing=type("Thing", (AssignsToSelf,), {})),
+        )
+
+        assert statuses(classes["indigo.Thing"].members) == {
+            "logger": Status.MISSING,
+            "other": Status.MISSING,
+        }
+
+    def test_attribute_assigned_in_init(self):
+        classes = audit_classes(
+            "class Thing:\n    plain: str\n    missing: str",
+            SimpleNamespace(Thing=AssignsToSelf),
+        )
+
+        assert statuses(classes["indigo.Thing"].members) == {
+            "plain": Status.IMPLEMENTED,
+            "missing": Status.MISSING,
+        }
+
+    def test_attribute_assigned_in_a_base_class_init(self):
+        classes = audit_classes(
+            "class Thing:\n    plain: str\n    own: str\n    missing: str",
+            SimpleNamespace(Thing=InheritsFromAssigner),
+        )
+
+        assert statuses(classes["indigo.Thing"].members) == {
+            "plain": Status.IMPLEMENTED,
+            "own": Status.IMPLEMENTED,
+            "missing": Status.MISSING,
+        }
+
+    def test_unannotated_stub_attribute_assigned_in_init(self):
+        classes = audit_classes(
+            "class Thing:\n    plain = 1", SimpleNamespace(Thing=AssignsToSelf)
+        )
+
+        assert statuses(classes["indigo.Thing"].members) == {
+            "plain": Status.IMPLEMENTED
+        }
+
+    def test_method_stub_member_is_not_helped_by_self_assignment(self):
+        classes = audit_classes(
+            "class Thing:\n    def plain(self): ...",
+            SimpleNamespace(Thing=AssignsToSelf),
+        )
+
+        assert statuses(classes["indigo.Thing"].members) == {"plain": Status.MISSING}
