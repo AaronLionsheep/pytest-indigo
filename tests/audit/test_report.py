@@ -401,11 +401,11 @@ class TestToMarkdown:
         assert lines[start : start + 8] == [
             "Every member of the stubs has one status:",
             "",
-            "- **Implemented**: works like Indigo.",
-            "- **Partial**: works in part, and warns with `PartiallyImplementedWarning` when used.",
-            "- **Not implemented**: raises `NotImplementedException` when used.",
-            "- **Empty**: the body is only a docstring, `...` or `pass`, so it returns `None` silently.",
-            "- **Missing**: not in the mock.",
+            "- 🟢 **Implemented**: works like Indigo.",
+            "- 🟡 **Partial**: works in part, and warns with `PartiallyImplementedWarning` when used.",
+            "- 🔴 **Not implemented**: raises `NotImplementedException` when used.",
+            "- 🔴 **Empty**: the body is only a docstring, `...` or `pass`, so it returns `None` silently.",
+            "- 🔴 **Missing**: not in the mock.",
             "",
         ]
 
@@ -427,11 +427,11 @@ class TestToMarkdown:
             "",
             "| Status | Members |",
             "|---|---:|",
-            "| Implemented | 5 |",
-            "| Partial | 1 |",
-            "| Not implemented | 1 |",
-            "| Empty | 2 |",
-            "| Missing | 2 |",
+            "| 🟢 Implemented | 5 |",
+            "| 🟡 Partial | 1 |",
+            "| 🔴 Not implemented | 1 |",
+            "| 🔴 Empty | 2 |",
+            "| 🔴 Missing | 2 |",
             "| **Total** | **11** |",
             "",
             "| API | Coverage | Implemented |",
@@ -508,9 +508,9 @@ class TestToMarkdown:
 
     def test_totals_leave_out_hidden_exports(self, lines):
         # indigo.DeviceList, a class export under the access path indigo.devices, is not listed or counted
-        assert "| Implemented | 5 |" in lines
+        assert "| 🟢 Implemented | 5 |" in lines
         assert "| **Total** | **11** |" in lines
-        assert "| `indigo.DeviceList` | class | Implemented |" not in lines
+        assert "| `indigo.DeviceList` | class | 🟢 Implemented |" not in lines
 
     def test_json_still_counts_hidden_exports(self, markdown_result):
         data = json.loads(to_json(markdown_result, stubs="indigo-stubs/"))
@@ -541,7 +541,7 @@ class TestToMarkdown:
             "",
             "| Member | Kind | Status |",
             "|---|---|---|",
-            "| `id` | attribute | Implemented |",
+            "| `id` | attribute | 🟢 Implemented |",
             "",
         ]
 
@@ -562,7 +562,7 @@ class TestToMarkdown:
             "",
             "| Member | Kind | Status |",
             "|---|---|---|",
-            "| `create` | method | Missing |",
+            "| `create` | method | 🔴 Missing |",
             "",
             "### `indigo.Device`",
         ]
@@ -603,13 +603,13 @@ class TestToMarkdown:
             "",
             "| Member | Kind | Status |",
             "|---|---|---|",
-            "| `indigo.utils.helper` | method | Missing |",
+            "| `indigo.utils.helper` | method | 🔴 Missing |",
         ]
 
     def test_module_row_listed_before_class_members(self, lines):
         assert section(lines, "### `indigo.devices`", 12)[8:] == [
-            "| `indigo.devices` | attribute | Implemented |",
-            "| `iter` | method | Implemented |",
+            "| `indigo.devices` | attribute | 🟢 Implemented |",
+            "| `iter` | method | 🟢 Implemented |",
             "",
             "### `indigo.Bare`",
         ]

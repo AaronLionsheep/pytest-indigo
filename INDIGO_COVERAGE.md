@@ -6,11 +6,11 @@ The report follows the Indigo Object Model (IOM) reference. Each entry is named 
 
 Every member of the stubs has one status:
 
-- **Implemented**: works like Indigo.
-- **Partial**: works in part, and warns with `PartiallyImplementedWarning` when used.
-- **Not implemented**: raises `NotImplementedException` when used.
-- **Empty**: the body is only a docstring, `...` or `pass`, so it returns `None` silently.
-- **Missing**: not in the mock.
+- 🟢 **Implemented**: works like Indigo.
+- 🟡 **Partial**: works in part, and warns with `PartiallyImplementedWarning` when used.
+- 🔴 **Not implemented**: raises `NotImplementedException` when used.
+- 🔴 **Empty**: the body is only a docstring, `...` or `pass`, so it returns `None` silently.
+- 🔴 **Missing**: not in the mock.
 
 Coverage is the share of members that are implemented:
 
@@ -22,11 +22,11 @@ Coverage is the share of members that are implemented:
 
 | Status | Members |
 |---|---:|
-| Implemented | 401 |
-| Partial | 3 |
-| Not implemented | 15 |
-| Empty | 203 |
-| Missing | 553 |
+| 🟢 Implemented | 401 |
+| 🟡 Partial | 3 |
+| 🔴 Not implemented | 15 |
+| 🔴 Empty | 203 |
+| 🔴 Missing | 553 |
 | **Total** | **1175** |
 
 | API | Coverage | Implemented |
@@ -192,14 +192,14 @@ Stub class `BaseElem`, mocked by `pytest_indigo.indigo.base.element.BaseElem`, f
 
 | Member | Kind | Status |
 |---|---|---|
-| `id` | property | Implemented |
-| `name` | property | Implemented |
-| `description` | property | Implemented |
-| `remoteDisplay` | property | Implemented |
-| `globalProps` | property | Implemented |
-| `ownerProps` | property | Implemented |
-| `pluginProps` | property | Implemented |
-| `sharedProps` | property | Implemented |
+| `id` | property | 🟢 Implemented |
+| `name` | property | 🟢 Implemented |
+| `description` | property | 🟢 Implemented |
+| `remoteDisplay` | property | 🟢 Implemented |
+| `globalProps` | property | 🟢 Implemented |
+| `ownerProps` | property | 🟢 Implemented |
+| `pluginProps` | property | 🟢 Implemented |
+| `sharedProps` | property | 🟢 Implemented |
 
 ### Every collection
 
@@ -211,21 +211,21 @@ Stub class `_ElemCollection`, mocked by `pytest_indigo.indigo.base.collection._E
 
 | Member | Kind | Status |
 |---|---|---|
-| `folders` | attribute | Implemented |
-| `__getitem__` | method | Empty |
-| `__contains__` | method | Empty |
-| `__iter__` | method | Empty |
-| `__len__` | method | Empty |
-| `get` | method | Empty |
-| `keys` | method | Empty |
-| `has_key` | method | Empty |
-| `iter` | method | Empty |
-| `itervalues` | method | Empty |
-| `iterkeys` | method | Empty |
-| `len` | method | Empty |
-| `getName` | method | Empty |
-| `getId` | method | Empty |
-| `subscribeToChanges` | method | Empty |
+| `folders` | attribute | 🟢 Implemented |
+| `__getitem__` | method | 🔴 Empty |
+| `__contains__` | method | 🔴 Empty |
+| `__iter__` | method | 🔴 Empty |
+| `__len__` | method | 🔴 Empty |
+| `get` | method | 🔴 Empty |
+| `keys` | method | 🔴 Empty |
+| `has_key` | method | 🔴 Empty |
+| `iter` | method | 🔴 Empty |
+| `itervalues` | method | 🔴 Empty |
+| `iterkeys` | method | 🔴 Empty |
+| `len` | method | 🔴 Empty |
+| `getName` | method | 🔴 Empty |
+| `getId` | method | 🔴 Empty |
+| `subscribeToChanges` | method | 🔴 Empty |
 
 ## Devices
 
@@ -241,12 +241,12 @@ Also has the members of [Every collection](#every-collection).
 
 | Member | Kind | Status |
 |---|---|---|
-| `indigo.devices` | attribute | Implemented |
-| `__getitem__` | method | Empty |
-| `__iter__` | method | Empty |
-| `iter` | method | Empty |
-| `itervalues` | method | Empty |
-| `iterkeys` | method | Empty |
+| `indigo.devices` | attribute | 🟢 Implemented |
+| `__getitem__` | method | 🔴 Empty |
+| `__iter__` | method | 🔴 Empty |
+| `iter` | method | 🔴 Empty |
+| `itervalues` | method | 🔴 Empty |
+| `iterkeys` | method | 🔴 Empty |
 
 ### `indigo.device.*`
 
@@ -256,36 +256,36 @@ Stub class `DeviceCmds`, mocked by `pytest_indigo.indigo.device.commands.DeviceC
 
 | Member | Kind | Status |
 |---|---|---|
-| `indigo.device` | attribute | Implemented |
-| `supported_device_types` | attribute | Implemented |
-| `supports_device` | method | Empty |
-| `create` | method | Empty |
-| `duplicate` | method | Empty |
-| `delete` | method | Empty |
-| `getDependencies` | method | Partial |
-| `getGroupList` | method | Partial |
-| `groupWithDevice` | method | Empty |
-| `ungroupDevice` | method | Empty |
-| `moveToFolder` | method | Empty |
-| `displayInRemoteUI` | method | Empty |
-| `enable` | method | Empty |
-| `changeDeviceTypeId` | method | Empty |
-| `x10ChangeAddress` | method | Not implemented |
-| `x10ChangeModel` | method | Not implemented |
-| `removeDelayedActions` | method | Empty |
-| `allOff` | method | Empty |
-| `beep` | method | Empty |
-| `statusRequest` | method | Empty |
-| `ping` | method | Empty |
-| `turnOn` | method | Empty |
-| `turnOff` | method | Empty |
-| `toggle` | method | Empty |
-| `lock` | method | Empty |
-| `unlock` | method | Empty |
-| `open` | method | Empty |
-| `close` | method | Empty |
-| `energyResetTotal` | method | Empty |
-| `energyUpdate` | method | Empty |
+| `indigo.device` | attribute | 🟢 Implemented |
+| `supported_device_types` | attribute | 🟢 Implemented |
+| `supports_device` | method | 🔴 Empty |
+| `create` | method | 🔴 Empty |
+| `duplicate` | method | 🔴 Empty |
+| `delete` | method | 🔴 Empty |
+| `getDependencies` | method | 🟡 Partial |
+| `getGroupList` | method | 🟡 Partial |
+| `groupWithDevice` | method | 🔴 Empty |
+| `ungroupDevice` | method | 🔴 Empty |
+| `moveToFolder` | method | 🔴 Empty |
+| `displayInRemoteUI` | method | 🔴 Empty |
+| `enable` | method | 🔴 Empty |
+| `changeDeviceTypeId` | method | 🔴 Empty |
+| `x10ChangeAddress` | method | 🔴 Not implemented |
+| `x10ChangeModel` | method | 🔴 Not implemented |
+| `removeDelayedActions` | method | 🔴 Empty |
+| `allOff` | method | 🔴 Empty |
+| `beep` | method | 🔴 Empty |
+| `statusRequest` | method | 🔴 Empty |
+| `ping` | method | 🔴 Empty |
+| `turnOn` | method | 🔴 Empty |
+| `turnOff` | method | 🔴 Empty |
+| `toggle` | method | 🔴 Empty |
+| `lock` | method | 🔴 Empty |
+| `unlock` | method | 🔴 Empty |
+| `open` | method | 🔴 Empty |
+| `close` | method | 🔴 Empty |
+| `energyResetTotal` | method | 🔴 Empty |
+| `energyUpdate` | method | 🔴 Empty |
 
 ### `indigo.relay.*`
 
@@ -297,10 +297,10 @@ Also has the members of [`indigo.device.*`](#indigodevice).
 
 | Member | Kind | Status |
 |---|---|---|
-| `indigo.relay` | attribute | Implemented |
-| `allLightsOff` | method | Empty |
-| `allLightsOn` | method | Empty |
-| `setLedState` | method | Empty |
+| `indigo.relay` | attribute | 🟢 Implemented |
+| `allLightsOff` | method | 🔴 Empty |
+| `allLightsOn` | method | 🔴 Empty |
+| `setLedState` | method | 🔴 Empty |
 
 ### `indigo.dimmer.*`
 
@@ -312,11 +312,11 @@ Also has the members of [`indigo.relay.*`](#indigorelay).
 
 | Member | Kind | Status |
 |---|---|---|
-| `indigo.dimmer` | attribute | Implemented |
-| `brighten` | method | Empty |
-| `dim` | method | Empty |
-| `setBrightness` | method | Empty |
-| `setColorLevels` | method | Empty |
+| `indigo.dimmer` | attribute | 🟢 Implemented |
+| `brighten` | method | 🔴 Empty |
+| `dim` | method | 🔴 Empty |
+| `setBrightness` | method | 🔴 Empty |
+| `setColorLevels` | method | 🔴 Empty |
 
 ### `indigo.sensor.*`
 
@@ -328,8 +328,8 @@ Also has the members of [`indigo.device.*`](#indigodevice).
 
 | Member | Kind | Status |
 |---|---|---|
-| `indigo.sensor` | attribute | Implemented |
-| `setOnState` | method | Empty |
+| `indigo.sensor` | attribute | 🟢 Implemented |
+| `setOnState` | method | 🔴 Empty |
 
 ### `indigo.speedcontrol.*`
 
@@ -341,11 +341,11 @@ Also has the members of [`indigo.device.*`](#indigodevice).
 
 | Member | Kind | Status |
 |---|---|---|
-| `indigo.speedcontrol` | attribute | Implemented |
-| `increaseSpeedIndex` | method | Empty |
-| `decreaseSpeedIndex` | method | Empty |
-| `setSpeedLevel` | method | Empty |
-| `setSpeedIndex` | method | Empty |
+| `indigo.speedcontrol` | attribute | 🟢 Implemented |
+| `increaseSpeedIndex` | method | 🔴 Empty |
+| `decreaseSpeedIndex` | method | 🔴 Empty |
+| `setSpeedLevel` | method | 🔴 Empty |
+| `setSpeedIndex` | method | 🔴 Empty |
 
 ### `indigo.thermostat.*`
 
@@ -357,15 +357,15 @@ Also has the members of [`indigo.device.*`](#indigodevice).
 
 | Member | Kind | Status |
 |---|---|---|
-| `indigo.thermostat` | attribute | Implemented |
-| `setHvacMode` | method | Empty |
-| `setFanMode` | method | Empty |
-| `setCoolSetpoint` | method | Empty |
-| `setHeatSetpoint` | method | Empty |
-| `increaseCoolSetpoint` | method | Empty |
-| `decreaseCoolSetpoint` | method | Empty |
-| `increaseHeatSetpoint` | method | Empty |
-| `decreaseHeatSetpoint` | method | Empty |
+| `indigo.thermostat` | attribute | 🟢 Implemented |
+| `setHvacMode` | method | 🔴 Empty |
+| `setFanMode` | method | 🔴 Empty |
+| `setCoolSetpoint` | method | 🔴 Empty |
+| `setHeatSetpoint` | method | 🔴 Empty |
+| `increaseCoolSetpoint` | method | 🔴 Empty |
+| `decreaseCoolSetpoint` | method | 🔴 Empty |
+| `increaseHeatSetpoint` | method | 🔴 Empty |
+| `decreaseHeatSetpoint` | method | 🔴 Empty |
 
 ### `indigo.sprinkler.*`
 
@@ -377,15 +377,15 @@ Also has the members of [`indigo.device.*`](#indigodevice).
 
 | Member | Kind | Status |
 |---|---|---|
-| `indigo.sprinkler` | attribute | Implemented |
-| `nextZone` | method | Empty |
-| `previousZone` | method | Empty |
-| `pause` | method | Empty |
-| `resume` | method | Empty |
-| `run` | method | Empty |
-| `stop` | method | Empty |
-| `setActiveZone` | method | Empty |
-| `turnOnZone` | method | Empty |
+| `indigo.sprinkler` | attribute | 🟢 Implemented |
+| `nextZone` | method | 🔴 Empty |
+| `previousZone` | method | 🔴 Empty |
+| `pause` | method | 🔴 Empty |
+| `resume` | method | 🔴 Empty |
+| `run` | method | 🔴 Empty |
+| `stop` | method | 🔴 Empty |
+| `setActiveZone` | method | 🔴 Empty |
+| `turnOnZone` | method | 🔴 Empty |
 
 ### `indigo.iodevice.*`
 
@@ -397,8 +397,8 @@ Also has the members of [`indigo.device.*`](#indigodevice).
 
 | Member | Kind | Status |
 |---|---|---|
-| `indigo.iodevice` | attribute | Implemented |
-| `setBinaryOutput` | method | Empty |
+| `indigo.iodevice` | attribute | 🟢 Implemented |
+| `setBinaryOutput` | method | 🔴 Empty |
 
 ### `indigo.Device`
 
@@ -410,47 +410,47 @@ Also has the members of [Every element](#every-element).
 
 | Member | Kind | Status |
 |---|---|---|
-| `indigo.Device` | class | Implemented |
-| `configured` | property | Empty |
-| `enabled` | property | Empty |
-| `protocol` | property | Empty |
-| `model` | property | Empty |
-| `subType` | property | Empty |
-| `subModel` | property | Empty |
-| `version` | property | Empty |
-| `address` | property | Empty |
-| `deviceTypeId` | property | Empty |
-| `pluginId` | property | Empty |
-| `errorState` | property | Empty |
-| `displayStateId` | property | Empty |
-| `displayStateValRaw` | property | Empty |
-| `displayStateValUi` | property | Empty |
-| `displayStateImageSel` | property | Empty |
-| `states` | property | Empty |
-| `buttonGroupCount` | property | Empty |
-| `lastChanged` | property | Empty |
-| `lastSuccessfulComm` | property | Empty |
-| `batteryLevel` | property | Empty |
-| `energyCurLevel` | property | Empty |
-| `energyAccumTotal` | property | Empty |
-| `energyAccumBaseTime` | property | Empty |
-| `energyAccumTimeDelta` | property | Empty |
-| `folderId` | property | Empty |
-| `supportsOnState` | property | Empty |
-| `supportsAllLightsOnOff` | property | Empty |
-| `supportsAllOff` | property | Empty |
-| `supportsStatusRequest` | property | Empty |
-| `refreshFromServer` | method | Empty |
-| `replaceOnServer` | method | Empty |
-| `replacePluginPropsOnServer` | method | Empty |
-| `replaceSharedPropsOnServer` | method | Empty |
-| `setErrorStateOnServer` | method | Empty |
-| `stateListOrDisplayStateIdChanged` | method | Empty |
-| `updateStateOnServer` | method | Empty |
-| `updateStatesOnServer` | method | Empty |
-| `updateStateImageOnServer` | method | Empty |
-| `updateTimeStampOnServer` | method | Empty |
-| `__iter__` | method | Empty |
+| `indigo.Device` | class | 🟢 Implemented |
+| `configured` | property | 🔴 Empty |
+| `enabled` | property | 🔴 Empty |
+| `protocol` | property | 🔴 Empty |
+| `model` | property | 🔴 Empty |
+| `subType` | property | 🔴 Empty |
+| `subModel` | property | 🔴 Empty |
+| `version` | property | 🔴 Empty |
+| `address` | property | 🔴 Empty |
+| `deviceTypeId` | property | 🔴 Empty |
+| `pluginId` | property | 🔴 Empty |
+| `errorState` | property | 🔴 Empty |
+| `displayStateId` | property | 🔴 Empty |
+| `displayStateValRaw` | property | 🔴 Empty |
+| `displayStateValUi` | property | 🔴 Empty |
+| `displayStateImageSel` | property | 🔴 Empty |
+| `states` | property | 🔴 Empty |
+| `buttonGroupCount` | property | 🔴 Empty |
+| `lastChanged` | property | 🔴 Empty |
+| `lastSuccessfulComm` | property | 🔴 Empty |
+| `batteryLevel` | property | 🔴 Empty |
+| `energyCurLevel` | property | 🔴 Empty |
+| `energyAccumTotal` | property | 🔴 Empty |
+| `energyAccumBaseTime` | property | 🔴 Empty |
+| `energyAccumTimeDelta` | property | 🔴 Empty |
+| `folderId` | property | 🔴 Empty |
+| `supportsOnState` | property | 🔴 Empty |
+| `supportsAllLightsOnOff` | property | 🔴 Empty |
+| `supportsAllOff` | property | 🔴 Empty |
+| `supportsStatusRequest` | property | 🔴 Empty |
+| `refreshFromServer` | method | 🔴 Empty |
+| `replaceOnServer` | method | 🔴 Empty |
+| `replacePluginPropsOnServer` | method | 🔴 Empty |
+| `replaceSharedPropsOnServer` | method | 🔴 Empty |
+| `setErrorStateOnServer` | method | 🔴 Empty |
+| `stateListOrDisplayStateIdChanged` | method | 🔴 Empty |
+| `updateStateOnServer` | method | 🔴 Empty |
+| `updateStatesOnServer` | method | 🔴 Empty |
+| `updateStateImageOnServer` | method | 🔴 Empty |
+| `updateTimeStampOnServer` | method | 🔴 Empty |
+| `__iter__` | method | 🔴 Empty |
 
 ### `indigo.RelayDevice`
 
@@ -462,10 +462,10 @@ Also has the members of [`indigo.Device`](#indigodevice-1).
 
 | Member | Kind | Status |
 |---|---|---|
-| `indigo.RelayDevice` | class | Implemented |
-| `onState` | property | Empty |
-| `buttonConfiguredCount` | property | Empty |
-| `ledStates` | property | Empty |
+| `indigo.RelayDevice` | class | 🟢 Implemented |
+| `onState` | property | 🔴 Empty |
+| `buttonConfiguredCount` | property | 🔴 Empty |
+| `ledStates` | property | 🔴 Empty |
 
 ### `indigo.DimmerDevice`
 
@@ -477,23 +477,23 @@ Also has the members of [`indigo.RelayDevice`](#indigorelaydevice).
 
 | Member | Kind | Status |
 |---|---|---|
-| `indigo.DimmerDevice` | class | Implemented |
-| `brightness` | property | Empty |
-| `defaultBrightness` | property | Empty |
-| `onBrightensToDefaultToggle` | property | Empty |
-| `onBrightensToLast` | property | Empty |
-| `supportsColor` | property | Empty |
-| `supportsRGB` | property | Empty |
-| `supportsWhite` | property | Empty |
-| `supportsTwoWhiteLevels` | property | Empty |
-| `supportsWhiteTemperature` | property | Empty |
-| `supportsRGBandWhiteSimultaneously` | property | Empty |
-| `redLevel` | property | Empty |
-| `greenLevel` | property | Empty |
-| `blueLevel` | property | Empty |
-| `whiteLevel` | property | Empty |
-| `whiteLevel2` | property | Empty |
-| `whiteTemperature` | property | Empty |
+| `indigo.DimmerDevice` | class | 🟢 Implemented |
+| `brightness` | property | 🔴 Empty |
+| `defaultBrightness` | property | 🔴 Empty |
+| `onBrightensToDefaultToggle` | property | 🔴 Empty |
+| `onBrightensToLast` | property | 🔴 Empty |
+| `supportsColor` | property | 🔴 Empty |
+| `supportsRGB` | property | 🔴 Empty |
+| `supportsWhite` | property | 🔴 Empty |
+| `supportsTwoWhiteLevels` | property | 🔴 Empty |
+| `supportsWhiteTemperature` | property | 🔴 Empty |
+| `supportsRGBandWhiteSimultaneously` | property | 🔴 Empty |
+| `redLevel` | property | 🔴 Empty |
+| `greenLevel` | property | 🔴 Empty |
+| `blueLevel` | property | 🔴 Empty |
+| `whiteLevel` | property | 🔴 Empty |
+| `whiteLevel2` | property | 🔴 Empty |
+| `whiteTemperature` | property | 🔴 Empty |
 
 ### `indigo.SensorDevice`
 
@@ -505,12 +505,12 @@ Also has the members of [`indigo.Device`](#indigodevice-1).
 
 | Member | Kind | Status |
 |---|---|---|
-| `indigo.SensorDevice` | class | Implemented |
-| `onState` | property | Empty |
-| `allowOnStateChange` | property | Empty |
-| `sensorValue` | property | Empty |
-| `allowSensorValueChange` | property | Empty |
-| `supportsSensorValue` | property | Empty |
+| `indigo.SensorDevice` | class | 🟢 Implemented |
+| `onState` | property | 🔴 Empty |
+| `allowOnStateChange` | property | 🔴 Empty |
+| `sensorValue` | property | 🔴 Empty |
+| `allowSensorValueChange` | property | 🔴 Empty |
+| `supportsSensorValue` | property | 🔴 Empty |
 
 ### `indigo.SpeedControlDevice`
 
@@ -522,11 +522,11 @@ Also has the members of [`indigo.Device`](#indigodevice-1).
 
 | Member | Kind | Status |
 |---|---|---|
-| `indigo.SpeedControlDevice` | class | Implemented |
-| `onState` | property | Empty |
-| `speedLevel` | property | Empty |
-| `speedIndex` | property | Empty |
-| `speedIndexCount` | property | Empty |
+| `indigo.SpeedControlDevice` | class | 🟢 Implemented |
+| `onState` | property | 🔴 Empty |
+| `speedLevel` | property | 🔴 Empty |
+| `speedIndex` | property | 🔴 Empty |
+| `speedIndexCount` | property | 🔴 Empty |
 
 ### `indigo.ThermostatDevice`
 
@@ -538,37 +538,37 @@ Also has the members of [`indigo.Device`](#indigodevice-1).
 
 | Member | Kind | Status |
 |---|---|---|
-| `indigo.ThermostatDevice` | class | Implemented |
-| `hvacMode` | property | Empty |
-| `fanMode` | property | Empty |
-| `coolSetpoint` | property | Empty |
-| `heatSetpoint` | property | Empty |
-| `temperatures` | property | Empty |
-| `humidities` | property | Empty |
-| `coolSetpoints` | property | Empty |
-| `heatSetpoints` | property | Empty |
-| `hvacOperationModeIsOff` | property | Empty |
-| `hvacOperationModeIsHeat` | property | Empty |
-| `hvacOperationModeIsCool` | property | Empty |
-| `hvacOperationModeIsHeatCool` | property | Empty |
-| `hvacOperationModeIsProgramHeat` | property | Empty |
-| `hvacOperationModeIsProgramCool` | property | Empty |
-| `hvacOperationModeIsProgramHeatCool` | property | Empty |
-| `hvacFanModeIsAuto` | property | Empty |
-| `hvacFanModeIsAlwaysOn` | property | Empty |
-| `fanIsOn` | property | Empty |
-| `coolIsOn` | property | Empty |
-| `heatIsOn` | property | Empty |
-| `temperatureInputsAll` | property | Empty |
-| `humidityInputsAll` | property | Empty |
-| `numTemperatureInputs` | property | Empty |
-| `numHumidityInputs` | property | Empty |
-| `supportsHvacOperationMode` | property | Empty |
-| `supportsHvacFanMode` | property | Empty |
-| `supportsCoolSetpoint` | property | Empty |
-| `supportsHeatSetpoint` | property | Empty |
-| `supportsTemperatureReporting` | property | Empty |
-| `supportsHumidityReporting` | property | Empty |
+| `indigo.ThermostatDevice` | class | 🟢 Implemented |
+| `hvacMode` | property | 🔴 Empty |
+| `fanMode` | property | 🔴 Empty |
+| `coolSetpoint` | property | 🔴 Empty |
+| `heatSetpoint` | property | 🔴 Empty |
+| `temperatures` | property | 🔴 Empty |
+| `humidities` | property | 🔴 Empty |
+| `coolSetpoints` | property | 🔴 Empty |
+| `heatSetpoints` | property | 🔴 Empty |
+| `hvacOperationModeIsOff` | property | 🔴 Empty |
+| `hvacOperationModeIsHeat` | property | 🔴 Empty |
+| `hvacOperationModeIsCool` | property | 🔴 Empty |
+| `hvacOperationModeIsHeatCool` | property | 🔴 Empty |
+| `hvacOperationModeIsProgramHeat` | property | 🔴 Empty |
+| `hvacOperationModeIsProgramCool` | property | 🔴 Empty |
+| `hvacOperationModeIsProgramHeatCool` | property | 🔴 Empty |
+| `hvacFanModeIsAuto` | property | 🔴 Empty |
+| `hvacFanModeIsAlwaysOn` | property | 🔴 Empty |
+| `fanIsOn` | property | 🔴 Empty |
+| `coolIsOn` | property | 🔴 Empty |
+| `heatIsOn` | property | 🔴 Empty |
+| `temperatureInputsAll` | property | 🔴 Empty |
+| `humidityInputsAll` | property | 🔴 Empty |
+| `numTemperatureInputs` | property | 🔴 Empty |
+| `numHumidityInputs` | property | 🔴 Empty |
+| `supportsHvacOperationMode` | property | 🔴 Empty |
+| `supportsHvacFanMode` | property | 🔴 Empty |
+| `supportsCoolSetpoint` | property | 🔴 Empty |
+| `supportsHeatSetpoint` | property | 🔴 Empty |
+| `supportsTemperatureReporting` | property | 🔴 Empty |
+| `supportsHumidityReporting` | property | 🔴 Empty |
 
 ### `indigo.SprinklerDevice`
 
@@ -580,15 +580,15 @@ Also has the members of [`indigo.Device`](#indigodevice-1).
 
 | Member | Kind | Status |
 |---|---|---|
-| `indigo.SprinklerDevice` | class | Implemented |
-| `activeZone` | property | Empty |
-| `zoneCount` | property | Empty |
-| `zoneEnableList` | property | Empty |
-| `zoneNames` | property | Empty |
-| `zoneMaxDurations` | property | Empty |
-| `zoneScheduledDurations` | property | Empty |
-| `pausedScheduleZone` | property | Empty |
-| `pausedScheduleRemainingZoneDuration` | property | Empty |
+| `indigo.SprinklerDevice` | class | 🟢 Implemented |
+| `activeZone` | property | 🔴 Empty |
+| `zoneCount` | property | 🔴 Empty |
+| `zoneEnableList` | property | 🔴 Empty |
+| `zoneNames` | property | 🔴 Empty |
+| `zoneMaxDurations` | property | 🔴 Empty |
+| `zoneScheduledDurations` | property | 🔴 Empty |
+| `pausedScheduleZone` | property | 🔴 Empty |
+| `pausedScheduleRemainingZoneDuration` | property | 🔴 Empty |
 
 ### `indigo.MultiIODevice`
 
@@ -600,15 +600,15 @@ Also has the members of [`indigo.Device`](#indigodevice-1).
 
 | Member | Kind | Status |
 |---|---|---|
-| `indigo.MultiIODevice` | class | Implemented |
-| `analogInputCount` | property | Empty |
-| `binaryInputCount` | property | Empty |
-| `sensorInputCount` | property | Empty |
-| `binaryOutputCount` | property | Empty |
-| `analogInputs` | property | Empty |
-| `binaryInputs` | property | Empty |
-| `sensorInputs` | property | Empty |
-| `binaryOutputs` | property | Empty |
+| `indigo.MultiIODevice` | class | 🟢 Implemented |
+| `analogInputCount` | property | 🔴 Empty |
+| `binaryInputCount` | property | 🔴 Empty |
+| `sensorInputCount` | property | 🔴 Empty |
+| `binaryOutputCount` | property | 🔴 Empty |
+| `analogInputs` | property | 🔴 Empty |
+| `binaryInputs` | property | 🔴 Empty |
+| `sensorInputs` | property | 🔴 Empty |
+| `binaryOutputs` | property | 🔴 Empty |
 
 ## Variables
 
@@ -624,12 +624,12 @@ Also has the members of [Every collection](#every-collection).
 
 | Member | Kind | Status |
 |---|---|---|
-| `indigo.variables` | attribute | Missing |
-| `__getitem__` | method | Missing |
-| `__iter__` | method | Missing |
-| `iter` | method | Missing |
-| `itervalues` | method | Missing |
-| `iterkeys` | method | Missing |
+| `indigo.variables` | attribute | 🔴 Missing |
+| `__getitem__` | method | 🔴 Missing |
+| `__iter__` | method | 🔴 Missing |
+| `iter` | method | 🔴 Missing |
+| `itervalues` | method | 🔴 Missing |
+| `iterkeys` | method | 🔴 Missing |
 
 ### `indigo.variable.*`
 
@@ -639,14 +639,14 @@ Stub class `VariableCmds`. Not in the mock.
 
 | Member | Kind | Status |
 |---|---|---|
-| `indigo.variable` | attribute | Missing |
-| `create` | method | Missing |
-| `duplicate` | method | Missing |
-| `delete` | method | Missing |
-| `getDependencies` | method | Missing |
-| `moveToFolder` | method | Missing |
-| `updateValue` | method | Missing |
-| `displayInRemoteUI` | method | Missing |
+| `indigo.variable` | attribute | 🔴 Missing |
+| `create` | method | 🔴 Missing |
+| `duplicate` | method | 🔴 Missing |
+| `delete` | method | 🔴 Missing |
+| `getDependencies` | method | 🔴 Missing |
+| `moveToFolder` | method | 🔴 Missing |
+| `updateValue` | method | 🔴 Missing |
+| `displayInRemoteUI` | method | 🔴 Missing |
 
 ### `indigo.Variable`
 
@@ -658,16 +658,16 @@ Also has the members of [Every element](#every-element).
 
 | Member | Kind | Status |
 |---|---|---|
-| `indigo.Variable` | class | Missing |
-| `value` | property | Missing |
-| `readOnly` | property | Missing |
-| `folderId` | property | Missing |
-| `refreshFromServer` | method | Missing |
-| `replaceOnServer` | method | Missing |
-| `replacePluginPropsOnServer` | method | Missing |
-| `replaceSharedPropsOnServer` | method | Missing |
-| `getValue` | method | Missing |
-| `__iter__` | method | Missing |
+| `indigo.Variable` | class | 🔴 Missing |
+| `value` | property | 🔴 Missing |
+| `readOnly` | property | 🔴 Missing |
+| `folderId` | property | 🔴 Missing |
+| `refreshFromServer` | method | 🔴 Missing |
+| `replaceOnServer` | method | 🔴 Missing |
+| `replacePluginPropsOnServer` | method | 🔴 Missing |
+| `replaceSharedPropsOnServer` | method | 🔴 Missing |
+| `getValue` | method | 🔴 Missing |
+| `__iter__` | method | 🔴 Missing |
 
 ## Triggers
 
@@ -683,12 +683,12 @@ Also has the members of [Every collection](#every-collection).
 
 | Member | Kind | Status |
 |---|---|---|
-| `indigo.triggers` | attribute | Missing |
-| `__getitem__` | method | Missing |
-| `__iter__` | method | Missing |
-| `iter` | method | Missing |
-| `itervalues` | method | Missing |
-| `iterkeys` | method | Missing |
+| `indigo.triggers` | attribute | 🔴 Missing |
+| `__getitem__` | method | 🔴 Missing |
+| `__iter__` | method | 🔴 Missing |
+| `iter` | method | 🔴 Missing |
+| `itervalues` | method | 🔴 Missing |
+| `iterkeys` | method | 🔴 Missing |
 
 ### `indigo.trigger.*`
 
@@ -698,15 +698,15 @@ Stub class `EventTriggerCmds`. Not in the mock.
 
 | Member | Kind | Status |
 |---|---|---|
-| `indigo.trigger` | attribute | Missing |
-| `duplicate` | method | Missing |
-| `delete` | method | Missing |
-| `getDependencies` | method | Missing |
-| `moveToFolder` | method | Missing |
-| `displayInRemoteUI` | method | Missing |
-| `enable` | method | Missing |
-| `execute` | method | Missing |
-| `removeDelayedActions` | method | Missing |
+| `indigo.trigger` | attribute | 🔴 Missing |
+| `duplicate` | method | 🔴 Missing |
+| `delete` | method | 🔴 Missing |
+| `getDependencies` | method | 🔴 Missing |
+| `moveToFolder` | method | 🔴 Missing |
+| `displayInRemoteUI` | method | 🔴 Missing |
+| `enable` | method | 🔴 Missing |
+| `execute` | method | 🔴 Missing |
+| `removeDelayedActions` | method | 🔴 Missing |
 
 ### `TriggerDevStateChangeCmds`
 
@@ -720,8 +720,8 @@ Also has the members of [`indigo.trigger.*`](#indigotrigger).
 
 | Member | Kind | Status |
 |---|---|---|
-| `indigo.TriggerDevStateChangeCmds` | class | Missing |
-| `create` | method | Missing |
+| `indigo.TriggerDevStateChangeCmds` | class | 🔴 Missing |
+| `create` | method | 🔴 Missing |
 
 ### `TriggerVarValChangeCmds`
 
@@ -735,8 +735,8 @@ Also has the members of [`indigo.trigger.*`](#indigotrigger).
 
 | Member | Kind | Status |
 |---|---|---|
-| `indigo.TriggerVarValChangeCmds` | class | Missing |
-| `create` | method | Missing |
+| `indigo.TriggerVarValChangeCmds` | class | 🔴 Missing |
+| `create` | method | 🔴 Missing |
 
 ### `TriggerPluginEventCmds`
 
@@ -750,8 +750,8 @@ Also has the members of [`indigo.trigger.*`](#indigotrigger).
 
 | Member | Kind | Status |
 |---|---|---|
-| `indigo.TriggerPluginEventCmds` | class | Missing |
-| `create` | method | Missing |
+| `indigo.TriggerPluginEventCmds` | class | 🔴 Missing |
+| `create` | method | 🔴 Missing |
 
 ### `indigo.Event`
 
@@ -765,13 +765,13 @@ Also has the members of [Every element](#every-element).
 
 | Member | Kind | Status |
 |---|---|---|
-| `indigo.Event` | class | Missing |
-| `folderId` | property | Missing |
-| `configured` | property | Missing |
-| `enabled` | property | Missing |
-| `upload` | property | Missing |
-| `suppressLogging` | property | Missing |
-| `__iter__` | method | Missing |
+| `indigo.Event` | class | 🔴 Missing |
+| `folderId` | property | 🔴 Missing |
+| `configured` | property | 🔴 Missing |
+| `enabled` | property | 🔴 Missing |
+| `upload` | property | 🔴 Missing |
+| `suppressLogging` | property | 🔴 Missing |
+| `__iter__` | method | 🔴 Missing |
 
 ### `indigo.Trigger`
 
@@ -783,11 +783,11 @@ Also has the members of [`indigo.Event`](#indigoevent).
 
 | Member | Kind | Status |
 |---|---|---|
-| `indigo.Trigger` | class | Missing |
-| `refreshFromServer` | method | Missing |
-| `replaceOnServer` | method | Missing |
-| `replacePluginPropsOnServer` | method | Missing |
-| `replaceSharedPropsOnServer` | method | Missing |
+| `indigo.Trigger` | class | 🔴 Missing |
+| `refreshFromServer` | method | 🔴 Missing |
+| `replaceOnServer` | method | 🔴 Missing |
+| `replacePluginPropsOnServer` | method | 🔴 Missing |
+| `replaceSharedPropsOnServer` | method | 🔴 Missing |
 
 ### `indigo.DeviceStateChangeTrigger`
 
@@ -799,12 +799,12 @@ Also has the members of [`indigo.Trigger`](#indigotrigger-1).
 
 | Member | Kind | Status |
 |---|---|---|
-| `indigo.DeviceStateChangeTrigger` | class | Missing |
-| `deviceId` | property | Missing |
-| `stateChangeType` | property | Missing |
-| `stateSelector` | property | Missing |
-| `stateSelectorIndex` | property | Missing |
-| `stateValue` | property | Missing |
+| `indigo.DeviceStateChangeTrigger` | class | 🔴 Missing |
+| `deviceId` | property | 🔴 Missing |
+| `stateChangeType` | property | 🔴 Missing |
+| `stateSelector` | property | 🔴 Missing |
+| `stateSelectorIndex` | property | 🔴 Missing |
+| `stateValue` | property | 🔴 Missing |
 
 ### `indigo.VarValueChangeTrigger`
 
@@ -816,10 +816,10 @@ Also has the members of [`indigo.Trigger`](#indigotrigger-1).
 
 | Member | Kind | Status |
 |---|---|---|
-| `indigo.VarValueChangeTrigger` | class | Missing |
-| `variableId` | property | Missing |
-| `variableChangeType` | property | Missing |
-| `variableValue` | property | Missing |
+| `indigo.VarValueChangeTrigger` | class | 🔴 Missing |
+| `variableId` | property | 🔴 Missing |
+| `variableChangeType` | property | 🔴 Missing |
+| `variableValue` | property | 🔴 Missing |
 
 ### `indigo.PluginEventTrigger`
 
@@ -831,9 +831,9 @@ Also has the members of [`indigo.Trigger`](#indigotrigger-1).
 
 | Member | Kind | Status |
 |---|---|---|
-| `indigo.PluginEventTrigger` | class | Missing |
-| `pluginId` | property | Missing |
-| `pluginTypeId` | property | Missing |
+| `indigo.PluginEventTrigger` | class | 🔴 Missing |
+| `pluginId` | property | 🔴 Missing |
+| `pluginTypeId` | property | 🔴 Missing |
 
 ## Schedules
 
@@ -849,12 +849,12 @@ Also has the members of [Every collection](#every-collection).
 
 | Member | Kind | Status |
 |---|---|---|
-| `indigo.schedules` | attribute | Missing |
-| `__getitem__` | method | Missing |
-| `__iter__` | method | Missing |
-| `iter` | method | Missing |
-| `itervalues` | method | Missing |
-| `iterkeys` | method | Missing |
+| `indigo.schedules` | attribute | 🔴 Missing |
+| `__getitem__` | method | 🔴 Missing |
+| `__iter__` | method | 🔴 Missing |
+| `iter` | method | 🔴 Missing |
+| `itervalues` | method | 🔴 Missing |
+| `iterkeys` | method | 🔴 Missing |
 
 ### `indigo.schedule.*`
 
@@ -864,16 +864,16 @@ Stub class `EventScheduleCmds`. Not in the mock.
 
 | Member | Kind | Status |
 |---|---|---|
-| `indigo.schedule` | attribute | Missing |
-| `create` | method | Missing |
-| `duplicate` | method | Missing |
-| `delete` | method | Missing |
-| `getDependencies` | method | Missing |
-| `moveToFolder` | method | Missing |
-| `displayInRemoteUI` | method | Missing |
-| `enable` | method | Missing |
-| `execute` | method | Missing |
-| `removeDelayedActions` | method | Missing |
+| `indigo.schedule` | attribute | 🔴 Missing |
+| `create` | method | 🔴 Missing |
+| `duplicate` | method | 🔴 Missing |
+| `delete` | method | 🔴 Missing |
+| `getDependencies` | method | 🔴 Missing |
+| `moveToFolder` | method | 🔴 Missing |
+| `displayInRemoteUI` | method | 🔴 Missing |
+| `enable` | method | 🔴 Missing |
+| `execute` | method | 🔴 Missing |
+| `removeDelayedActions` | method | 🔴 Missing |
 
 ### `indigo.Schedule`
 
@@ -885,21 +885,21 @@ Also has the members of [`indigo.Event`](#indigoevent).
 
 | Member | Kind | Status |
 |---|---|---|
-| `indigo.Schedule` | class | Missing |
-| `dateType` | property | Missing |
-| `timeType` | property | Missing |
-| `sunDelta` | property | Missing |
-| `randomizeBy` | property | Missing |
-| `autoDelete` | property | Missing |
-| `absoluteTime` | property | Missing |
-| `absoluteDate` | property | Missing |
-| `absoluteDateTime` | property | Missing |
-| `nextExecution` | property | Missing |
-| `refreshFromServer` | method | Missing |
-| `replaceOnServer` | method | Missing |
-| `replacePluginPropsOnServer` | method | Missing |
-| `replaceSharedPropsOnServer` | method | Missing |
-| `__iter__` | method | Missing |
+| `indigo.Schedule` | class | 🔴 Missing |
+| `dateType` | property | 🔴 Missing |
+| `timeType` | property | 🔴 Missing |
+| `sunDelta` | property | 🔴 Missing |
+| `randomizeBy` | property | 🔴 Missing |
+| `autoDelete` | property | 🔴 Missing |
+| `absoluteTime` | property | 🔴 Missing |
+| `absoluteDate` | property | 🔴 Missing |
+| `absoluteDateTime` | property | 🔴 Missing |
+| `nextExecution` | property | 🔴 Missing |
+| `refreshFromServer` | method | 🔴 Missing |
+| `replaceOnServer` | method | 🔴 Missing |
+| `replacePluginPropsOnServer` | method | 🔴 Missing |
+| `replaceSharedPropsOnServer` | method | 🔴 Missing |
+| `__iter__` | method | 🔴 Missing |
 
 ## Action groups
 
@@ -915,12 +915,12 @@ Also has the members of [Every collection](#every-collection).
 
 | Member | Kind | Status |
 |---|---|---|
-| `indigo.actionGroups` | attribute | Missing |
-| `__getitem__` | method | Missing |
-| `__iter__` | method | Missing |
-| `iter` | method | Missing |
-| `itervalues` | method | Missing |
-| `iterkeys` | method | Missing |
+| `indigo.actionGroups` | attribute | 🔴 Missing |
+| `__getitem__` | method | 🔴 Missing |
+| `__iter__` | method | 🔴 Missing |
+| `iter` | method | 🔴 Missing |
+| `itervalues` | method | 🔴 Missing |
+| `iterkeys` | method | 🔴 Missing |
 
 ### `indigo.actionGroup.*`
 
@@ -930,14 +930,14 @@ Stub class `ActionGroupCmds`. Not in the mock.
 
 | Member | Kind | Status |
 |---|---|---|
-| `indigo.actionGroup` | attribute | Missing |
-| `create` | method | Missing |
-| `duplicate` | method | Missing |
-| `delete` | method | Missing |
-| `getDependencies` | method | Missing |
-| `moveToFolder` | method | Missing |
-| `displayInRemoteUI` | method | Missing |
-| `execute` | method | Missing |
+| `indigo.actionGroup` | attribute | 🔴 Missing |
+| `create` | method | 🔴 Missing |
+| `duplicate` | method | 🔴 Missing |
+| `delete` | method | 🔴 Missing |
+| `getDependencies` | method | 🔴 Missing |
+| `moveToFolder` | method | 🔴 Missing |
+| `displayInRemoteUI` | method | 🔴 Missing |
+| `execute` | method | 🔴 Missing |
 
 ### `indigo.ActionGroup`
 
@@ -949,13 +949,13 @@ Also has the members of [Every element](#every-element).
 
 | Member | Kind | Status |
 |---|---|---|
-| `indigo.ActionGroup` | class | Missing |
-| `folderId` | property | Missing |
-| `refreshFromServer` | method | Missing |
-| `replaceOnServer` | method | Missing |
-| `replacePluginPropsOnServer` | method | Missing |
-| `replaceSharedPropsOnServer` | method | Missing |
-| `__iter__` | method | Missing |
+| `indigo.ActionGroup` | class | 🔴 Missing |
+| `folderId` | property | 🔴 Missing |
+| `refreshFromServer` | method | 🔴 Missing |
+| `replaceOnServer` | method | 🔴 Missing |
+| `replacePluginPropsOnServer` | method | 🔴 Missing |
+| `replaceSharedPropsOnServer` | method | 🔴 Missing |
+| `__iter__` | method | 🔴 Missing |
 
 ## Control pages
 
@@ -971,12 +971,12 @@ Also has the members of [Every collection](#every-collection).
 
 | Member | Kind | Status |
 |---|---|---|
-| `indigo.controlPages` | attribute | Missing |
-| `__getitem__` | method | Missing |
-| `__iter__` | method | Missing |
-| `iter` | method | Missing |
-| `itervalues` | method | Missing |
-| `iterkeys` | method | Missing |
+| `indigo.controlPages` | attribute | 🔴 Missing |
+| `__getitem__` | method | 🔴 Missing |
+| `__iter__` | method | 🔴 Missing |
+| `iter` | method | 🔴 Missing |
+| `itervalues` | method | 🔴 Missing |
+| `iterkeys` | method | 🔴 Missing |
 
 ### `indigo.controlPage.*`
 
@@ -986,13 +986,13 @@ Stub class `ControlPageCmds`. Not in the mock.
 
 | Member | Kind | Status |
 |---|---|---|
-| `indigo.controlPage` | attribute | Missing |
-| `create` | method | Missing |
-| `duplicate` | method | Missing |
-| `delete` | method | Missing |
-| `getDependencies` | method | Missing |
-| `moveToFolder` | method | Missing |
-| `displayInRemoteUI` | method | Missing |
+| `indigo.controlPage` | attribute | 🔴 Missing |
+| `create` | method | 🔴 Missing |
+| `duplicate` | method | 🔴 Missing |
+| `delete` | method | 🔴 Missing |
+| `getDependencies` | method | 🔴 Missing |
+| `moveToFolder` | method | 🔴 Missing |
+| `displayInRemoteUI` | method | 🔴 Missing |
 
 ### `indigo.ControlPage`
 
@@ -1004,18 +1004,18 @@ Also has the members of [Every element](#every-element).
 
 | Member | Kind | Status |
 |---|---|---|
-| `indigo.ControlPage` | class | Missing |
-| `folderId` | property | Missing |
-| `hideTabBar` | property | Missing |
-| `backgroundImage` | property | Missing |
-| `backgroundColor` | property | Missing |
-| `width` | property | Missing |
-| `height` | property | Missing |
-| `refreshFromServer` | method | Missing |
-| `replaceOnServer` | method | Missing |
-| `replacePluginPropsOnServer` | method | Missing |
-| `replaceSharedPropsOnServer` | method | Missing |
-| `__iter__` | method | Missing |
+| `indigo.ControlPage` | class | 🔴 Missing |
+| `folderId` | property | 🔴 Missing |
+| `hideTabBar` | property | 🔴 Missing |
+| `backgroundImage` | property | 🔴 Missing |
+| `backgroundColor` | property | 🔴 Missing |
+| `width` | property | 🔴 Missing |
+| `height` | property | 🔴 Missing |
+| `refreshFromServer` | method | 🔴 Missing |
+| `replaceOnServer` | method | 🔴 Missing |
+| `replacePluginPropsOnServer` | method | 🔴 Missing |
+| `replaceSharedPropsOnServer` | method | 🔴 Missing |
+| `__iter__` | method | 🔴 Missing |
 
 ## Folders
 
@@ -1031,23 +1031,23 @@ Stub class `FolderCmds`, mocked by `pytest_indigo.indigo.folder.commands.FolderC
 
 | Member | Kind | Status |
 |---|---|---|
-| `__getitem__` | method | Implemented |
-| `__contains__` | method | Implemented |
-| `__iter__` | method | Implemented |
-| `__len__` | method | Implemented |
-| `get` | method | Implemented |
-| `keys` | method | Implemented |
-| `has_key` | method | Implemented |
-| `iter` | method | Implemented |
-| `itervalues` | method | Implemented |
-| `iterkeys` | method | Implemented |
-| `len` | method | Implemented |
-| `getName` | method | Implemented |
-| `getId` | method | Implemented |
-| `create` | method | Implemented |
-| `duplicate` | method | Implemented |
-| `delete` | method | Implemented |
-| `displayInRemoteUI` | method | Implemented |
+| `__getitem__` | method | 🟢 Implemented |
+| `__contains__` | method | 🟢 Implemented |
+| `__iter__` | method | 🟢 Implemented |
+| `__len__` | method | 🟢 Implemented |
+| `get` | method | 🟢 Implemented |
+| `keys` | method | 🟢 Implemented |
+| `has_key` | method | 🟢 Implemented |
+| `iter` | method | 🟢 Implemented |
+| `itervalues` | method | 🟢 Implemented |
+| `iterkeys` | method | 🟢 Implemented |
+| `len` | method | 🟢 Implemented |
+| `getName` | method | 🟢 Implemented |
+| `getId` | method | 🟢 Implemented |
+| `create` | method | 🟢 Implemented |
+| `duplicate` | method | 🟢 Implemented |
+| `delete` | method | 🟢 Implemented |
+| `displayInRemoteUI` | method | 🟢 Implemented |
 
 ### `indigo.Folder`
 
@@ -1059,10 +1059,10 @@ Also has the members of [Every element](#every-element).
 
 | Member | Kind | Status |
 |---|---|---|
-| `indigo.Folder` | class | Missing |
-| `refreshFromServer` | method | Implemented |
-| `replaceOnServer` | method | Implemented |
-| `__iter__` | method | Implemented |
+| `indigo.Folder` | class | 🔴 Missing |
+| `refreshFromServer` | method | 🟢 Implemented |
+| `replaceOnServer` | method | 🟢 Implemented |
+| `__iter__` | method | 🟢 Implemented |
 
 ## Server
 
@@ -1076,38 +1076,38 @@ Stub class `ServerInfo`, mocked by `pytest_indigo.indigo.server.ServerInfo`, fou
 
 | Member | Kind | Status |
 |---|---|---|
-| `indigo.server` | attribute | Implemented |
-| `address` | property | Empty |
-| `apiVersion` | property | Implemented |
-| `connectionGood` | property | Empty |
-| `licenseStatus` | property | Empty |
-| `portNum` | property | Empty |
-| `version` | property | Empty |
-| `broadcastToSubscribers` | method | Empty |
-| `calculateSunrise` | method | Empty |
-| `calculateSunset` | method | Empty |
-| `getEventLogList` | method | Empty |
-| `getDbName` | method | Not implemented |
-| `getDbFilePath` | method | Not implemented |
-| `getDeprecatedElems` | method | Not implemented |
-| `getInstallFolderPath` | method | Not implemented |
-| `getLogsFolderPath` | method | Not implemented |
-| `getLatitudeAndLongitude` | method | Not implemented |
-| `getPlugin` | method | Empty |
-| `getPluginList` | method | Partial |
-| `getReflectorURL` | method | Not implemented |
-| `getSerialPorts` | method | Not implemented |
-| `getTime` | method | Empty |
-| `getWebServerURL` | method | Not implemented |
-| `log` | method | Empty |
-| `removeAllDelayedActions` | method | Not implemented |
-| `restartPlugin` | method | Empty |
-| `savePluginPrefs` | method | Not implemented |
-| `sendEmailTo` | method | Not implemented |
-| `speak` | method | Not implemented |
-| `stopPlugin` | method | Empty |
-| `subscribeToLogBroadcasts` | method | Empty |
-| `waitUntilIdle` | method | Empty |
+| `indigo.server` | attribute | 🟢 Implemented |
+| `address` | property | 🔴 Empty |
+| `apiVersion` | property | 🟢 Implemented |
+| `connectionGood` | property | 🔴 Empty |
+| `licenseStatus` | property | 🔴 Empty |
+| `portNum` | property | 🔴 Empty |
+| `version` | property | 🔴 Empty |
+| `broadcastToSubscribers` | method | 🔴 Empty |
+| `calculateSunrise` | method | 🔴 Empty |
+| `calculateSunset` | method | 🔴 Empty |
+| `getEventLogList` | method | 🔴 Empty |
+| `getDbName` | method | 🔴 Not implemented |
+| `getDbFilePath` | method | 🔴 Not implemented |
+| `getDeprecatedElems` | method | 🔴 Not implemented |
+| `getInstallFolderPath` | method | 🔴 Not implemented |
+| `getLogsFolderPath` | method | 🔴 Not implemented |
+| `getLatitudeAndLongitude` | method | 🔴 Not implemented |
+| `getPlugin` | method | 🔴 Empty |
+| `getPluginList` | method | 🟡 Partial |
+| `getReflectorURL` | method | 🔴 Not implemented |
+| `getSerialPorts` | method | 🔴 Not implemented |
+| `getTime` | method | 🔴 Empty |
+| `getWebServerURL` | method | 🔴 Not implemented |
+| `log` | method | 🔴 Empty |
+| `removeAllDelayedActions` | method | 🔴 Not implemented |
+| `restartPlugin` | method | 🔴 Empty |
+| `savePluginPrefs` | method | 🔴 Not implemented |
+| `sendEmailTo` | method | 🔴 Not implemented |
+| `speak` | method | 🔴 Not implemented |
+| `stopPlugin` | method | 🔴 Empty |
+| `subscribeToLogBroadcasts` | method | 🔴 Empty |
+| `waitUntilIdle` | method | 🔴 Empty |
 
 ### `indigo.host.*`
 
@@ -1119,11 +1119,11 @@ Stub class `HostInfo`. Not in the mock.
 
 | Member | Kind | Status |
 |---|---|---|
-| `indigo.host` | attribute | Missing |
-| `debugMode` | attribute | Missing |
-| `version` | property | Missing |
-| `resourcesFolderPath` | property | Missing |
-| `browserOpen` | method | Missing |
+| `indigo.host` | attribute | 🔴 Missing |
+| `debugMode` | attribute | 🔴 Missing |
+| `version` | property | 🔴 Missing |
+| `resourcesFolderPath` | property | 🔴 Missing |
+| `browserOpen` | method | 🔴 Missing |
 
 ### `indigo.PluginInfo`
 
@@ -1135,29 +1135,29 @@ Stub class `PluginInfo`. Not in the mock.
 
 | Member | Kind | Status |
 |---|---|---|
-| `indigo.PluginInfo` | class | Missing |
-| `pluginId` | property | Missing |
-| `pluginDisplayName` | property | Missing |
-| `pluginFolderPath` | property | Missing |
-| `pluginVersion` | property | Missing |
-| `pluginBundleId` | property | Missing |
-| `serverApiVersion` | property | Missing |
-| `apiVersion` | property | Missing |
-| `priority` | property | Missing |
-| `debuggingEnabled` | property | Missing |
-| `isLoaded` | property | Missing |
-| `storeDescription` | property | Missing |
-| `storeReleaseNotesURL` | property | Missing |
-| `storeDownloadURL` | property | Missing |
-| `storeChangelogURL` | property | Missing |
-| `updateAvailable` | property | Missing |
-| `latestVersion` | property | Missing |
-| `isInstalled` | method | Missing |
-| `isEnabled` | method | Missing |
-| `isRunning` | method | Missing |
-| `restart` | method | Missing |
-| `restartAndDebug` | method | Missing |
-| `executeAction` | method | Missing |
+| `indigo.PluginInfo` | class | 🔴 Missing |
+| `pluginId` | property | 🔴 Missing |
+| `pluginDisplayName` | property | 🔴 Missing |
+| `pluginFolderPath` | property | 🔴 Missing |
+| `pluginVersion` | property | 🔴 Missing |
+| `pluginBundleId` | property | 🔴 Missing |
+| `serverApiVersion` | property | 🔴 Missing |
+| `apiVersion` | property | 🔴 Missing |
+| `priority` | property | 🔴 Missing |
+| `debuggingEnabled` | property | 🔴 Missing |
+| `isLoaded` | property | 🔴 Missing |
+| `storeDescription` | property | 🔴 Missing |
+| `storeReleaseNotesURL` | property | 🔴 Missing |
+| `storeDownloadURL` | property | 🔴 Missing |
+| `storeChangelogURL` | property | 🔴 Missing |
+| `updateAvailable` | property | 🔴 Missing |
+| `latestVersion` | property | 🔴 Missing |
+| `isInstalled` | method | 🔴 Missing |
+| `isEnabled` | method | 🔴 Missing |
+| `isRunning` | method | 🔴 Missing |
+| `restart` | method | 🔴 Missing |
+| `restartAndDebug` | method | 🔴 Missing |
+| `executeAction` | method | 🔴 Missing |
 
 ## Plugins
 
@@ -1173,84 +1173,84 @@ Stub class `PluginBase`, mocked by `pytest_indigo.indigo.plugin_base.PluginBase`
 
 | Member | Kind | Status |
 |---|---|---|
-| `indigo.PluginBase` | class | Implemented |
-| `indigo.activePlugin` | attribute | Implemented |
-| `InterfaceError` | class | Implemented |
-| `PluginDisabled` | class | Implemented |
-| `PluginNotInstalled` | class | Implemented |
-| `InvalidAction` | class | Implemented |
-| `InvalidParameter` | class | Implemented |
-| `StopThread` | class | Implemented |
-| `plugin_id` | attribute | Missing |
-| `plugin_display_name` | attribute | Missing |
-| `plugin_version` | attribute | Missing |
-| `plugin_prefs` | attribute | Missing |
-| `pluginPrefs` | attribute | Missing |
-| `plugin_folder_path` | attribute | Missing |
-| `plugin_support_url` | attribute | Missing |
-| `logger` | attribute | Missing |
-| `indigo_log_handler` | attribute | Missing |
-| `plugin_file_handler` | attribute | Missing |
-| `stop_thread` | attribute | Missing |
-| `debug` | property | Implemented |
-| `__getattr__` | method | Missing |
-| `__init__` | method | Implemented |
-| `startup` | method | Missing |
-| `shutdown` | method | Missing |
-| `runConcurrentThread` | method | Missing |
-| `stopConcurrentThread` | method | Missing |
-| `update` | method | Missing |
-| `sleep` | method | Missing |
-| `getPrefsConfigUiValues` | method | Implemented |
-| `validatePrefsConfigUi` | method | Implemented |
-| `closedPrefsConfigUi` | method | Empty |
-| `deviceStartComm` | method | Missing |
-| `deviceStopComm` | method | Missing |
-| `deviceCreated` | method | Missing |
-| `deviceDeleted` | method | Missing |
-| `deviceUpdated` | method | Missing |
-| `getDeviceConfigUiValues` | method | Missing |
-| `validateDeviceConfigUi` | method | Missing |
-| `closedDeviceConfigUi` | method | Missing |
-| `getDeviceStateList` | method | Missing |
-| `getDeviceDisplayStateId` | method | Missing |
-| `executeAction` | method | Missing |
-| `getActionConfigUiValues` | method | Missing |
-| `validateActionConfigUi` | method | Missing |
-| `closedActionConfigUi` | method | Missing |
-| `triggerCreated` | method | Missing |
-| `triggerDeleted` | method | Missing |
-| `triggerUpdated` | method | Missing |
-| `triggerStartProcessing` | method | Missing |
-| `triggerStopProcessing` | method | Missing |
-| `didTriggerProcessingPropertyChange` | method | Missing |
-| `getTriggerConfigUiValues` | method | Missing |
-| `validateTriggerConfigUi` | method | Missing |
-| `closedTriggerConfigUi` | method | Missing |
-| `actionGroupCreated` | method | Missing |
-| `actionGroupDeleted` | method | Missing |
-| `actionGroupUpdated` | method | Missing |
-| `controlPageCreated` | method | Missing |
-| `controlPageDeleted` | method | Missing |
-| `controlPageUpdated` | method | Missing |
-| `scheduleCreated` | method | Missing |
-| `scheduleDeleted` | method | Missing |
-| `scheduleUpdated` | method | Missing |
-| `variableCreated` | method | Missing |
-| `variableDeleted` | method | Missing |
-| `variableUpdated` | method | Missing |
-| `insteonCmdIncoming` | method | Missing |
-| `insteonCmdOutgoing` | method | Missing |
-| `x10CmdIncoming` | method | Missing |
-| `x10CmdOutgoing` | method | Missing |
-| `broadcastReceived` | method | Missing |
-| `logBroadcast` | method | Missing |
-| `getMenuActionConfigUiValues` | method | Missing |
-| `validateMenuActionConfigUi` | method | Missing |
-| `closedMenuActionConfigUi` | method | Missing |
-| `getDeviceGroupList` | method | Missing |
-| `getDeviceList` | method | Missing |
-| `menuChanged` | method | Missing |
+| `indigo.PluginBase` | class | 🟢 Implemented |
+| `indigo.activePlugin` | attribute | 🟢 Implemented |
+| `InterfaceError` | class | 🟢 Implemented |
+| `PluginDisabled` | class | 🟢 Implemented |
+| `PluginNotInstalled` | class | 🟢 Implemented |
+| `InvalidAction` | class | 🟢 Implemented |
+| `InvalidParameter` | class | 🟢 Implemented |
+| `StopThread` | class | 🟢 Implemented |
+| `plugin_id` | attribute | 🔴 Missing |
+| `plugin_display_name` | attribute | 🔴 Missing |
+| `plugin_version` | attribute | 🔴 Missing |
+| `plugin_prefs` | attribute | 🔴 Missing |
+| `pluginPrefs` | attribute | 🔴 Missing |
+| `plugin_folder_path` | attribute | 🔴 Missing |
+| `plugin_support_url` | attribute | 🔴 Missing |
+| `logger` | attribute | 🔴 Missing |
+| `indigo_log_handler` | attribute | 🔴 Missing |
+| `plugin_file_handler` | attribute | 🔴 Missing |
+| `stop_thread` | attribute | 🔴 Missing |
+| `debug` | property | 🟢 Implemented |
+| `__getattr__` | method | 🔴 Missing |
+| `__init__` | method | 🟢 Implemented |
+| `startup` | method | 🔴 Missing |
+| `shutdown` | method | 🔴 Missing |
+| `runConcurrentThread` | method | 🔴 Missing |
+| `stopConcurrentThread` | method | 🔴 Missing |
+| `update` | method | 🔴 Missing |
+| `sleep` | method | 🔴 Missing |
+| `getPrefsConfigUiValues` | method | 🟢 Implemented |
+| `validatePrefsConfigUi` | method | 🟢 Implemented |
+| `closedPrefsConfigUi` | method | 🔴 Empty |
+| `deviceStartComm` | method | 🔴 Missing |
+| `deviceStopComm` | method | 🔴 Missing |
+| `deviceCreated` | method | 🔴 Missing |
+| `deviceDeleted` | method | 🔴 Missing |
+| `deviceUpdated` | method | 🔴 Missing |
+| `getDeviceConfigUiValues` | method | 🔴 Missing |
+| `validateDeviceConfigUi` | method | 🔴 Missing |
+| `closedDeviceConfigUi` | method | 🔴 Missing |
+| `getDeviceStateList` | method | 🔴 Missing |
+| `getDeviceDisplayStateId` | method | 🔴 Missing |
+| `executeAction` | method | 🔴 Missing |
+| `getActionConfigUiValues` | method | 🔴 Missing |
+| `validateActionConfigUi` | method | 🔴 Missing |
+| `closedActionConfigUi` | method | 🔴 Missing |
+| `triggerCreated` | method | 🔴 Missing |
+| `triggerDeleted` | method | 🔴 Missing |
+| `triggerUpdated` | method | 🔴 Missing |
+| `triggerStartProcessing` | method | 🔴 Missing |
+| `triggerStopProcessing` | method | 🔴 Missing |
+| `didTriggerProcessingPropertyChange` | method | 🔴 Missing |
+| `getTriggerConfigUiValues` | method | 🔴 Missing |
+| `validateTriggerConfigUi` | method | 🔴 Missing |
+| `closedTriggerConfigUi` | method | 🔴 Missing |
+| `actionGroupCreated` | method | 🔴 Missing |
+| `actionGroupDeleted` | method | 🔴 Missing |
+| `actionGroupUpdated` | method | 🔴 Missing |
+| `controlPageCreated` | method | 🔴 Missing |
+| `controlPageDeleted` | method | 🔴 Missing |
+| `controlPageUpdated` | method | 🔴 Missing |
+| `scheduleCreated` | method | 🔴 Missing |
+| `scheduleDeleted` | method | 🔴 Missing |
+| `scheduleUpdated` | method | 🔴 Missing |
+| `variableCreated` | method | 🔴 Missing |
+| `variableDeleted` | method | 🔴 Missing |
+| `variableUpdated` | method | 🔴 Missing |
+| `insteonCmdIncoming` | method | 🔴 Missing |
+| `insteonCmdOutgoing` | method | 🔴 Missing |
+| `x10CmdIncoming` | method | 🔴 Missing |
+| `x10CmdOutgoing` | method | 🔴 Missing |
+| `broadcastReceived` | method | 🔴 Missing |
+| `logBroadcast` | method | 🔴 Missing |
+| `getMenuActionConfigUiValues` | method | 🔴 Missing |
+| `validateMenuActionConfigUi` | method | 🔴 Missing |
+| `closedMenuActionConfigUi` | method | 🔴 Missing |
+| `getDeviceGroupList` | method | 🔴 Missing |
+| `getDeviceList` | method | 🔴 Missing |
+| `menuChanged` | method | 🔴 Missing |
 
 ### `indigo.IndigoLogger`
 
@@ -1262,8 +1262,8 @@ Stub class `IndigoLogger`, mocked by `pytest_indigo.indigo.plugin_base.IndigoLog
 
 | Member | Kind | Status |
 |---|---|---|
-| `indigo.IndigoLogger` | class | Implemented |
-| `threaddebug` | method | Implemented |
+| `indigo.IndigoLogger` | class | 🟢 Implemented |
+| `threaddebug` | method | 🟢 Implemented |
 
 ### `indigo.CallbackCompleteHandler`
 
@@ -1275,11 +1275,11 @@ Stub class `CallbackCompleteHandler`. Not in the mock.
 
 | Member | Kind | Status |
 |---|---|---|
-| `indigo.CallbackCompleteHandler` | class | Missing |
-| `messageName` | property | Missing |
-| `replyTarget` | property | Missing |
-| `returnResult` | method | Missing |
-| `returnException` | method | Missing |
+| `indigo.CallbackCompleteHandler` | class | 🔴 Missing |
+| `messageName` | property | 🔴 Missing |
+| `replyTarget` | property | 🔴 Missing |
+| `returnResult` | method | 🔴 Missing |
+| `returnException` | method | 🔴 Missing |
 
 ## Actions
 
@@ -1295,12 +1295,12 @@ Stub class `BaseAction`. Not in the mock.
 
 | Member | Kind | Status |
 |---|---|---|
-| `indigo.BaseAction` | class | Missing |
-| `configured` | property | Missing |
-| `description` | property | Missing |
-| `delayAmount` | property | Missing |
-| `replaceExisting` | property | Missing |
-| `textToSpeak` | property | Missing |
+| `indigo.BaseAction` | class | 🔴 Missing |
+| `configured` | property | 🔴 Missing |
+| `description` | property | 🔴 Missing |
+| `delayAmount` | property | 🔴 Missing |
+| `replaceExisting` | property | 🔴 Missing |
+| `textToSpeak` | property | 🔴 Missing |
 
 ### `indigo.PluginAction`
 
@@ -1312,11 +1312,11 @@ Also has the members of [`indigo.BaseAction`](#indigobaseaction).
 
 | Member | Kind | Status |
 |---|---|---|
-| `indigo.PluginAction` | class | Missing |
-| `deviceId` | property | Missing |
-| `props` | property | Missing |
-| `pluginId` | property | Missing |
-| `pluginTypeId` | property | Missing |
+| `indigo.PluginAction` | class | 🔴 Missing |
+| `deviceId` | property | 🔴 Missing |
+| `props` | property | 🔴 Missing |
+| `pluginId` | property | 🔴 Missing |
+| `pluginTypeId` | property | 🔴 Missing |
 
 ### `indigo.UniversalAction`
 
@@ -1328,7 +1328,7 @@ Also has the members of [`indigo.BaseAction`](#indigobaseaction).
 
 | Member | Kind | Status |
 |---|---|---|
-| `indigo.UniversalAction` | class | Missing |
+| `indigo.UniversalAction` | class | 🔴 Missing |
 
 ### `indigo.DeviceAction`
 
@@ -1340,7 +1340,7 @@ Also has the members of [`indigo.BaseAction`](#indigobaseaction).
 
 | Member | Kind | Status |
 |---|---|---|
-| `indigo.DeviceAction` | class | Missing |
+| `indigo.DeviceAction` | class | 🔴 Missing |
 
 ### `indigo.ThermostatAction`
 
@@ -1352,7 +1352,7 @@ Also has the members of [`indigo.BaseAction`](#indigobaseaction).
 
 | Member | Kind | Status |
 |---|---|---|
-| `indigo.ThermostatAction` | class | Missing |
+| `indigo.ThermostatAction` | class | 🔴 Missing |
 
 ### `indigo.SensorAction`
 
@@ -1364,7 +1364,7 @@ Also has the members of [`indigo.BaseAction`](#indigobaseaction).
 
 | Member | Kind | Status |
 |---|---|---|
-| `indigo.SensorAction` | class | Missing |
+| `indigo.SensorAction` | class | 🔴 Missing |
 
 ### `indigo.SprinklerAction`
 
@@ -1376,7 +1376,7 @@ Also has the members of [`indigo.BaseAction`](#indigobaseaction).
 
 | Member | Kind | Status |
 |---|---|---|
-| `indigo.SprinklerAction` | class | Missing |
+| `indigo.SprinklerAction` | class | 🔴 Missing |
 
 ### `indigo.SpeedControlAction`
 
@@ -1388,7 +1388,7 @@ Also has the members of [`indigo.BaseAction`](#indigobaseaction).
 
 | Member | Kind | Status |
 |---|---|---|
-| `indigo.SpeedControlAction` | class | Missing |
+| `indigo.SpeedControlAction` | class | 🔴 Missing |
 
 ## Protocols
 
@@ -1402,20 +1402,20 @@ Stub class `InsteonCmdInterface`. Not in the mock.
 
 | Member | Kind | Status |
 |---|---|---|
-| `indigo.insteon` | attribute | Missing |
-| `subscribeToIncoming` | method | Missing |
-| `subscribeToOutgoing` | method | Missing |
-| `sendSceneOn` | method | Missing |
-| `sendSceneOff` | method | Missing |
-| `sendSceneFastOn` | method | Missing |
-| `sendSceneFastOff` | method | Missing |
-| `sendSceneIncrease` | method | Missing |
-| `sendSceneDecrease` | method | Missing |
-| `sendStatusRequest` | method | Missing |
-| `sendRaw` | method | Missing |
-| `sendRawExtended` | method | Missing |
-| `sendRemotePeek` | method | Missing |
-| `sendRemotePoke` | method | Missing |
+| `indigo.insteon` | attribute | 🔴 Missing |
+| `subscribeToIncoming` | method | 🔴 Missing |
+| `subscribeToOutgoing` | method | 🔴 Missing |
+| `sendSceneOn` | method | 🔴 Missing |
+| `sendSceneOff` | method | 🔴 Missing |
+| `sendSceneFastOn` | method | 🔴 Missing |
+| `sendSceneFastOff` | method | 🔴 Missing |
+| `sendSceneIncrease` | method | 🔴 Missing |
+| `sendSceneDecrease` | method | 🔴 Missing |
+| `sendStatusRequest` | method | 🔴 Missing |
+| `sendRaw` | method | 🔴 Missing |
+| `sendRawExtended` | method | 🔴 Missing |
+| `sendRemotePeek` | method | 🔴 Missing |
+| `sendRemotePoke` | method | 🔴 Missing |
 
 ### `indigo.x10.*`
 
@@ -1425,20 +1425,20 @@ Stub class `X10CmdInterface`. Not in the mock.
 
 | Member | Kind | Status |
 |---|---|---|
-| `indigo.x10` | attribute | Missing |
-| `subscribeToIncoming` | method | Missing |
-| `subscribeToOutgoing` | method | Missing |
-| `sendOn` | method | Missing |
-| `sendOff` | method | Missing |
-| `sendBrighten` | method | Missing |
-| `sendDim` | method | Missing |
-| `sendPreset` | method | Missing |
-| `sendExtended` | method | Missing |
-| `sendStatusRequest` | method | Missing |
-| `sendAllUnitsOff` | method | Missing |
-| `sendAllUnitsOn` | method | Missing |
-| `sendAllLightsOff` | method | Missing |
-| `sendAllLightsOn` | method | Missing |
+| `indigo.x10` | attribute | 🔴 Missing |
+| `subscribeToIncoming` | method | 🔴 Missing |
+| `subscribeToOutgoing` | method | 🔴 Missing |
+| `sendOn` | method | 🔴 Missing |
+| `sendOff` | method | 🔴 Missing |
+| `sendBrighten` | method | 🔴 Missing |
+| `sendDim` | method | 🔴 Missing |
+| `sendPreset` | method | 🔴 Missing |
+| `sendExtended` | method | 🔴 Missing |
+| `sendStatusRequest` | method | 🔴 Missing |
+| `sendAllUnitsOff` | method | 🔴 Missing |
+| `sendAllUnitsOn` | method | 🔴 Missing |
+| `sendAllLightsOff` | method | 🔴 Missing |
+| `sendAllLightsOn` | method | 🔴 Missing |
 
 ### `indigo.zwave.*`
 
@@ -1448,17 +1448,17 @@ Stub class `ZWaveInterface`. Not in the mock.
 
 | Member | Kind | Status |
 |---|---|---|
-| `indigo.zwave` | attribute | Missing |
-| `subscribeToIncoming` | method | Missing |
-| `subscribeToOutgoing` | method | Missing |
-| `isEnabled` | method | Missing |
-| `sendConfigParm` | method | Missing |
-| `sendRaw` | method | Missing |
-| `enterInclusionMode` | method | Missing |
-| `enterExclusionMode` | method | Missing |
-| `exitInclusionExclusionMode` | method | Missing |
-| `startNetworkOptimize` | method | Missing |
-| `stopNetworkOptimize` | method | Missing |
+| `indigo.zwave` | attribute | 🔴 Missing |
+| `subscribeToIncoming` | method | 🔴 Missing |
+| `subscribeToOutgoing` | method | 🔴 Missing |
+| `isEnabled` | method | 🔴 Missing |
+| `sendConfigParm` | method | 🔴 Missing |
+| `sendRaw` | method | 🔴 Missing |
+| `enterInclusionMode` | method | 🔴 Missing |
+| `enterExclusionMode` | method | 🔴 Missing |
+| `exitInclusionExclusionMode` | method | 🔴 Missing |
+| `startNetworkOptimize` | method | 🔴 Missing |
+| `stopNetworkOptimize` | method | 🔴 Missing |
 
 ### `indigo.InsteonCmd`
 
@@ -1468,15 +1468,15 @@ Stub class `InsteonCmd`. Not in the mock.
 
 | Member | Kind | Status |
 |---|---|---|
-| `indigo.InsteonCmd` | class | Missing |
-| `address` | property | Missing |
-| `cmdSuccess` | property | Missing |
-| `cmdFunc` | property | Missing |
-| `cmdValue` | property | Missing |
-| `cmdScene` | property | Missing |
-| `cmdBytes` | property | Missing |
-| `ackValue` | property | Missing |
-| `replyBytes` | property | Missing |
+| `indigo.InsteonCmd` | class | 🔴 Missing |
+| `address` | property | 🔴 Missing |
+| `cmdSuccess` | property | 🔴 Missing |
+| `cmdFunc` | property | 🔴 Missing |
+| `cmdValue` | property | 🔴 Missing |
+| `cmdScene` | property | 🔴 Missing |
+| `cmdBytes` | property | 🔴 Missing |
+| `ackValue` | property | 🔴 Missing |
+| `replyBytes` | property | 🔴 Missing |
 
 ### `indigo.X10Cmd`
 
@@ -1486,17 +1486,17 @@ Stub class `X10Cmd`. Not in the mock.
 
 | Member | Kind | Status |
 |---|---|---|
-| `indigo.X10Cmd` | class | Missing |
-| `address` | property | Missing |
-| `cmdSuccess` | property | Missing |
-| `cmdType` | property | Missing |
-| `x10Func` | property | Missing |
-| `x10DimBrightenVal` | property | Missing |
-| `x10PresetVal` | property | Missing |
-| `x10ExtendedData` | property | Missing |
-| `avFunc` | property | Missing |
-| `secFunc` | property | Missing |
-| `secCodeId` | property | Missing |
+| `indigo.X10Cmd` | class | 🔴 Missing |
+| `address` | property | 🔴 Missing |
+| `cmdSuccess` | property | 🔴 Missing |
+| `cmdType` | property | 🔴 Missing |
+| `x10Func` | property | 🔴 Missing |
+| `x10DimBrightenVal` | property | 🔴 Missing |
+| `x10PresetVal` | property | 🔴 Missing |
+| `x10ExtendedData` | property | 🔴 Missing |
+| `avFunc` | property | 🔴 Missing |
+| `secFunc` | property | 🔴 Missing |
+| `secCodeId` | property | 🔴 Missing |
 
 ## Constants
 
@@ -1510,11 +1510,11 @@ Stub class `kProtocol`, mocked by `pytest_indigo.indigo.enums.kProtocol`, found 
 
 | Member | Kind | Status |
 |---|---|---|
-| `indigo.kProtocol` | class | Implemented |
-| `Insteon` | attribute | Implemented |
-| `X10` | attribute | Implemented |
-| `ZWave` | attribute | Implemented |
-| `Plugin` | attribute | Implemented |
+| `indigo.kProtocol` | class | 🟢 Implemented |
+| `Insteon` | attribute | 🟢 Implemented |
+| `X10` | attribute | 🟢 Implemented |
+| `ZWave` | attribute | 🟢 Implemented |
+| `Plugin` | attribute | 🟢 Implemented |
 
 ### `indigo.kAllDeviceSel`
 
@@ -1524,27 +1524,27 @@ Stub class `kAllDeviceSel`, mocked by `pytest_indigo.indigo.enums.kAllDeviceSel`
 
 | Member | Kind | Status |
 |---|---|---|
-| `indigo.kAllDeviceSel` | class | Implemented |
-| `All` | attribute | Implemented |
-| `Insteon` | attribute | Implemented |
-| `ZWave` | attribute | Implemented |
-| `X10` | attribute | Implemented |
-| `HouseCodeA` | attribute | Implemented |
-| `HouseCodeB` | attribute | Implemented |
-| `HouseCodeC` | attribute | Implemented |
-| `HouseCodeD` | attribute | Implemented |
-| `HouseCodeE` | attribute | Implemented |
-| `HouseCodeF` | attribute | Implemented |
-| `HouseCodeG` | attribute | Implemented |
-| `HouseCodeH` | attribute | Implemented |
-| `HouseCodeI` | attribute | Implemented |
-| `HouseCodeJ` | attribute | Implemented |
-| `HouseCodeK` | attribute | Implemented |
-| `HouseCodeL` | attribute | Implemented |
-| `HouseCodeM` | attribute | Implemented |
-| `HouseCodeN` | attribute | Implemented |
-| `HouseCodeO` | attribute | Implemented |
-| `HouseCodeP` | attribute | Implemented |
+| `indigo.kAllDeviceSel` | class | 🟢 Implemented |
+| `All` | attribute | 🟢 Implemented |
+| `Insteon` | attribute | 🟢 Implemented |
+| `ZWave` | attribute | 🟢 Implemented |
+| `X10` | attribute | 🟢 Implemented |
+| `HouseCodeA` | attribute | 🟢 Implemented |
+| `HouseCodeB` | attribute | 🟢 Implemented |
+| `HouseCodeC` | attribute | 🟢 Implemented |
+| `HouseCodeD` | attribute | 🟢 Implemented |
+| `HouseCodeE` | attribute | 🟢 Implemented |
+| `HouseCodeF` | attribute | 🟢 Implemented |
+| `HouseCodeG` | attribute | 🟢 Implemented |
+| `HouseCodeH` | attribute | 🟢 Implemented |
+| `HouseCodeI` | attribute | 🟢 Implemented |
+| `HouseCodeJ` | attribute | 🟢 Implemented |
+| `HouseCodeK` | attribute | 🟢 Implemented |
+| `HouseCodeL` | attribute | 🟢 Implemented |
+| `HouseCodeM` | attribute | 🟢 Implemented |
+| `HouseCodeN` | attribute | 🟢 Implemented |
+| `HouseCodeO` | attribute | 🟢 Implemented |
+| `HouseCodeP` | attribute | 🟢 Implemented |
 
 ### `indigo.kStateImageSel`
 
@@ -1554,79 +1554,79 @@ Stub class `kStateImageSel`, mocked by `pytest_indigo.indigo.enums.kStateImageSe
 
 | Member | Kind | Status |
 |---|---|---|
-| `indigo.kStateImageSel` | class | Implemented |
-| `Auto` | attribute | Implemented |
-| `NoImage` | attribute | Implemented |
-| `Error` | attribute | Implemented |
-| `Custom` | attribute | Implemented |
-| `PowerOff` | attribute | Implemented |
-| `PowerOn` | attribute | Implemented |
-| `Unlocked` | attribute | Implemented |
-| `Locked` | attribute | Implemented |
-| `Closed` | attribute | Implemented |
-| `Opened` | attribute | Implemented |
-| `DimmerOff` | attribute | Implemented |
-| `DimmerOn` | attribute | Implemented |
-| `FanOff` | attribute | Implemented |
-| `FanLow` | attribute | Implemented |
-| `FanMedium` | attribute | Implemented |
-| `FanHigh` | attribute | Implemented |
-| `SprinklerOff` | attribute | Implemented |
-| `SprinklerOn` | attribute | Implemented |
-| `HvacOff` | attribute | Implemented |
-| `HvacCoolMode` | attribute | Implemented |
-| `HvacHeatMode` | attribute | Implemented |
-| `HvacAutoMode` | attribute | Implemented |
-| `HvacFanOn` | attribute | Implemented |
-| `HvacCooling` | attribute | Implemented |
-| `HvacHeating` | attribute | Implemented |
-| `SensorOff` | attribute | Implemented |
-| `SensorOn` | attribute | Implemented |
-| `SensorTripped` | attribute | Implemented |
-| `EnergyMeterOff` | attribute | Implemented |
-| `EnergyMeterOn` | attribute | Implemented |
-| `LightSensor` | attribute | Implemented |
-| `LightSensorOn` | attribute | Implemented |
-| `MotionSensor` | attribute | Implemented |
-| `MotionSensorTripped` | attribute | Implemented |
-| `DoorSensorClosed` | attribute | Implemented |
-| `DoorSensorOpened` | attribute | Implemented |
-| `WindowSensorClosed` | attribute | Implemented |
-| `WindowSensorOpened` | attribute | Implemented |
-| `TemperatureSensor` | attribute | Implemented |
-| `TemperatureSensorOn` | attribute | Implemented |
-| `HumiditySensor` | attribute | Implemented |
-| `HumiditySensorOn` | attribute | Implemented |
-| `HumidifierOff` | attribute | Implemented |
-| `HumidifierOn` | attribute | Implemented |
-| `DehumidifierOff` | attribute | Implemented |
-| `DehumidifierOn` | attribute | Implemented |
-| `WindSpeedSensor` | attribute | Implemented |
-| `WindSpeedSensorLow` | attribute | Implemented |
-| `WindSpeedSensorMedium` | attribute | Implemented |
-| `WindSpeedSensorHigh` | attribute | Implemented |
-| `WindDirectionSensor` | attribute | Implemented |
-| `WindDirectionSensorNorth` | attribute | Implemented |
-| `WindDirectionSensorNorthEast` | attribute | Implemented |
-| `WindDirectionSensorEast` | attribute | Implemented |
-| `WindDirectionSensorSouthEast` | attribute | Implemented |
-| `WindDirectionSensorSouth` | attribute | Implemented |
-| `WindDirectionSensorSouthWest` | attribute | Implemented |
-| `WindDirectionSensorWest` | attribute | Implemented |
-| `WindDirectionSensorNorthWest` | attribute | Implemented |
-| `BatteryCharger` | attribute | Implemented |
-| `BatteryChargerOn` | attribute | Implemented |
-| `BatteryLevel` | attribute | Implemented |
-| `BatteryLevelLow` | attribute | Implemented |
-| `BatteryLevel25` | attribute | Implemented |
-| `BatteryLevel50` | attribute | Implemented |
-| `BatteryLevel75` | attribute | Implemented |
-| `BatteryLevelHigh` | attribute | Implemented |
-| `TimerOff` | attribute | Implemented |
-| `TimerOn` | attribute | Implemented |
-| `AvStopped` | attribute | Implemented |
-| `AvPaused` | attribute | Implemented |
-| `AvPlaying` | attribute | Implemented |
+| `indigo.kStateImageSel` | class | 🟢 Implemented |
+| `Auto` | attribute | 🟢 Implemented |
+| `NoImage` | attribute | 🟢 Implemented |
+| `Error` | attribute | 🟢 Implemented |
+| `Custom` | attribute | 🟢 Implemented |
+| `PowerOff` | attribute | 🟢 Implemented |
+| `PowerOn` | attribute | 🟢 Implemented |
+| `Unlocked` | attribute | 🟢 Implemented |
+| `Locked` | attribute | 🟢 Implemented |
+| `Closed` | attribute | 🟢 Implemented |
+| `Opened` | attribute | 🟢 Implemented |
+| `DimmerOff` | attribute | 🟢 Implemented |
+| `DimmerOn` | attribute | 🟢 Implemented |
+| `FanOff` | attribute | 🟢 Implemented |
+| `FanLow` | attribute | 🟢 Implemented |
+| `FanMedium` | attribute | 🟢 Implemented |
+| `FanHigh` | attribute | 🟢 Implemented |
+| `SprinklerOff` | attribute | 🟢 Implemented |
+| `SprinklerOn` | attribute | 🟢 Implemented |
+| `HvacOff` | attribute | 🟢 Implemented |
+| `HvacCoolMode` | attribute | 🟢 Implemented |
+| `HvacHeatMode` | attribute | 🟢 Implemented |
+| `HvacAutoMode` | attribute | 🟢 Implemented |
+| `HvacFanOn` | attribute | 🟢 Implemented |
+| `HvacCooling` | attribute | 🟢 Implemented |
+| `HvacHeating` | attribute | 🟢 Implemented |
+| `SensorOff` | attribute | 🟢 Implemented |
+| `SensorOn` | attribute | 🟢 Implemented |
+| `SensorTripped` | attribute | 🟢 Implemented |
+| `EnergyMeterOff` | attribute | 🟢 Implemented |
+| `EnergyMeterOn` | attribute | 🟢 Implemented |
+| `LightSensor` | attribute | 🟢 Implemented |
+| `LightSensorOn` | attribute | 🟢 Implemented |
+| `MotionSensor` | attribute | 🟢 Implemented |
+| `MotionSensorTripped` | attribute | 🟢 Implemented |
+| `DoorSensorClosed` | attribute | 🟢 Implemented |
+| `DoorSensorOpened` | attribute | 🟢 Implemented |
+| `WindowSensorClosed` | attribute | 🟢 Implemented |
+| `WindowSensorOpened` | attribute | 🟢 Implemented |
+| `TemperatureSensor` | attribute | 🟢 Implemented |
+| `TemperatureSensorOn` | attribute | 🟢 Implemented |
+| `HumiditySensor` | attribute | 🟢 Implemented |
+| `HumiditySensorOn` | attribute | 🟢 Implemented |
+| `HumidifierOff` | attribute | 🟢 Implemented |
+| `HumidifierOn` | attribute | 🟢 Implemented |
+| `DehumidifierOff` | attribute | 🟢 Implemented |
+| `DehumidifierOn` | attribute | 🟢 Implemented |
+| `WindSpeedSensor` | attribute | 🟢 Implemented |
+| `WindSpeedSensorLow` | attribute | 🟢 Implemented |
+| `WindSpeedSensorMedium` | attribute | 🟢 Implemented |
+| `WindSpeedSensorHigh` | attribute | 🟢 Implemented |
+| `WindDirectionSensor` | attribute | 🟢 Implemented |
+| `WindDirectionSensorNorth` | attribute | 🟢 Implemented |
+| `WindDirectionSensorNorthEast` | attribute | 🟢 Implemented |
+| `WindDirectionSensorEast` | attribute | 🟢 Implemented |
+| `WindDirectionSensorSouthEast` | attribute | 🟢 Implemented |
+| `WindDirectionSensorSouth` | attribute | 🟢 Implemented |
+| `WindDirectionSensorSouthWest` | attribute | 🟢 Implemented |
+| `WindDirectionSensorWest` | attribute | 🟢 Implemented |
+| `WindDirectionSensorNorthWest` | attribute | 🟢 Implemented |
+| `BatteryCharger` | attribute | 🟢 Implemented |
+| `BatteryChargerOn` | attribute | 🟢 Implemented |
+| `BatteryLevel` | attribute | 🟢 Implemented |
+| `BatteryLevelLow` | attribute | 🟢 Implemented |
+| `BatteryLevel25` | attribute | 🟢 Implemented |
+| `BatteryLevel50` | attribute | 🟢 Implemented |
+| `BatteryLevel75` | attribute | 🟢 Implemented |
+| `BatteryLevelHigh` | attribute | 🟢 Implemented |
+| `TimerOff` | attribute | 🟢 Implemented |
+| `TimerOn` | attribute | 🟢 Implemented |
+| `AvStopped` | attribute | 🟢 Implemented |
+| `AvPaused` | attribute | 🟢 Implemented |
+| `AvPlaying` | attribute | 🟢 Implemented |
 
 ### `indigo.kHvacMode`
 
@@ -1636,14 +1636,14 @@ Stub class `kHvacMode`, mocked by `pytest_indigo.indigo.enums.kHvacMode`, found 
 
 | Member | Kind | Status |
 |---|---|---|
-| `indigo.kHvacMode` | class | Implemented |
-| `Off` | attribute | Implemented |
-| `Heat` | attribute | Implemented |
-| `Cool` | attribute | Implemented |
-| `HeatCool` | attribute | Implemented |
-| `ProgramHeat` | attribute | Implemented |
-| `ProgramCool` | attribute | Implemented |
-| `ProgramHeatCool` | attribute | Implemented |
+| `indigo.kHvacMode` | class | 🟢 Implemented |
+| `Off` | attribute | 🟢 Implemented |
+| `Heat` | attribute | 🟢 Implemented |
+| `Cool` | attribute | 🟢 Implemented |
+| `HeatCool` | attribute | 🟢 Implemented |
+| `ProgramHeat` | attribute | 🟢 Implemented |
+| `ProgramCool` | attribute | 🟢 Implemented |
+| `ProgramHeatCool` | attribute | 🟢 Implemented |
 
 ### `indigo.kFanMode`
 
@@ -1653,9 +1653,9 @@ Stub class `kFanMode`, mocked by `pytest_indigo.indigo.enums.kFanMode`, found th
 
 | Member | Kind | Status |
 |---|---|---|
-| `indigo.kFanMode` | class | Implemented |
-| `Auto` | attribute | Implemented |
-| `AlwaysOn` | attribute | Implemented |
+| `indigo.kFanMode` | class | 🟢 Implemented |
+| `Auto` | attribute | 🟢 Implemented |
+| `AlwaysOn` | attribute | 🟢 Implemented |
 
 ### `indigo.kDateType`
 
@@ -1665,12 +1665,12 @@ Stub class `kDateType`, mocked by `pytest_indigo.indigo.enums.kDateType`, found 
 
 | Member | Kind | Status |
 |---|---|---|
-| `indigo.kDateType` | class | Implemented |
-| `Absolute` | attribute | Implemented |
-| `EveryDay` | attribute | Implemented |
-| `DaysOfWeek` | attribute | Implemented |
-| `DaysOfMonth` | attribute | Implemented |
-| `DaysOfMonthInterval` | attribute | Implemented |
+| `indigo.kDateType` | class | 🟢 Implemented |
+| `Absolute` | attribute | 🟢 Implemented |
+| `EveryDay` | attribute | 🟢 Implemented |
+| `DaysOfWeek` | attribute | 🟢 Implemented |
+| `DaysOfMonth` | attribute | 🟢 Implemented |
+| `DaysOfMonthInterval` | attribute | 🟢 Implemented |
 
 ### `indigo.kTimeType`
 
@@ -1680,11 +1680,11 @@ Stub class `kTimeType`, mocked by `pytest_indigo.indigo.enums.kTimeType`, found 
 
 | Member | Kind | Status |
 |---|---|---|
-| `indigo.kTimeType` | class | Implemented |
-| `Absolute` | attribute | Implemented |
-| `Countdown` | attribute | Implemented |
-| `Sunrise` | attribute | Implemented |
-| `Sunset` | attribute | Implemented |
+| `indigo.kTimeType` | class | 🟢 Implemented |
+| `Absolute` | attribute | 🟢 Implemented |
+| `Countdown` | attribute | 🟢 Implemented |
+| `Sunrise` | attribute | 🟢 Implemented |
+| `Sunset` | attribute | 🟢 Implemented |
 
 ### `indigo.kDeviceSourceType`
 
@@ -1694,11 +1694,11 @@ Stub class `kDeviceSourceType`, mocked by `pytest_indigo.indigo.enums.kDeviceSou
 
 | Member | Kind | Status |
 |---|---|---|
-| `indigo.kDeviceSourceType` | class | Implemented |
-| `NoDevice` | attribute | Implemented |
-| `DeviceId` | attribute | Implemented |
-| `AnyDevice` | attribute | Implemented |
-| `RawAddress` | attribute | Implemented |
+| `indigo.kDeviceSourceType` | class | 🟢 Implemented |
+| `NoDevice` | attribute | 🟢 Implemented |
+| `DeviceId` | attribute | 🟢 Implemented |
+| `AnyDevice` | attribute | 🟢 Implemented |
+| `RawAddress` | attribute | 🟢 Implemented |
 
 ### `indigo.kInterface`
 
@@ -1708,11 +1708,11 @@ Stub class `kInterface`, mocked by `pytest_indigo.indigo.enums.kInterface`, foun
 
 | Member | Kind | Status |
 |---|---|---|
-| `indigo.kInterface` | class | Implemented |
-| `All` | attribute | Implemented |
-| `InsteonX10` | attribute | Implemented |
-| `X10RF` | attribute | Implemented |
-| `Plugin` | attribute | Implemented |
+| `indigo.kInterface` | class | 🟢 Implemented |
+| `All` | attribute | 🟢 Implemented |
+| `InsteonX10` | attribute | 🟢 Implemented |
+| `X10RF` | attribute | 🟢 Implemented |
+| `Plugin` | attribute | 🟢 Implemented |
 
 ### `indigo.kTriggerKeyType`
 
@@ -1722,18 +1722,18 @@ Stub class `kTriggerKeyType`, mocked by `pytest_indigo.indigo.enums.kTriggerKeyT
 
 | Member | Kind | Status |
 |---|---|---|
-| `indigo.kTriggerKeyType` | class | Implemented |
-| `Label` | attribute | Implemented |
-| `BoolTrueFalse` | attribute | Implemented |
-| `BoolOnOff` | attribute | Implemented |
-| `BoolYesNo` | attribute | Implemented |
-| `BoolOneZero` | attribute | Implemented |
-| `Number` | attribute | Implemented |
-| `Integer` | attribute | Implemented |
-| `Real` | attribute | Implemented |
-| `String` | attribute | Implemented |
-| `Compound` | attribute | Implemented |
-| `Enumeration` | attribute | Implemented |
+| `indigo.kTriggerKeyType` | class | 🟢 Implemented |
+| `Label` | attribute | 🟢 Implemented |
+| `BoolTrueFalse` | attribute | 🟢 Implemented |
+| `BoolOnOff` | attribute | 🟢 Implemented |
+| `BoolYesNo` | attribute | 🟢 Implemented |
+| `BoolOneZero` | attribute | 🟢 Implemented |
+| `Number` | attribute | 🟢 Implemented |
+| `Integer` | attribute | 🟢 Implemented |
+| `Real` | attribute | 🟢 Implemented |
+| `String` | attribute | 🟢 Implemented |
+| `Compound` | attribute | 🟢 Implemented |
+| `Enumeration` | attribute | 🟢 Implemented |
 
 ### `indigo.kStateChange`
 
@@ -1743,14 +1743,14 @@ Stub class `kStateChange`, mocked by `pytest_indigo.indigo.enums.kStateChange`, 
 
 | Member | Kind | Status |
 |---|---|---|
-| `indigo.kStateChange` | class | Implemented |
-| `BecomesTrue` | attribute | Implemented |
-| `BecomesFalse` | attribute | Implemented |
-| `BecomesEqual` | attribute | Implemented |
-| `BecomesNotEqual` | attribute | Implemented |
-| `BecomesGreaterThan` | attribute | Implemented |
-| `BecomesLessThan` | attribute | Implemented |
-| `Changes` | attribute | Implemented |
+| `indigo.kStateChange` | class | 🟢 Implemented |
+| `BecomesTrue` | attribute | 🟢 Implemented |
+| `BecomesFalse` | attribute | 🟢 Implemented |
+| `BecomesEqual` | attribute | 🟢 Implemented |
+| `BecomesNotEqual` | attribute | 🟢 Implemented |
+| `BecomesGreaterThan` | attribute | 🟢 Implemented |
+| `BecomesLessThan` | attribute | 🟢 Implemented |
+| `Changes` | attribute | 🟢 Implemented |
 
 ### `indigo.kVarChange`
 
@@ -1760,14 +1760,14 @@ Stub class `kVarChange`, mocked by `pytest_indigo.indigo.enums.kVarChange`, foun
 
 | Member | Kind | Status |
 |---|---|---|
-| `indigo.kVarChange` | class | Implemented |
-| `BecomesTrue` | attribute | Implemented |
-| `BecomesFalse` | attribute | Implemented |
-| `BecomesEqual` | attribute | Implemented |
-| `BecomesNotEqual` | attribute | Implemented |
-| `BecomesGreaterThan` | attribute | Implemented |
-| `BecomesLessThan` | attribute | Implemented |
-| `Changes` | attribute | Implemented |
+| `indigo.kVarChange` | class | 🟢 Implemented |
+| `BecomesTrue` | attribute | 🟢 Implemented |
+| `BecomesFalse` | attribute | 🟢 Implemented |
+| `BecomesEqual` | attribute | 🟢 Implemented |
+| `BecomesNotEqual` | attribute | 🟢 Implemented |
+| `BecomesGreaterThan` | attribute | 🟢 Implemented |
+| `BecomesLessThan` | attribute | 🟢 Implemented |
+| `Changes` | attribute | 🟢 Implemented |
 
 ### `indigo.kLicenseStatus`
 
@@ -1777,11 +1777,11 @@ Stub class `kLicenseStatus`, mocked by `pytest_indigo.indigo.enums.kLicenseStatu
 
 | Member | Kind | Status |
 |---|---|---|
-| `indigo.kLicenseStatus` | class | Implemented |
-| `Unknown` | attribute | Implemented |
-| `ActiveTrial` | attribute | Implemented |
-| `ActiveSubscription` | attribute | Implemented |
-| `ExpiredSubscription` | attribute | Implemented |
+| `indigo.kLicenseStatus` | class | 🟢 Implemented |
+| `Unknown` | attribute | 🟢 Implemented |
+| `ActiveTrial` | attribute | 🟢 Implemented |
+| `ActiveSubscription` | attribute | 🟢 Implemented |
+| `ExpiredSubscription` | attribute | 🟢 Implemented |
 
 ### `indigo.kAcctCommResult`
 
@@ -1791,14 +1791,14 @@ Stub class `kAcctCommResult`, mocked by `pytest_indigo.indigo.enums.kAcctCommRes
 
 | Member | Kind | Status |
 |---|---|---|
-| `indigo.kAcctCommResult` | class | Implemented |
-| `NoErr` | attribute | Implemented |
-| `Unknown` | attribute | Implemented |
-| `MiscErr` | attribute | Implemented |
-| `ConnectivityFailed` | attribute | Implemented |
-| `NeedCredentials` | attribute | Implemented |
-| `AuthenticationFailed` | attribute | Implemented |
-| `LoadFailed` | attribute | Implemented |
+| `indigo.kAcctCommResult` | class | 🟢 Implemented |
+| `NoErr` | attribute | 🟢 Implemented |
+| `Unknown` | attribute | 🟢 Implemented |
+| `MiscErr` | attribute | 🟢 Implemented |
+| `ConnectivityFailed` | attribute | 🟢 Implemented |
+| `NeedCredentials` | attribute | 🟢 Implemented |
+| `AuthenticationFailed` | attribute | 🟢 Implemented |
+| `LoadFailed` | attribute | 🟢 Implemented |
 
 ### `indigo.kDeviceAction`
 
@@ -1808,22 +1808,22 @@ Stub class `kDeviceAction`, mocked by `pytest_indigo.indigo.enums.kDeviceAction`
 
 | Member | Kind | Status |
 |---|---|---|
-| `indigo.kDeviceAction` | class | Implemented |
-| `On` | attribute | Implemented |
-| `Off` | attribute | Implemented |
-| `Toggle` | attribute | Implemented |
-| `Lock` | attribute | Implemented |
-| `Unlock` | attribute | Implemented |
-| `Open` | attribute | Implemented |
-| `Close` | attribute | Implemented |
-| `SetBrightness` | attribute | Implemented |
-| `BrightenBy` | attribute | Implemented |
-| `DimBy` | attribute | Implemented |
-| `SetColorLevels` | attribute | Implemented |
-| `AllOff` | attribute | Implemented |
-| `AllLightsOn` | attribute | Implemented |
-| `AllLightsOff` | attribute | Implemented |
-| `RequestStatus` | attribute | Implemented |
+| `indigo.kDeviceAction` | class | 🟢 Implemented |
+| `On` | attribute | 🟢 Implemented |
+| `Off` | attribute | 🟢 Implemented |
+| `Toggle` | attribute | 🟢 Implemented |
+| `Lock` | attribute | 🟢 Implemented |
+| `Unlock` | attribute | 🟢 Implemented |
+| `Open` | attribute | 🟢 Implemented |
+| `Close` | attribute | 🟢 Implemented |
+| `SetBrightness` | attribute | 🟢 Implemented |
+| `BrightenBy` | attribute | 🟢 Implemented |
+| `DimBy` | attribute | 🟢 Implemented |
+| `SetColorLevels` | attribute | 🟢 Implemented |
+| `AllOff` | attribute | 🟢 Implemented |
+| `AllLightsOn` | attribute | 🟢 Implemented |
+| `AllLightsOff` | attribute | 🟢 Implemented |
+| `RequestStatus` | attribute | 🟢 Implemented |
 
 ### `indigo.kDimmerRelayAction`
 
@@ -1833,17 +1833,17 @@ Stub class `kDimmerRelayAction`, mocked by `pytest_indigo.indigo.enums.kDimmerRe
 
 | Member | Kind | Status |
 |---|---|---|
-| `indigo.kDimmerRelayAction` | class | Implemented |
-| `On` | attribute | Implemented |
-| `Off` | attribute | Implemented |
-| `Toggle` | attribute | Implemented |
-| `SetBrightness` | attribute | Implemented |
-| `BrightenBy` | attribute | Implemented |
-| `DimBy` | attribute | Implemented |
-| `SetColorLevels` | attribute | Implemented |
-| `AllOff` | attribute | Implemented |
-| `AllLightsOn` | attribute | Implemented |
-| `AllLightsOff` | attribute | Implemented |
+| `indigo.kDimmerRelayAction` | class | 🟢 Implemented |
+| `On` | attribute | 🟢 Implemented |
+| `Off` | attribute | 🟢 Implemented |
+| `Toggle` | attribute | 🟢 Implemented |
+| `SetBrightness` | attribute | 🟢 Implemented |
+| `BrightenBy` | attribute | 🟢 Implemented |
+| `DimBy` | attribute | 🟢 Implemented |
+| `SetColorLevels` | attribute | 🟢 Implemented |
+| `AllOff` | attribute | 🟢 Implemented |
+| `AllLightsOn` | attribute | 🟢 Implemented |
+| `AllLightsOff` | attribute | 🟢 Implemented |
 
 ### `indigo.kSensorAction`
 
@@ -1853,11 +1853,11 @@ Stub class `kSensorAction`, mocked by `pytest_indigo.indigo.enums.kSensorAction`
 
 | Member | Kind | Status |
 |---|---|---|
-| `indigo.kSensorAction` | class | Implemented |
-| `TurnOn` | attribute | Implemented |
-| `TurnOff` | attribute | Implemented |
-| `Toggle` | attribute | Implemented |
-| `RequestStatus` | attribute | Implemented |
+| `indigo.kSensorAction` | class | 🟢 Implemented |
+| `TurnOn` | attribute | 🟢 Implemented |
+| `TurnOff` | attribute | 🟢 Implemented |
+| `Toggle` | attribute | 🟢 Implemented |
+| `RequestStatus` | attribute | 🟢 Implemented |
 
 ### `indigo.kSpeedControlAction`
 
@@ -1867,15 +1867,15 @@ Stub class `kSpeedControlAction`, mocked by `pytest_indigo.indigo.enums.kSpeedCo
 
 | Member | Kind | Status |
 |---|---|---|
-| `indigo.kSpeedControlAction` | class | Implemented |
-| `TurnOn` | attribute | Implemented |
-| `TurnOff` | attribute | Implemented |
-| `Toggle` | attribute | Implemented |
-| `SetSpeedLevel` | attribute | Implemented |
-| `SetSpeedIndex` | attribute | Implemented |
-| `IncreaseSpeedIndex` | attribute | Implemented |
-| `DecreaseSpeedIndex` | attribute | Implemented |
-| `RequestStatus` | attribute | Implemented |
+| `indigo.kSpeedControlAction` | class | 🟢 Implemented |
+| `TurnOn` | attribute | 🟢 Implemented |
+| `TurnOff` | attribute | 🟢 Implemented |
+| `Toggle` | attribute | 🟢 Implemented |
+| `SetSpeedLevel` | attribute | 🟢 Implemented |
+| `SetSpeedIndex` | attribute | 🟢 Implemented |
+| `IncreaseSpeedIndex` | attribute | 🟢 Implemented |
+| `DecreaseSpeedIndex` | attribute | 🟢 Implemented |
+| `RequestStatus` | attribute | 🟢 Implemented |
 
 ### `indigo.kSprinklerAction`
 
@@ -1885,17 +1885,17 @@ Stub class `kSprinklerAction`, mocked by `pytest_indigo.indigo.enums.kSprinklerA
 
 | Member | Kind | Status |
 |---|---|---|
-| `indigo.kSprinklerAction` | class | Implemented |
-| `RunNewSchedule` | attribute | Implemented |
-| `RunPreviousSchedule` | attribute | Implemented |
-| `PauseSchedule` | attribute | Implemented |
-| `ResumeSchedule` | attribute | Implemented |
-| `StopSchedule` | attribute | Implemented |
-| `PreviousZone` | attribute | Implemented |
-| `NextZone` | attribute | Implemented |
-| `ZoneOn` | attribute | Implemented |
-| `AllZonesOff` | attribute | Implemented |
-| `RequestStatusAll` | attribute | Implemented |
+| `indigo.kSprinklerAction` | class | 🟢 Implemented |
+| `RunNewSchedule` | attribute | 🟢 Implemented |
+| `RunPreviousSchedule` | attribute | 🟢 Implemented |
+| `PauseSchedule` | attribute | 🟢 Implemented |
+| `ResumeSchedule` | attribute | 🟢 Implemented |
+| `StopSchedule` | attribute | 🟢 Implemented |
+| `PreviousZone` | attribute | 🟢 Implemented |
+| `NextZone` | attribute | 🟢 Implemented |
+| `ZoneOn` | attribute | 🟢 Implemented |
+| `AllZonesOff` | attribute | 🟢 Implemented |
+| `RequestStatusAll` | attribute | 🟢 Implemented |
 
 ### `indigo.kThermostatAction`
 
@@ -1905,22 +1905,22 @@ Stub class `kThermostatAction`, mocked by `pytest_indigo.indigo.enums.kThermosta
 
 | Member | Kind | Status |
 |---|---|---|
-| `indigo.kThermostatAction` | class | Implemented |
-| `SetHeatSetpoint` | attribute | Implemented |
-| `SetCoolSetpoint` | attribute | Implemented |
-| `IncreaseHeatSetpoint` | attribute | Implemented |
-| `IncreaseCoolSetpoint` | attribute | Implemented |
-| `DecreaseHeatSetpoint` | attribute | Implemented |
-| `DecreaseCoolSetpoint` | attribute | Implemented |
-| `SetHvacMode` | attribute | Implemented |
-| `SetFanMode` | attribute | Implemented |
-| `RequestStatusAll` | attribute | Implemented |
-| `RequestMode` | attribute | Implemented |
-| `RequestEquipmentState` | attribute | Implemented |
-| `RequestTemperatures` | attribute | Implemented |
-| `RequestHumidities` | attribute | Implemented |
-| `RequestDeadbands` | attribute | Implemented |
-| `RequestSetpoints` | attribute | Implemented |
+| `indigo.kThermostatAction` | class | 🟢 Implemented |
+| `SetHeatSetpoint` | attribute | 🟢 Implemented |
+| `SetCoolSetpoint` | attribute | 🟢 Implemented |
+| `IncreaseHeatSetpoint` | attribute | 🟢 Implemented |
+| `IncreaseCoolSetpoint` | attribute | 🟢 Implemented |
+| `DecreaseHeatSetpoint` | attribute | 🟢 Implemented |
+| `DecreaseCoolSetpoint` | attribute | 🟢 Implemented |
+| `SetHvacMode` | attribute | 🟢 Implemented |
+| `SetFanMode` | attribute | 🟢 Implemented |
+| `RequestStatusAll` | attribute | 🟢 Implemented |
+| `RequestMode` | attribute | 🟢 Implemented |
+| `RequestEquipmentState` | attribute | 🟢 Implemented |
+| `RequestTemperatures` | attribute | 🟢 Implemented |
+| `RequestHumidities` | attribute | 🟢 Implemented |
+| `RequestDeadbands` | attribute | 🟢 Implemented |
+| `RequestSetpoints` | attribute | 🟢 Implemented |
 
 ### `indigo.kUniversalAction`
 
@@ -1930,11 +1930,11 @@ Stub class `kUniversalAction`, mocked by `pytest_indigo.indigo.enums.kUniversalA
 
 | Member | Kind | Status |
 |---|---|---|
-| `indigo.kUniversalAction` | class | Implemented |
-| `RequestStatus` | attribute | Implemented |
-| `Beep` | attribute | Implemented |
-| `EnergyUpdate` | attribute | Implemented |
-| `EnergyReset` | attribute | Implemented |
+| `indigo.kUniversalAction` | class | 🟢 Implemented |
+| `RequestStatus` | attribute | 🟢 Implemented |
+| `Beep` | attribute | 🟢 Implemented |
+| `EnergyUpdate` | attribute | 🟢 Implemented |
+| `EnergyReset` | attribute | 🟢 Implemented |
 
 ### `indigo.kInsteonCmd`
 
@@ -1944,21 +1944,21 @@ Stub class `kInsteonCmd`, mocked by `pytest_indigo.indigo.enums.kInsteonCmd`, fo
 
 | Member | Kind | Status |
 |---|---|---|
-| `indigo.kInsteonCmd` | class | Implemented |
-| `On` | attribute | Implemented |
-| `InstantOn` | attribute | Implemented |
-| `Off` | attribute | Implemented |
-| `InstantOff` | attribute | Implemented |
-| `Brighten` | attribute | Implemented |
-| `Dim` | attribute | Implemented |
-| `AllOn` | attribute | Implemented |
-| `AllOff` | attribute | Implemented |
-| `AllBrighten` | attribute | Implemented |
-| `AllDim` | attribute | Implemented |
-| `AnyCommand` | attribute | Implemented |
-| `StatusChanged` | attribute | Implemented |
-| `AllInstantOn` | attribute | Implemented |
-| `AllInstantOff` | attribute | Implemented |
+| `indigo.kInsteonCmd` | class | 🟢 Implemented |
+| `On` | attribute | 🟢 Implemented |
+| `InstantOn` | attribute | 🟢 Implemented |
+| `Off` | attribute | 🟢 Implemented |
+| `InstantOff` | attribute | 🟢 Implemented |
+| `Brighten` | attribute | 🟢 Implemented |
+| `Dim` | attribute | 🟢 Implemented |
+| `AllOn` | attribute | 🟢 Implemented |
+| `AllOff` | attribute | 🟢 Implemented |
+| `AllBrighten` | attribute | 🟢 Implemented |
+| `AllDim` | attribute | 🟢 Implemented |
+| `AnyCommand` | attribute | 🟢 Implemented |
+| `StatusChanged` | attribute | 🟢 Implemented |
+| `AllInstantOn` | attribute | 🟢 Implemented |
+| `AllInstantOff` | attribute | 🟢 Implemented |
 
 ### `indigo.kX10Cmd`
 
@@ -1968,20 +1968,20 @@ Stub class `kX10Cmd`, mocked by `pytest_indigo.indigo.enums.kX10Cmd`, found thro
 
 | Member | Kind | Status |
 |---|---|---|
-| `indigo.kX10Cmd` | class | Implemented |
-| `AllOff` | attribute | Implemented |
-| `AllLightsOn` | attribute | Implemented |
-| `AllLightsOff` | attribute | Implemented |
-| `On` | attribute | Implemented |
-| `Off` | attribute | Implemented |
-| `Brighten` | attribute | Implemented |
-| `Dim` | attribute | Implemented |
-| `PresetDim` | attribute | Implemented |
-| `ExtendedData` | attribute | Implemented |
-| `StatusOnResponse` | attribute | Implemented |
-| `StatusOffResponse` | attribute | Implemented |
-| `AvButtonPressed` | attribute | Implemented |
-| `AnyCommand` | attribute | Implemented |
+| `indigo.kX10Cmd` | class | 🟢 Implemented |
+| `AllOff` | attribute | 🟢 Implemented |
+| `AllLightsOn` | attribute | 🟢 Implemented |
+| `AllLightsOff` | attribute | 🟢 Implemented |
+| `On` | attribute | 🟢 Implemented |
+| `Off` | attribute | 🟢 Implemented |
+| `Brighten` | attribute | 🟢 Implemented |
+| `Dim` | attribute | 🟢 Implemented |
+| `PresetDim` | attribute | 🟢 Implemented |
+| `ExtendedData` | attribute | 🟢 Implemented |
+| `StatusOnResponse` | attribute | 🟢 Implemented |
+| `StatusOffResponse` | attribute | 🟢 Implemented |
+| `AvButtonPressed` | attribute | 🟢 Implemented |
+| `AnyCommand` | attribute | 🟢 Implemented |
 
 ### `indigo.kX10AvButton`
 
@@ -1991,32 +1991,32 @@ Stub class `kX10AvButton`, mocked by `pytest_indigo.indigo.enums.kX10AvButton`, 
 
 | Member | Kind | Status |
 |---|---|---|
-| `indigo.kX10AvButton` | class | Implemented |
-| `Power` | attribute | Implemented |
-| `PC` | attribute | Implemented |
-| `Display` | attribute | Implemented |
-| `Menu` | attribute | Implemented |
-| `Recall` | attribute | Implemented |
-| `Enter` | attribute | Implemented |
-| `Exit` | attribute | Implemented |
-| `Title` | attribute | Implemented |
-| `Right` | attribute | Implemented |
-| `Left` | attribute | Implemented |
-| `Down` | attribute | Implemented |
-| `Up` | attribute | Implemented |
-| `Return` | attribute | Implemented |
-| `Mute` | attribute | Implemented |
-| `AB` | attribute | Implemented |
-| `ChannelUp` | attribute | Implemented |
-| `ChannelDown` | attribute | Implemented |
-| `VolumeUp` | attribute | Implemented |
-| `VolumeDown` | attribute | Implemented |
-| `Play` | attribute | Implemented |
-| `Record` | attribute | Implemented |
-| `Stop` | attribute | Implemented |
-| `Pause` | attribute | Implemented |
-| `Rewind` | attribute | Implemented |
-| `Forward` | attribute | Implemented |
+| `indigo.kX10AvButton` | class | 🟢 Implemented |
+| `Power` | attribute | 🟢 Implemented |
+| `PC` | attribute | 🟢 Implemented |
+| `Display` | attribute | 🟢 Implemented |
+| `Menu` | attribute | 🟢 Implemented |
+| `Recall` | attribute | 🟢 Implemented |
+| `Enter` | attribute | 🟢 Implemented |
+| `Exit` | attribute | 🟢 Implemented |
+| `Title` | attribute | 🟢 Implemented |
+| `Right` | attribute | 🟢 Implemented |
+| `Left` | attribute | 🟢 Implemented |
+| `Down` | attribute | 🟢 Implemented |
+| `Up` | attribute | 🟢 Implemented |
+| `Return` | attribute | 🟢 Implemented |
+| `Mute` | attribute | 🟢 Implemented |
+| `AB` | attribute | 🟢 Implemented |
+| `ChannelUp` | attribute | 🟢 Implemented |
+| `ChannelDown` | attribute | 🟢 Implemented |
+| `VolumeUp` | attribute | 🟢 Implemented |
+| `VolumeDown` | attribute | 🟢 Implemented |
+| `Play` | attribute | 🟢 Implemented |
+| `Record` | attribute | 🟢 Implemented |
+| `Stop` | attribute | 🟢 Implemented |
+| `Pause` | attribute | 🟢 Implemented |
+| `Rewind` | attribute | 🟢 Implemented |
+| `Forward` | attribute | 🟢 Implemented |
 
 ### `indigo.kEmailFilter`
 
@@ -2026,9 +2026,9 @@ Stub class `kEmailFilter`, mocked by `pytest_indigo.indigo.enums.kEmailFilter`, 
 
 | Member | Kind | Status |
 |---|---|---|
-| `indigo.kEmailFilter` | class | Implemented |
-| `AnyEmail` | attribute | Implemented |
-| `MatchEmailFields` | attribute | Implemented |
+| `indigo.kEmailFilter` | class | 🟢 Implemented |
+| `AnyEmail` | attribute | 🟢 Implemented |
+| `MatchEmailFields` | attribute | 🟢 Implemented |
 
 ### `indigo.kElemTypeId`
 
@@ -2038,14 +2038,14 @@ Stub class `kElemTypeId`, mocked by `pytest_indigo.indigo.enums.kElemTypeId`, fo
 
 | Member | Kind | Status |
 |---|---|---|
-| `indigo.kElemTypeId` | class | Implemented |
-| `ActionGroup` | attribute | Implemented |
-| `Device` | attribute | Implemented |
-| `Schedule` | attribute | Implemented |
-| `Trigger` | attribute | Implemented |
-| `Variable` | attribute | Implemented |
-| `ControlPage` | attribute | Implemented |
-| `DeviceGroup` | attribute | Implemented |
+| `indigo.kElemTypeId` | class | 🟢 Implemented |
+| `ActionGroup` | attribute | 🟢 Implemented |
+| `Device` | attribute | 🟢 Implemented |
+| `Schedule` | attribute | 🟢 Implemented |
+| `Trigger` | attribute | 🟢 Implemented |
+| `Variable` | attribute | 🟢 Implemented |
+| `ControlPage` | attribute | 🟢 Implemented |
+| `DeviceGroup` | attribute | 🟢 Implemented |
 
 ### `indigo.kSubAtomicTypeId`
 
@@ -2055,13 +2055,13 @@ Stub class `kSubAtomicTypeId`, mocked by `pytest_indigo.indigo.enums.kSubAtomicT
 
 | Member | Kind | Status |
 |---|---|---|
-| `indigo.kSubAtomicTypeId` | class | Implemented |
-| `Device` | attribute | Implemented |
-| `Trigger` | attribute | Implemented |
-| `Schedule` | attribute | Implemented |
-| `Condition` | attribute | Implemented |
-| `Action` | attribute | Implemented |
-| `Control` | attribute | Implemented |
+| `indigo.kSubAtomicTypeId` | class | 🟢 Implemented |
+| `Device` | attribute | 🟢 Implemented |
+| `Trigger` | attribute | 🟢 Implemented |
+| `Schedule` | attribute | 🟢 Implemented |
+| `Condition` | attribute | 🟢 Implemented |
+| `Action` | attribute | 🟢 Implemented |
+| `Control` | attribute | 🟢 Implemented |
 
 ### `indigo.kProgressDescType`
 
@@ -2071,18 +2071,18 @@ Stub class `kProgressDescType`, mocked by `pytest_indigo.indigo.enums.kProgressD
 
 | Member | Kind | Status |
 |---|---|---|
-| `indigo.kProgressDescType` | class | Implemented |
-| `Unused` | attribute | Implemented |
-| `Generic` | attribute | Implemented |
-| `Generic_fail` | attribute | Implemented |
-| `Sent` | attribute | Implemented |
-| `Sent_fail` | attribute | Implemented |
-| `Received` | attribute | Implemented |
-| `Received_fail` | attribute | Implemented |
-| `Processed` | attribute | Implemented |
-| `Processed_fail` | attribute | Implemented |
-| `Executed` | attribute | Implemented |
-| `Executed_fail` | attribute | Implemented |
+| `indigo.kProgressDescType` | class | 🟢 Implemented |
+| `Unused` | attribute | 🟢 Implemented |
+| `Generic` | attribute | 🟢 Implemented |
+| `Generic_fail` | attribute | 🟢 Implemented |
+| `Sent` | attribute | 🟢 Implemented |
+| `Sent_fail` | attribute | 🟢 Implemented |
+| `Received` | attribute | 🟢 Implemented |
+| `Received_fail` | attribute | 🟢 Implemented |
+| `Processed` | attribute | 🟢 Implemented |
+| `Processed_fail` | attribute | 🟢 Implemented |
+| `Executed` | attribute | 🟢 Implemented |
+| `Executed_fail` | attribute | 🟢 Implemented |
 
 ### `indigo.kDeprecatedTypeId`
 
@@ -2092,9 +2092,9 @@ Stub class `kDeprecatedTypeId`, mocked by `pytest_indigo.indigo.enums.kDeprecate
 
 | Member | Kind | Status |
 |---|---|---|
-| `indigo.kDeprecatedTypeId` | class | Implemented |
-| `ExecuteEmbeddedAppleScript` | attribute | Implemented |
-| `ExecuteLinkedAppleScript` | attribute | Implemented |
+| `indigo.kDeprecatedTypeId` | class | 🟢 Implemented |
+| `ExecuteEmbeddedAppleScript` | attribute | 🟢 Implemented |
+| `ExecuteLinkedAppleScript` | attribute | 🟢 Implemented |
 
 ### `indigo.kRelayDeviceSubType`
 
@@ -2104,16 +2104,16 @@ Stub class `RelayDeviceSubTypes`. Not in the mock.
 
 | Member | Kind | Status |
 |---|---|---|
-| `indigo.kRelayDeviceSubType` | attribute | Missing |
-| `DoorBell` | attribute | Missing |
-| `DoorController` | attribute | Missing |
-| `GarageController` | attribute | Missing |
-| `InLine` | attribute | Missing |
-| `Lock` | attribute | Missing |
-| `Outlet` | attribute | Missing |
-| `PlugIn` | attribute | Missing |
-| `Siren` | attribute | Missing |
-| `Switch` | attribute | Missing |
+| `indigo.kRelayDeviceSubType` | attribute | 🔴 Missing |
+| `DoorBell` | attribute | 🔴 Missing |
+| `DoorController` | attribute | 🔴 Missing |
+| `GarageController` | attribute | 🔴 Missing |
+| `InLine` | attribute | 🔴 Missing |
+| `Lock` | attribute | 🔴 Missing |
+| `Outlet` | attribute | 🔴 Missing |
+| `PlugIn` | attribute | 🔴 Missing |
+| `Siren` | attribute | 🔴 Missing |
+| `Switch` | attribute | 🔴 Missing |
 
 ### `indigo.kDimmerDeviceSubType`
 
@@ -2123,17 +2123,17 @@ Stub class `DimmerDeviceSubTypes`. Not in the mock.
 
 | Member | Kind | Status |
 |---|---|---|
-| `indigo.kDimmerDeviceSubType` | attribute | Missing |
-| `Blind` | attribute | Missing |
-| `Bulb` | attribute | Missing |
-| `ColorBulb` | attribute | Missing |
-| `ColorDimmer` | attribute | Missing |
-| `Dimmer` | attribute | Missing |
-| `Fan` | attribute | Missing |
-| `InLine` | attribute | Missing |
-| `Outlet` | attribute | Missing |
-| `PlugIn` | attribute | Missing |
-| `Valve` | attribute | Missing |
+| `indigo.kDimmerDeviceSubType` | attribute | 🔴 Missing |
+| `Blind` | attribute | 🔴 Missing |
+| `Bulb` | attribute | 🔴 Missing |
+| `ColorBulb` | attribute | 🔴 Missing |
+| `ColorDimmer` | attribute | 🔴 Missing |
+| `Dimmer` | attribute | 🔴 Missing |
+| `Fan` | attribute | 🔴 Missing |
+| `InLine` | attribute | 🔴 Missing |
+| `Outlet` | attribute | 🔴 Missing |
+| `PlugIn` | attribute | 🔴 Missing |
+| `Valve` | attribute | 🔴 Missing |
 
 ### `indigo.kSensorDeviceSubType`
 
@@ -2143,26 +2143,26 @@ Stub class `SensorDeviceSubTypes`. Not in the mock.
 
 | Member | Kind | Status |
 |---|---|---|
-| `indigo.kSensorDeviceSubType` | attribute | Missing |
-| `Analog` | attribute | Missing |
-| `Binary` | attribute | Missing |
-| `CO` | attribute | Missing |
-| `DoorWindow` | attribute | Missing |
-| `GasLeak` | attribute | Missing |
-| `GlassBreak` | attribute | Missing |
-| `Humidity` | attribute | Missing |
-| `Illuminance` | attribute | Missing |
-| `Motion` | attribute | Missing |
-| `Presence` | attribute | Missing |
-| `Pressure` | attribute | Missing |
-| `Smoke` | attribute | Missing |
-| `Tamper` | attribute | Missing |
-| `Temperature` | attribute | Missing |
-| `UV` | attribute | Missing |
-| `Vibration` | attribute | Missing |
-| `Voltage` | attribute | Missing |
-| `WaterLeak` | attribute | Missing |
-| `Zone` | attribute | Missing |
+| `indigo.kSensorDeviceSubType` | attribute | 🔴 Missing |
+| `Analog` | attribute | 🔴 Missing |
+| `Binary` | attribute | 🔴 Missing |
+| `CO` | attribute | 🔴 Missing |
+| `DoorWindow` | attribute | 🔴 Missing |
+| `GasLeak` | attribute | 🔴 Missing |
+| `GlassBreak` | attribute | 🔴 Missing |
+| `Humidity` | attribute | 🔴 Missing |
+| `Illuminance` | attribute | 🔴 Missing |
+| `Motion` | attribute | 🔴 Missing |
+| `Presence` | attribute | 🔴 Missing |
+| `Pressure` | attribute | 🔴 Missing |
+| `Smoke` | attribute | 🔴 Missing |
+| `Tamper` | attribute | 🔴 Missing |
+| `Temperature` | attribute | 🔴 Missing |
+| `UV` | attribute | 🔴 Missing |
+| `Vibration` | attribute | 🔴 Missing |
+| `Voltage` | attribute | 🔴 Missing |
+| `WaterLeak` | attribute | 🔴 Missing |
+| `Zone` | attribute | 🔴 Missing |
 
 ### `indigo.kDeviceSubType`
 
@@ -2172,21 +2172,21 @@ Stub class `DeviceSubTypes`. Not in the mock.
 
 | Member | Kind | Status |
 |---|---|---|
-| `indigo.kDeviceSubType` | attribute | Missing |
-| `AlarmSystem` | attribute | Missing |
-| `Amplifier` | attribute | Missing |
-| `Automobile` | attribute | Missing |
-| `Camera` | attribute | Missing |
-| `Keypad` | attribute | Missing |
-| `Mobile` | attribute | Missing |
-| `Remote` | attribute | Missing |
-| `Robot` | attribute | Missing |
-| `Security` | attribute | Missing |
-| `Speaker` | attribute | Missing |
-| `Streaming` | attribute | Missing |
-| `Television` | attribute | Missing |
-| `Weather` | attribute | Missing |
-| `Other` | attribute | Missing |
+| `indigo.kDeviceSubType` | attribute | 🔴 Missing |
+| `AlarmSystem` | attribute | 🔴 Missing |
+| `Amplifier` | attribute | 🔴 Missing |
+| `Automobile` | attribute | 🔴 Missing |
+| `Camera` | attribute | 🔴 Missing |
+| `Keypad` | attribute | 🔴 Missing |
+| `Mobile` | attribute | 🔴 Missing |
+| `Remote` | attribute | 🔴 Missing |
+| `Robot` | attribute | 🔴 Missing |
+| `Security` | attribute | 🔴 Missing |
+| `Speaker` | attribute | 🔴 Missing |
+| `Streaming` | attribute | 🔴 Missing |
+| `Television` | attribute | 🔴 Missing |
+| `Weather` | attribute | 🔴 Missing |
+| `Other` | attribute | 🔴 Missing |
 
 ### `indigo.kPluginDebugMode_*`
 
@@ -2194,10 +2194,10 @@ Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0%: 0 imple
 
 | Member | Kind | Status |
 |---|---|---|
-| `indigo.kPluginDebugMode_none` | attribute | Missing |
-| `indigo.kPluginDebugMode_debugPdb` | attribute | Missing |
-| `indigo.kPluginDebugMode_debugPudb` | attribute | Missing |
-| `indigo.kPluginDebugMode_debugPyCharm` | attribute | Missing |
+| `indigo.kPluginDebugMode_none` | attribute | 🔴 Missing |
+| `indigo.kPluginDebugMode_debugPdb` | attribute | 🔴 Missing |
+| `indigo.kPluginDebugMode_debugPudb` | attribute | 🔴 Missing |
+| `indigo.kPluginDebugMode_debugPyCharm` | attribute | 🔴 Missing |
 
 ## Dict and List
 
@@ -2211,9 +2211,9 @@ Stub class `Dict`, mocked by `pytest_indigo.indigo.collections.Dict`, found thro
 
 | Member | Kind | Status |
 |---|---|---|
-| `indigo.Dict` | class | Implemented |
-| `get` | method | Implemented |
-| `to_dict` | method | Implemented |
+| `indigo.Dict` | class | 🟢 Implemented |
+| `get` | method | 🟢 Implemented |
+| `to_dict` | method | 🟢 Implemented |
 
 ### `indigo.List`
 
@@ -2223,8 +2223,8 @@ Stub class `List`, mocked by `pytest_indigo.indigo.collections.List`, found thro
 
 | Member | Kind | Status |
 |---|---|---|
-| `indigo.List` | class | Implemented |
-| `to_list` | method | Implemented |
+| `indigo.List` | class | 🟢 Implemented |
+| `to_list` | method | 🟢 Implemented |
 
 ## Utilities
 
@@ -2238,25 +2238,25 @@ Not in the mock.
 
 | Member | Kind | Status |
 |---|---|---|
-| `indigo.utils` | module | Missing |
-| `indigo.utils.IndigoJSONEncoder` | attribute | Missing |
-| `indigo.utils.BOOL_MAP_TRUE` | attribute | Missing |
-| `indigo.utils.BOOL_MAP_FALSE` | attribute | Missing |
-| `indigo.utils.is_int` | method | Missing |
-| `indigo.utils.str_to_bool` | method | Missing |
-| `indigo.utils.reverse_bool_str_value` | method | Missing |
-| `indigo.utils.validate_email_address` | method | Missing |
-| `indigo.utils.image_file_exists` | method | Missing |
-| `indigo.utils.get_image_path_simple` | method | Missing |
-| `indigo.utils.get_image_path_with_resolver` | method | Missing |
-| `indigo.utils.FILE_EXTENSION_MIME_MAP` | attribute | Missing |
-| `indigo.utils.return_static_file` | method | Missing |
-| `indigo.utils.CAPTION_BUFFER_SPACE` | attribute | Missing |
-| `indigo.utils.FULL_PAGE_FLAGS` | attribute | Missing |
-| `indigo.utils.PAGE_STATUS_FLAGS` | attribute | Missing |
-| `indigo.utils.calc_getPage_flags` | method | Missing |
-| `indigo.utils.get_next_integer_step` | method | Missing |
-| `indigo.utils.get_shared_module_list` | method | Missing |
+| `indigo.utils` | module | 🔴 Missing |
+| `indigo.utils.IndigoJSONEncoder` | attribute | 🔴 Missing |
+| `indigo.utils.BOOL_MAP_TRUE` | attribute | 🔴 Missing |
+| `indigo.utils.BOOL_MAP_FALSE` | attribute | 🔴 Missing |
+| `indigo.utils.is_int` | method | 🔴 Missing |
+| `indigo.utils.str_to_bool` | method | 🔴 Missing |
+| `indigo.utils.reverse_bool_str_value` | method | 🔴 Missing |
+| `indigo.utils.validate_email_address` | method | 🔴 Missing |
+| `indigo.utils.image_file_exists` | method | 🔴 Missing |
+| `indigo.utils.get_image_path_simple` | method | 🔴 Missing |
+| `indigo.utils.get_image_path_with_resolver` | method | 🔴 Missing |
+| `indigo.utils.FILE_EXTENSION_MIME_MAP` | attribute | 🔴 Missing |
+| `indigo.utils.return_static_file` | method | 🔴 Missing |
+| `indigo.utils.CAPTION_BUFFER_SPACE` | attribute | 🔴 Missing |
+| `indigo.utils.FULL_PAGE_FLAGS` | attribute | 🔴 Missing |
+| `indigo.utils.PAGE_STATUS_FLAGS` | attribute | 🔴 Missing |
+| `indigo.utils.calc_getPage_flags` | method | 🔴 Missing |
+| `indigo.utils.get_next_integer_step` | method | 🔴 Missing |
+| `indigo.utils.get_shared_module_list` | method | 🔴 Missing |
 
 ### `indigo.utils.JSONDateEncoder`
 
@@ -2266,8 +2266,8 @@ Stub class `utils.JSONDateEncoder`. Not in the mock.
 
 | Member | Kind | Status |
 |---|---|---|
-| `indigo.utils.JSONDateEncoder` | class | Missing |
-| `default` | method | Missing |
+| `indigo.utils.JSONDateEncoder` | class | 🔴 Missing |
+| `default` | method | 🔴 Missing |
 
 ### `indigo.utils.ValidationError`
 
@@ -2277,15 +2277,15 @@ Stub class `utils.ValidationError`. Not in the mock.
 
 | Member | Kind | Status |
 |---|---|---|
-| `indigo.utils.ValidationError` | class | Missing |
-| `error_message` | attribute | Missing |
-| `error_state_str` | attribute | Missing |
-| `error_dict` | attribute | Missing |
-| `__init__` | method | Missing |
-| `add_error` | method | Missing |
-| `remove_error` | method | Missing |
-| `raise_if_errors` | method | Missing |
-| `__iter__` | method | Missing |
+| `indigo.utils.ValidationError` | class | 🔴 Missing |
+| `error_message` | attribute | 🔴 Missing |
+| `error_state_str` | attribute | 🔴 Missing |
+| `error_dict` | attribute | 🔴 Missing |
+| `__init__` | method | 🔴 Missing |
+| `add_error` | method | 🔴 Missing |
+| `remove_error` | method | 🔴 Missing |
+| `raise_if_errors` | method | 🔴 Missing |
+| `__iter__` | method | 🔴 Missing |
 
 ### `indigo.utils.Size`
 
@@ -2295,10 +2295,10 @@ Stub class `utils.Size`. Not in the mock.
 
 | Member | Kind | Status |
 |---|---|---|
-| `indigo.utils.Size` | class | Missing |
-| `width` | attribute | Missing |
-| `height` | attribute | Missing |
-| `__init__` | method | Missing |
+| `indigo.utils.Size` | class | 🔴 Missing |
+| `width` | attribute | 🔴 Missing |
+| `height` | attribute | 🔴 Missing |
+| `__init__` | method | 🔴 Missing |
 
 ### `indigo.utils.Point`
 
@@ -2308,10 +2308,10 @@ Stub class `utils.Point`. Not in the mock.
 
 | Member | Kind | Status |
 |---|---|---|
-| `indigo.utils.Point` | class | Missing |
-| `x` | attribute | Missing |
-| `y` | attribute | Missing |
-| `__init__` | method | Missing |
+| `indigo.utils.Point` | class | 🔴 Missing |
+| `x` | attribute | 🔴 Missing |
+| `y` | attribute | 🔴 Missing |
+| `__init__` | method | 🔴 Missing |
 
 ### `indigo.utils.RGBColor`
 
@@ -2321,12 +2321,12 @@ Stub class `utils.RGBColor`. Not in the mock.
 
 | Member | Kind | Status |
 |---|---|---|
-| `indigo.utils.RGBColor` | class | Missing |
-| `red` | attribute | Missing |
-| `green` | attribute | Missing |
-| `blue` | attribute | Missing |
-| `__init__` | method | Missing |
-| `__str__` | method | Missing |
+| `indigo.utils.RGBColor` | class | 🔴 Missing |
+| `red` | attribute | 🔴 Missing |
+| `green` | attribute | 🔴 Missing |
+| `blue` | attribute | 🔴 Missing |
+| `__init__` | method | 🔴 Missing |
+| `__str__` | method | 🔴 Missing |
 
 ### `indigo.utils.ControlPageBaseEnum`
 
@@ -2336,8 +2336,8 @@ Stub class `utils.ControlPageBaseEnum`. Not in the mock.
 
 | Member | Kind | Status |
 |---|---|---|
-| `indigo.utils.ControlPageBaseEnum` | class | Missing |
-| `__str__` | method | Missing |
+| `indigo.utils.ControlPageBaseEnum` | class | 🔴 Missing |
+| `__str__` | method | 🔴 Missing |
 
 ### `indigo.utils.CaptionPlacementEnum`
 
@@ -2349,12 +2349,12 @@ Also has the members of [`indigo.utils.ControlPageBaseEnum`](#indigoutilscontrol
 
 | Member | Kind | Status |
 |---|---|---|
-| `indigo.utils.CaptionPlacementEnum` | class | Missing |
-| `CENTER_ABOVE_IMAGE` | attribute | Missing |
-| `CENTER_ON_IMAGE` | attribute | Missing |
-| `CENTER_BELOW_IMAGE` | attribute | Missing |
-| `LEFT_OF_IMAGE` | attribute | Missing |
-| `RIGHT_OF_IMAGE` | attribute | Missing |
+| `indigo.utils.CaptionPlacementEnum` | class | 🔴 Missing |
+| `CENTER_ABOVE_IMAGE` | attribute | 🔴 Missing |
+| `CENTER_ON_IMAGE` | attribute | 🔴 Missing |
+| `CENTER_BELOW_IMAGE` | attribute | 🔴 Missing |
+| `LEFT_OF_IMAGE` | attribute | 🔴 Missing |
+| `RIGHT_OF_IMAGE` | attribute | 🔴 Missing |
 
 ### `indigo.utils.PageElementTypeEnum`
 
@@ -2366,18 +2366,18 @@ Also has the members of [`indigo.utils.ControlPageBaseEnum`](#indigoutilscontrol
 
 | Member | Kind | Status |
 |---|---|---|
-| `indigo.utils.PageElementTypeEnum` | class | Missing |
-| `NONE` | attribute | Missing |
-| `DEVICE_CONTROL` | attribute | Missing |
-| `VARIABLE_CONTROL` | attribute | Missing |
-| `VIDEO_CONTROL` | attribute | Missing |
-| `ACTION_GROUP_CONTROL` | attribute | Missing |
-| `CONTROL_PAGE_CONTROL` | attribute | Missing |
-| `FOLDER_FILTER_CONTROL` | attribute | Missing |
-| `IMAGE_TEXT_CONTROL` | attribute | Missing |
-| `REFRESHING_IMAGE_CONTROL` | attribute | Missing |
-| `SERVER_STATUS_CONTROL` | attribute | Missing |
-| `SERVER_ICON_CONTROL` | attribute | Missing |
+| `indigo.utils.PageElementTypeEnum` | class | 🔴 Missing |
+| `NONE` | attribute | 🔴 Missing |
+| `DEVICE_CONTROL` | attribute | 🔴 Missing |
+| `VARIABLE_CONTROL` | attribute | 🔴 Missing |
+| `VIDEO_CONTROL` | attribute | 🔴 Missing |
+| `ACTION_GROUP_CONTROL` | attribute | 🔴 Missing |
+| `CONTROL_PAGE_CONTROL` | attribute | 🔴 Missing |
+| `FOLDER_FILTER_CONTROL` | attribute | 🔴 Missing |
+| `IMAGE_TEXT_CONTROL` | attribute | 🔴 Missing |
+| `REFRESHING_IMAGE_CONTROL` | attribute | 🔴 Missing |
+| `SERVER_STATUS_CONTROL` | attribute | 🔴 Missing |
+| `SERVER_ICON_CONTROL` | attribute | 🔴 Missing |
 
 ### `indigo.utils.TextAlignmentTypeEnum`
 
@@ -2389,10 +2389,10 @@ Also has the members of [`indigo.utils.ControlPageBaseEnum`](#indigoutilscontrol
 
 | Member | Kind | Status |
 |---|---|---|
-| `indigo.utils.TextAlignmentTypeEnum` | class | Missing |
-| `LEFT` | attribute | Missing |
-| `RIGHT` | attribute | Missing |
-| `CENTER` | attribute | Missing |
+| `indigo.utils.TextAlignmentTypeEnum` | class | 🔴 Missing |
+| `LEFT` | attribute | 🔴 Missing |
+| `RIGHT` | attribute | 🔴 Missing |
+| `CENTER` | attribute | 🔴 Missing |
 
 ### `indigo.utils.FontTypeEnum`
 
@@ -2404,23 +2404,23 @@ Also has the members of [`indigo.utils.ControlPageBaseEnum`](#indigoutilscontrol
 
 | Member | Kind | Status |
 |---|---|---|
-| `indigo.utils.FontTypeEnum` | class | Missing |
-| `ARIAL` | attribute | Missing |
-| `ARIAL_BLACK` | attribute | Missing |
-| `VERDANA` | attribute | Missing |
-| `IMPACT` | attribute | Missing |
-| `LATO_LIGHT` | attribute | Missing |
-| `LATO_LIGHT_ITALIC` | attribute | Missing |
-| `LATO_MEDIUM` | attribute | Missing |
-| `LATO_MEDIUM_ITALIC` | attribute | Missing |
-| `LATO_HEAVY` | attribute | Missing |
-| `LATO_HEAVY_ITALIC` | attribute | Missing |
-| `GEORGIA` | attribute | Missing |
-| `TIMES_NEW_ROMAN` | attribute | Missing |
-| `COURIER_NEW` | attribute | Missing |
-| `MONOCO_NEW` | attribute | Missing |
-| `COMIC_SANS` | attribute | Missing |
-| `as_css_string` | property | Missing |
+| `indigo.utils.FontTypeEnum` | class | 🔴 Missing |
+| `ARIAL` | attribute | 🔴 Missing |
+| `ARIAL_BLACK` | attribute | 🔴 Missing |
+| `VERDANA` | attribute | 🔴 Missing |
+| `IMPACT` | attribute | 🔴 Missing |
+| `LATO_LIGHT` | attribute | 🔴 Missing |
+| `LATO_LIGHT_ITALIC` | attribute | 🔴 Missing |
+| `LATO_MEDIUM` | attribute | 🔴 Missing |
+| `LATO_MEDIUM_ITALIC` | attribute | 🔴 Missing |
+| `LATO_HEAVY` | attribute | 🔴 Missing |
+| `LATO_HEAVY_ITALIC` | attribute | 🔴 Missing |
+| `GEORGIA` | attribute | 🔴 Missing |
+| `TIMES_NEW_ROMAN` | attribute | 🔴 Missing |
+| `COURIER_NEW` | attribute | 🔴 Missing |
+| `MONOCO_NEW` | attribute | 🔴 Missing |
+| `COMIC_SANS` | attribute | 🔴 Missing |
+| `as_css_string` | property | 🔴 Missing |
 
 ### `indigo.utils.ClientActionTypeEnum`
 
@@ -2430,14 +2430,14 @@ Stub class `utils.ClientActionTypeEnum`. Not in the mock.
 
 | Member | Kind | Status |
 |---|---|---|
-| `indigo.utils.ClientActionTypeEnum` | class | Missing |
-| `NONE` | attribute | Missing |
-| `POPUP_CONTROLS` | attribute | Missing |
-| `LINK_TO_CONTROL_PAGE_NAVIGATE` | attribute | Missing |
-| `EXTERNAL_URL` | attribute | Missing |
-| `CONTROL_PAGE_REPLACE` | attribute | Missing |
-| `PREVIOUS_PAGE` | attribute | Missing |
-| `CONTROL_PAGE_LIST` | attribute | Missing |
+| `indigo.utils.ClientActionTypeEnum` | class | 🔴 Missing |
+| `NONE` | attribute | 🔴 Missing |
+| `POPUP_CONTROLS` | attribute | 🔴 Missing |
+| `LINK_TO_CONTROL_PAGE_NAVIGATE` | attribute | 🔴 Missing |
+| `EXTERNAL_URL` | attribute | 🔴 Missing |
+| `CONTROL_PAGE_REPLACE` | attribute | 🔴 Missing |
+| `PREVIOUS_PAGE` | attribute | 🔴 Missing |
+| `CONTROL_PAGE_LIST` | attribute | 🔴 Missing |
 
 ### `indigo.utils.ServerActionClassEnum`
 
@@ -2447,27 +2447,27 @@ Stub class `utils.ServerActionClassEnum`. Not in the mock.
 
 | Member | Kind | Status |
 |---|---|---|
-| `indigo.utils.ServerActionClassEnum` | class | Missing |
-| `BASE` | attribute | Missing |
-| `CONTROL_DEVICES` | attribute | Missing |
-| `CONTROL_SPRINKLER` | attribute | Missing |
-| `CONTROL_THERMOSTAT` | attribute | Missing |
-| `CONTROL_IO` | attribute | Missing |
-| `CONTROL_IR` | attribute | Missing |
-| `CONTROL_VIDEO` | attribute | Missing |
-| `CONTROL_SPEED_CONTROL` | attribute | Missing |
-| `CONTROL_SENSOR` | attribute | Missing |
-| `CONTROL_GENERAL` | attribute | Missing |
-| `EXECUTE_GROUP` | attribute | Missing |
-| `EXECUTE_SCRIPT` | attribute | Missing |
-| `EXECUTE_SCENE` | attribute | Missing |
-| `ENABLE_DISABLE` | attribute | Missing |
-| `MODIFY_VARIABLE` | attribute | Missing |
-| `REMOVE_DELAYED_ACTIONS` | attribute | Missing |
-| `SEND_EMAIL` | attribute | Missing |
-| `RESET_INTERFACE_CONN` | attribute | Missing |
-| `PLUGIN` | attribute | Missing |
-| `IS_MULTIPLE` | attribute | Missing |
+| `indigo.utils.ServerActionClassEnum` | class | 🔴 Missing |
+| `BASE` | attribute | 🔴 Missing |
+| `CONTROL_DEVICES` | attribute | 🔴 Missing |
+| `CONTROL_SPRINKLER` | attribute | 🔴 Missing |
+| `CONTROL_THERMOSTAT` | attribute | 🔴 Missing |
+| `CONTROL_IO` | attribute | 🔴 Missing |
+| `CONTROL_IR` | attribute | 🔴 Missing |
+| `CONTROL_VIDEO` | attribute | 🔴 Missing |
+| `CONTROL_SPEED_CONTROL` | attribute | 🔴 Missing |
+| `CONTROL_SENSOR` | attribute | 🔴 Missing |
+| `CONTROL_GENERAL` | attribute | 🔴 Missing |
+| `EXECUTE_GROUP` | attribute | 🔴 Missing |
+| `EXECUTE_SCRIPT` | attribute | 🔴 Missing |
+| `EXECUTE_SCENE` | attribute | 🔴 Missing |
+| `ENABLE_DISABLE` | attribute | 🔴 Missing |
+| `MODIFY_VARIABLE` | attribute | 🔴 Missing |
+| `REMOVE_DELAYED_ACTIONS` | attribute | 🔴 Missing |
+| `SEND_EMAIL` | attribute | 🔴 Missing |
+| `RESET_INTERFACE_CONN` | attribute | 🔴 Missing |
+| `PLUGIN` | attribute | 🔴 Missing |
+| `IS_MULTIPLE` | attribute | 🔴 Missing |
 
 ### `indigo.utils.PageElement`
 
@@ -2477,42 +2477,42 @@ Stub class `utils.PageElement`. Not in the mock.
 
 | Member | Kind | Status |
 |---|---|---|
-| `indigo.utils.PageElement` | class | Missing |
-| `element_type` | attribute | Missing |
-| `position` | attribute | Missing |
-| `size` | attribute | Missing |
-| `caption_name` | attribute | Missing |
-| `caption_placement` | attribute | Missing |
-| `caption_font_type` | attribute | Missing |
-| `caption_font_color` | attribute | Missing |
-| `caption_font_size` | attribute | Missing |
-| `caption_current_size` | attribute | Missing |
-| `caption_wraps` | attribute | Missing |
-| `caption_pos_style` | attribute | Missing |
-| `show_state_image` | attribute | Missing |
-| `show_state_text` | attribute | Missing |
-| `state_text_alignment` | attribute | Missing |
-| `state_text_font` | attribute | Missing |
-| `state_text_font_color` | attribute | Missing |
-| `state_text_font_size` | attribute | Missing |
-| `image_filename` | attribute | Missing |
-| `image_file_url` | attribute | Missing |
-| `image_filename_needs_resolver` | attribute | Missing |
-| `image_refresh_duration` | attribute | Missing |
-| `target_elem_id` | attribute | Missing |
-| `target_elem_name` | attribute | Missing |
-| `target_elem_sub_key` | attribute | Missing |
-| `value_long` | attribute | Missing |
-| `value_raw` | attribute | Missing |
-| `control_index` | attribute | Missing |
-| `client_action_type` | attribute | Missing |
-| `server_action_class` | attribute | Missing |
-| `action_link_target` | attribute | Missing |
-| `action_link_target_id` | attribute | Missing |
-| `action_link_opens_new_window` | attribute | Missing |
-| `action_link_href_target` | attribute | Missing |
-| `popup_control_path` | attribute | Missing |
-| `__init__` | method | Missing |
+| `indigo.utils.PageElement` | class | 🔴 Missing |
+| `element_type` | attribute | 🔴 Missing |
+| `position` | attribute | 🔴 Missing |
+| `size` | attribute | 🔴 Missing |
+| `caption_name` | attribute | 🔴 Missing |
+| `caption_placement` | attribute | 🔴 Missing |
+| `caption_font_type` | attribute | 🔴 Missing |
+| `caption_font_color` | attribute | 🔴 Missing |
+| `caption_font_size` | attribute | 🔴 Missing |
+| `caption_current_size` | attribute | 🔴 Missing |
+| `caption_wraps` | attribute | 🔴 Missing |
+| `caption_pos_style` | attribute | 🔴 Missing |
+| `show_state_image` | attribute | 🔴 Missing |
+| `show_state_text` | attribute | 🔴 Missing |
+| `state_text_alignment` | attribute | 🔴 Missing |
+| `state_text_font` | attribute | 🔴 Missing |
+| `state_text_font_color` | attribute | 🔴 Missing |
+| `state_text_font_size` | attribute | 🔴 Missing |
+| `image_filename` | attribute | 🔴 Missing |
+| `image_file_url` | attribute | 🔴 Missing |
+| `image_filename_needs_resolver` | attribute | 🔴 Missing |
+| `image_refresh_duration` | attribute | 🔴 Missing |
+| `target_elem_id` | attribute | 🔴 Missing |
+| `target_elem_name` | attribute | 🔴 Missing |
+| `target_elem_sub_key` | attribute | 🔴 Missing |
+| `value_long` | attribute | 🔴 Missing |
+| `value_raw` | attribute | 🔴 Missing |
+| `control_index` | attribute | 🔴 Missing |
+| `client_action_type` | attribute | 🔴 Missing |
+| `server_action_class` | attribute | 🔴 Missing |
+| `action_link_target` | attribute | 🔴 Missing |
+| `action_link_target_id` | attribute | 🔴 Missing |
+| `action_link_opens_new_window` | attribute | 🔴 Missing |
+| `action_link_href_target` | attribute | 🔴 Missing |
+| `popup_control_path` | attribute | 🔴 Missing |
+| `__init__` | method | 🔴 Missing |
 
 ### `indigo.utils.DetailControlPage`
 
@@ -2522,23 +2522,23 @@ Stub class `utils.DetailControlPage`. Not in the mock.
 
 | Member | Kind | Status |
 |---|---|---|
-| `indigo.utils.DetailControlPage` | class | Missing |
-| `id` | attribute | Missing |
-| `name` | attribute | Missing |
-| `description` | attribute | Missing |
-| `folder_id` | attribute | Missing |
-| `hide_tab_bar` | attribute | Missing |
-| `remote_display` | attribute | Missing |
-| `background_image` | attribute | Missing |
-| `background_color` | attribute | Missing |
-| `size` | attribute | Missing |
-| `change_count` | attribute | Missing |
-| `global_props` | attribute | Missing |
-| `plugin_props` | attribute | Missing |
-| `shared_props` | attribute | Missing |
-| `page_element_list` | attribute | Missing |
-| `page_element_errors` | attribute | Missing |
-| `__init__` | method | Missing |
+| `indigo.utils.DetailControlPage` | class | 🔴 Missing |
+| `id` | attribute | 🔴 Missing |
+| `name` | attribute | 🔴 Missing |
+| `description` | attribute | 🔴 Missing |
+| `folder_id` | attribute | 🔴 Missing |
+| `hide_tab_bar` | attribute | 🔴 Missing |
+| `remote_display` | attribute | 🔴 Missing |
+| `background_image` | attribute | 🔴 Missing |
+| `background_color` | attribute | 🔴 Missing |
+| `size` | attribute | 🔴 Missing |
+| `change_count` | attribute | 🔴 Missing |
+| `global_props` | attribute | 🔴 Missing |
+| `plugin_props` | attribute | 🔴 Missing |
+| `shared_props` | attribute | 🔴 Missing |
+| `page_element_list` | attribute | 🔴 Missing |
+| `page_element_errors` | attribute | 🔴 Missing |
+| `__init__` | method | 🔴 Missing |
 
 ## The indigo module
 
@@ -2552,7 +2552,7 @@ Functions and names directly on the `indigo` module.
 
 | Member | Kind | Status |
 |---|---|---|
-| `indigo.ElemKey` | attribute | Missing |
-| `indigo.debugger` | method | Missing |
-| `indigo.rawServerCommand` | method | Missing |
-| `indigo.rawServerRequest` | method | Missing |
+| `indigo.ElemKey` | attribute | 🔴 Missing |
+| `indigo.debugger` | method | 🔴 Missing |
+| `indigo.rawServerCommand` | method | 🔴 Missing |
+| `indigo.rawServerRequest` | method | 🔴 Missing |

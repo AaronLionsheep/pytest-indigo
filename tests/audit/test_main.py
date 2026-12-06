@@ -30,7 +30,7 @@ class TestMain:
         assert out.startswith("# Indigo API coverage\n")
         assert "from the stubs in `indigo-stubs/`" in out
         assert "## `indigo.Device`" in out
-        assert "| `missing_method` | method | Missing |" in out
+        assert "| `missing_method` | method | 🔴 Missing |" in out
 
     def test_json(self, stubs, capsys):
         assert main(["--stubs", str(stubs), "--json"]) == 0

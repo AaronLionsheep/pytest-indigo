@@ -18,6 +18,15 @@ STATUS_LABELS = {  # In display order, best first
     Status.MISSING: "Missing",
 }
 
+STATUS_ICONS = {
+    Status.IMPLEMENTED: "🟢",
+    Status.PARTIAL: "🟡",
+    Status.NOT_IMPLEMENTED: "🔴",
+    Status.EMPTY: "🔴",
+    Status.MISSING: "🔴",
+}
+"""A stoplight per status: only implemented members count towards coverage."""
+
 COVERAGE_LEVELS = [
     (0.8, "🟩", "Mostly covered", "80% or more"),
     (0.25, "🟨", "Partially covered", "25% to 79%"),
@@ -96,11 +105,11 @@ def to_markdown(result: AuditResult, stubs: str) -> str:
         "",
         "Every member of the stubs has one status:",
         "",
-        "- **Implemented**: works like Indigo.",
-        "- **Partial**: works in part, and warns with `PartiallyImplementedWarning` when used.",
-        "- **Not implemented**: raises `NotImplementedException` when used.",
-        "- **Empty**: the body is only a docstring, `...` or `pass`, so it returns `None` silently.",
-        "- **Missing**: not in the mock.",
+        f"- {_status(Status.IMPLEMENTED, bold=True)}: works like Indigo.",
+        f"- {_status(Status.PARTIAL, bold=True)}: works in part, and warns with `PartiallyImplementedWarning` when used.",
+        f"- {_status(Status.NOT_IMPLEMENTED, bold=True)}: raises `NotImplementedException` when used.",
+        f"- {_status(Status.EMPTY, bold=True)}: the body is only a docstring, `...` or `pass`, so it returns `None` silently.",
+        f"- {_status(Status.MISSING, bold=True)}: not in the mock.",
         "",
         "Coverage is the share of members that are implemented:",
         "",
@@ -222,8 +231,7 @@ def _anchor(title: str) -> str:
 def _status_table(summary: dict) -> list[str]:
     rows = ["| Status | Members |", "|---|---:|"]
     rows += [
-        f"| {label} | {summary[status.value]} |"
-        for status, label in STATUS_LABELS.items()
+        f"| {_status(status)} | {summary[status.value]} |" for status in STATUS_LABELS
     ]
     rows.append(f"| **Total** | **{summary['total']}** |")
     return rows
@@ -263,11 +271,15 @@ def _coverage_line(members: list[MemberResult]) -> list[str]:
     return [f"Coverage: {coverage(summary)}: {counts}.", ""]
 
 
+def _status(status: Status, bold: bool = False) -> str:
+    """The status's icon and label, for example ``🟢 Implemented``."""
+    label = f"**{STATUS_LABELS[status]}**" if bold else STATUS_LABELS[status]
+    return f"{STATUS_ICONS[status]} {label}"
+
+
 def _member_table(members: list[MemberResult]) -> list[str]:
     if not members:
         return ["No public members."]
     rows = ["| Member | Kind | Status |", "|---|---|---|"]
-    rows += [
-        f"| `{m.name}` | {m.kind.value} | {STATUS_LABELS[m.status]} |" for m in members
-    ]
+    rows += [f"| `{m.name}` | {m.kind.value} | {_status(m.status)} |" for m in members]
     return rows
