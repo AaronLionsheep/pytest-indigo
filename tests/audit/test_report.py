@@ -2,7 +2,13 @@ import json
 
 import pytest
 
-from pytest_indigo.audit.report import coverage, summarize, to_json, to_markdown
+from pytest_indigo.audit.report import (
+    WORD_JOINER,
+    coverage,
+    summarize,
+    to_json,
+    to_markdown,
+)
 from pytest_indigo.audit.resolve import (
     AuditResult,
     ClassResult,
@@ -102,29 +108,39 @@ class TestSummarize:
 class TestCoverage:
     @staticmethod
     def of(implemented: int, total: int) -> str:
-        return coverage({"total": total, "implemented": implemented})
+        """The coverage text, without the word joiners between the squares."""
+        text = coverage({"total": total, "implemented": implemented})
+        return text.replace(WORD_JOINER, "")
 
     @pytest.mark.parametrize(
         ("implemented", "total", "expected"),
         [
-            (4, 4, "⭐ ██████████ 100%"),
-            (99, 100, "🟢 █████████░ 99%"),
-            (75, 100, "🟢 ███████░░░ 75%"),
-            (74, 100, "🟡 ███████░░░ 74%"),
-            (25, 100, "🟡 ██░░░░░░░░ 25%"),
-            (24, 100, "🔴 ██░░░░░░░░ 24%"),
-            (1, 31, "🔴 ░░░░░░░░░░ 3%"),
-            (0, 5, "🔴 ░░░░░░░░░░ 0%"),
+            (4, 4, "🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩 100%"),
+            (99, 100, "🟩🟩🟩🟩🟩🟩🟩🟩🟩⬜ 99%"),
+            (80, 100, "🟩🟩🟩🟩🟩🟩🟩🟩⬜⬜ 80%"),
+            (79, 100, "🟨🟨🟨🟨🟨🟨🟨⬜⬜⬜ 79%"),
+            (25, 100, "🟨🟨⬜⬜⬜⬜⬜⬜⬜⬜ 25%"),
+            (24, 100, "🟥🟥⬜⬜⬜⬜⬜⬜⬜⬜ 24%"),
+            (1, 31, "🟥⬜⬜⬜⬜⬜⬜⬜⬜⬜ 3%"),
+            (0, 5, "🟥⬜⬜⬜⬜⬜⬜⬜⬜⬜ 0%"),
         ],
     )
     def test_levels(self, implemented, total, expected):
         assert self.of(implemented, total) == expected
 
     def test_rounds_down_so_only_full_coverage_shows_100(self):
-        assert self.of(999, 1000) == "🟢 █████████░ 99%"
+        assert self.of(999, 1000) == "🟩🟩🟩🟩🟩🟩🟩🟩🟩⬜ 99%"
+
+    def test_first_square_always_shows_the_colour(self):
+        assert self.of(0, 5).startswith("🟥⬜")
 
     def test_no_members_is_fully_covered(self):
-        assert self.of(0, 0) == "⭐ ██████████ 100%"
+        assert self.of(0, 0) == "🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩 100%"
+
+    def test_squares_are_joined_so_the_bar_cannot_wrap(self):
+        bar = coverage({"total": 5, "implemented": 0}).split(" ")[0]
+
+        assert bar == WORD_JOINER.join("🟥⬜⬜⬜⬜⬜⬜⬜⬜⬜")
 
 
 # MARK: to_json()
@@ -181,7 +197,9 @@ class TestToJson:
 class TestToMarkdown:
     @pytest.fixture()
     def lines(self, result) -> list[str]:
-        return to_markdown(result, stubs="indigo-stubs/").splitlines()
+        """The report's lines, without the word joiners in the bars, so expectations stay readable."""
+        text = to_markdown(result, stubs="indigo-stubs/")
+        return text.replace(WORD_JOINER, "").splitlines()
 
     def test_ends_with_single_newline(self, result):
         text = to_markdown(result, stubs="indigo-stubs/")
@@ -200,27 +218,44 @@ class TestToMarkdown:
         start = lines.index("Coverage is the share of members that are implemented:")
 
         assert lines[start + 2 : start + 6] == [
-            "- ⭐ Fully covered: 100%",
-            "- 🟢 Mostly covered: 75% or more",
-            "- 🟡 Partially covered: 25% to 74%",
-            "- 🔴 Poorly or not covered: below 25%",
+            "- 🟩 Mostly covered: 80% or more",
+            "- 🟨 Partially covered: 25% to 79%",
+            "- 🟥 Poorly or not covered: below 25%",
+            "",
+        ]
+
+    def test_status_table(self, lines):
+        start = lines.index("## Summary") + 2
+
+        assert lines[start : start + 9] == [
+            "| Status | Members |",
+            "|---|---:|",
+            "| Implemented | 3 |",
+            "| Partial | 1 |",
+            "| Not implemented | 1 |",
+            "| Empty | 1 |",
+            "| Missing | 2 |",
+            "| **Total** | **8** |",
+            "",
         ]
 
     def test_summary_table(self, lines):
-        assert lines[lines.index("## Summary") + 2 :][:7] == [
-            "| Name | Missing | Empty | Not implemented | Partial | Implemented | Coverage |",
-            "|---|---:|---:|---:|---:|---:|---|",
-            "| **Total** | 2 | 1 | 1 | 1 | 3 | 🟡 ███░░░░░░░ 37% |",
-            "| [`indigo`](#indigo) | 0 | 0 | 0 | 0 | 1 | ⭐ ██████████ 100% |",
-            "| [`indigo.utils`](#indigoutils) | 1 | 0 | 0 | 0 | 0 | 🔴 ░░░░░░░░░░ 0% |",
-            "| [`indigo.Device`](#indigodevice) | 0 | 1 | 1 | 1 | 1 | 🟡 ██░░░░░░░░ 25% |",
-            "| [`indigo.BaseElem`](#indigobaseelem) | 0 | 0 | 0 | 0 | 1 | ⭐ ██████████ 100% |",
+        start = lines.index("| Name | Coverage | Implemented |")
+
+        assert lines[start : start + 7] == [
+            "| Name | Coverage | Implemented |",
+            "|---|---|---:|",
+            "| **Total** | 🟨🟨🟨⬜⬜⬜⬜⬜⬜⬜ 37% | 3 / 8 |",
+            "| [`indigo`](#indigo) | 🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩 100% | 1 / 1 |",
+            "| [`indigo.utils`](#indigoutils) | 🟥⬜⬜⬜⬜⬜⬜⬜⬜⬜ 0% | 0 / 1 |",
+            "| [`indigo.Device`](#indigodevice) | 🟨🟨⬜⬜⬜⬜⬜⬜⬜⬜ 25% | 1 / 4 |",
+            "| [`indigo.BaseElem`](#indigobaseelem) | 🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩 100% | 1 / 1 |",
         ]
 
     def test_class_without_members_has_full_coverage(self, lines):
         assert (
             "| [`indigo.PluginBase.Thread`](#indigopluginbasethread) "
-            "| 0 | 0 | 0 | 0 | 0 | ⭐ ██████████ 100% |"
+            "| 🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩 100% | 0 / 0 |"
         ) in lines
 
     def test_module_sections(self, lines):
@@ -229,7 +264,7 @@ class TestToMarkdown:
         assert lines[start : start + 7] == [
             "## `indigo`",
             "",
-            "Coverage: ⭐ ██████████ 100% (1 of 1 members implemented).",
+            "Coverage: 🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩 100%: 1 implemented, 0 partial, 0 not implemented, 0 empty, 0 missing.",
             "",
             "| Member | Kind | Status |",
             "|---|---|---|",
@@ -242,7 +277,7 @@ class TestToMarkdown:
         assert lines[start : start + 6] == [
             "## `indigo.utils`",
             "",
-            "Coverage: 🔴 ░░░░░░░░░░ 0% (0 of 1 members implemented).",
+            "Coverage: 🟥⬜⬜⬜⬜⬜⬜⬜⬜⬜ 0%: 0 implemented, 0 partial, 0 not implemented, 0 empty, 1 missing.",
             "",
             "Not in the mock.",
             "",
@@ -260,7 +295,7 @@ class TestToMarkdown:
         assert lines[start : start + 14] == [
             "## `indigo.Device`",
             "",
-            "Coverage: 🟡 ██░░░░░░░░ 25% (1 of 4 members implemented).",
+            "Coverage: 🟨🟨⬜⬜⬜⬜⬜⬜⬜⬜ 25%: 1 implemented, 1 partial, 1 not implemented, 1 empty, 0 missing.",
             "",
             f"Mocked by `{__name__}.Runtime`, found through `indigo.Device`.",
             "",
@@ -290,7 +325,7 @@ class TestToMarkdown:
         assert lines[start : start + 5] == [
             "## `indigo.Gone`",
             "",
-            "Coverage: 🔴 ░░░░░░░░░░ 0% (0 of 1 members implemented).",
+            "Coverage: 🟥⬜⬜⬜⬜⬜⬜⬜⬜⬜ 0%: 0 implemented, 0 partial, 0 not implemented, 0 empty, 1 missing.",
             "",
             "Not in the mock.",
         ]

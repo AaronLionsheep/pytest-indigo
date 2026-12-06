@@ -8,7 +8,7 @@ from .resolve import AuditResult, ClassResult, MemberResult, Status
 
 COMMAND = "python -m pytest_indigo.audit"
 
-STATUS_LABELS = {
+STATUS_LABELS = {  # In display order, best first
     Status.IMPLEMENTED: "Implemented",
     Status.PARTIAL: "Partial",
     Status.NOT_IMPLEMENTED: "Not implemented",
@@ -17,14 +17,16 @@ STATUS_LABELS = {
 }
 
 COVERAGE_LEVELS = [
-    (1.0, "⭐", "Fully covered", "100%"),
-    (0.75, "🟢", "Mostly covered", "75% or more"),
-    (0.25, "🟡", "Partially covered", "25% to 74%"),
-    (0.0, "🔴", "Poorly or not covered", "below 25%"),
+    (0.8, "🟩", "Mostly covered", "80% or more"),
+    (0.25, "🟨", "Partially covered", "25% to 79%"),
+    (0.0, "🟥", "Poorly or not covered", "below 25%"),
 ]
-"""Coverage levels, highest first: (lowest share, icon, label, description)."""
+"""Coverage levels, highest first: (lowest share, bar colour, label, description)."""
 
 BAR_WIDTH = 10
+BAR_EMPTY = "⬜"
+WORD_JOINER = "\u2060"
+"""Joins the bar's squares, so a narrow table column can't wrap a bar onto two lines."""
 
 
 def summarize(members: list[MemberResult]) -> dict:
@@ -86,14 +88,16 @@ def to_markdown(result: AuditResult, stubs: str) -> str:
         "Coverage is the share of members that are implemented:",
         "",
         *[
-            f"- {icon} {label}: {description}"
-            for _, icon, label, description in COVERAGE_LEVELS
+            f"- {colour} {label}: {description}"
+            for _, colour, label, description in COVERAGE_LEVELS
         ],
         "",
         "## Summary",
         "",
-        _summary_header(),
-        _summary_separator(),
+        *_status_table(summarize(result.members())),
+        "",
+        "| Name | Coverage | Implemented |",
+        "|---|---|---:|",
         _summary_row("**Total**", summarize(result.members())),
     ]
     for item in [*result.modules, *result.classes]:
@@ -140,42 +144,48 @@ def _anchor(name: str) -> str:
     return name.lower().replace(".", "")
 
 
-def _summary_header() -> str:
-    labels = " | ".join(STATUS_LABELS[status] for status in Status)
-    return f"| Name | {labels} | Coverage |"
-
-
-def _summary_separator() -> str:
-    return "|---|" + "---:|" * len(Status) + "---|"
+def _status_table(summary: dict) -> list[str]:
+    rows = ["| Status | Members |", "|---|---:|"]
+    rows += [
+        f"| {label} | {summary[status.value]} |"
+        for status, label in STATUS_LABELS.items()
+    ]
+    rows.append(f"| **Total** | **{summary['total']}** |")
+    return rows
 
 
 def _summary_row(name: str, summary: dict) -> str:
-    counts = " | ".join(str(summary[status.value]) for status in Status)
-    return f"| {name} | {counts} | {coverage(summary)} |"
+    implemented = summary[Status.IMPLEMENTED.value]
+    return f"| {name} | {coverage(summary)} | {implemented} / {summary['total']} |"
 
 
 def coverage(summary: dict) -> str:
     """
-    The coverage level's icon, a bar and the percentage, for example ``🟢 ████████░░ 85%``.
+    A bar in the coverage level's colour and the percentage, for example ``🟩🟩🟩🟩🟩🟩🟩🟩⬜⬜ 85%``.
 
-    The bar and the percentage round down, so only a fully covered section shows a full bar and 100%.
+    The bar and the percentage round down, so only a fully covered section shows a full bar and 100%. The first
+    square always shows the level's colour, so a section under 10% still reads as red.
     """
     total, implemented = summary["total"], summary[Status.IMPLEMENTED.value]
     share = implemented / total if total else 1.0
-    icon = next(icon for minimum, icon, _, _ in COVERAGE_LEVELS if share >= minimum)
-    filled = floor(share * BAR_WIDTH)
-    bar = "█" * filled + "░" * (BAR_WIDTH - filled)
-    return f"{icon} {bar} {floor(share * 100)}%"
+    colour = next(
+        colour for minimum, colour, _, _ in COVERAGE_LEVELS if share >= minimum
+    )
+    filled = max(1, floor(share * BAR_WIDTH))
+    bar = WORD_JOINER.join([colour] * filled + [BAR_EMPTY] * (BAR_WIDTH - filled))
+    return f"{bar} {floor(share * 100)}%"
 
 
 def _coverage_line(members: list[MemberResult]) -> list[str]:
-    """A section's coverage, for example ``Coverage: 🟢 ████████░░ 85% (17 of 20 members implemented).``"""
+    """A section's coverage and its count per status, for example ``Coverage: 🟥⬜⬜⬜⬜⬜⬜⬜⬜⬜ 3%: 1 implemented, ...``"""
     if not members:
         return []
     summary = summarize(members)
-    implemented = summary[Status.IMPLEMENTED.value]
-    counts = f"{implemented} of {summary['total']} members implemented"
-    return [f"Coverage: {coverage(summary)} ({counts}).", ""]
+    counts = ", ".join(
+        f"{summary[status.value]} {label.lower()}"
+        for status, label in STATUS_LABELS.items()
+    )
+    return [f"Coverage: {coverage(summary)}: {counts}.", ""]
 
 
 def _member_table(members: list[MemberResult]) -> list[str]:

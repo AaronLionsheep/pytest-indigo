@@ -12,139 +12,147 @@ Every member of the stubs has one status:
 
 Coverage is the share of members that are implemented:
 
-- ⭐ Fully covered: 100%
-- 🟢 Mostly covered: 75% or more
-- 🟡 Partially covered: 25% to 74%
-- 🔴 Poorly or not covered: below 25%
+- 🟩 Mostly covered: 80% or more
+- 🟨 Partially covered: 25% to 79%
+- 🟥 Poorly or not covered: below 25%
 
 ## Summary
 
-| Name | Missing | Empty | Not implemented | Partial | Implemented | Coverage |
-|---|---:|---:|---:|---:|---:|---|
-| **Total** | 583 | 203 | 15 | 3 | 401 | 🟡 ███░░░░░░░ 33% |
-| [`indigo`](#indigo) | 82 | 0 | 0 | 0 | 52 | 🟡 ███░░░░░░░ 38% |
-| [`indigo.utils`](#indigoutils) | 32 | 0 | 0 | 0 | 0 | 🔴 ░░░░░░░░░░ 0% |
-| [`indigo.kProtocol`](#indigokprotocol) | 0 | 0 | 0 | 0 | 4 | ⭐ ██████████ 100% |
-| [`indigo.kAllDeviceSel`](#indigokalldevicesel) | 0 | 0 | 0 | 0 | 20 | ⭐ ██████████ 100% |
-| [`indigo.kStateImageSel`](#indigokstateimagesel) | 0 | 0 | 0 | 0 | 72 | ⭐ ██████████ 100% |
-| [`indigo.kHvacMode`](#indigokhvacmode) | 0 | 0 | 0 | 0 | 7 | ⭐ ██████████ 100% |
-| [`indigo.kFanMode`](#indigokfanmode) | 0 | 0 | 0 | 0 | 2 | ⭐ ██████████ 100% |
-| [`indigo.kDateType`](#indigokdatetype) | 0 | 0 | 0 | 0 | 5 | ⭐ ██████████ 100% |
-| [`indigo.kTimeType`](#indigoktimetype) | 0 | 0 | 0 | 0 | 4 | ⭐ ██████████ 100% |
-| [`indigo.kDeviceSourceType`](#indigokdevicesourcetype) | 0 | 0 | 0 | 0 | 4 | ⭐ ██████████ 100% |
-| [`indigo.kInterface`](#indigokinterface) | 0 | 0 | 0 | 0 | 4 | ⭐ ██████████ 100% |
-| [`indigo.kTriggerKeyType`](#indigoktriggerkeytype) | 0 | 0 | 0 | 0 | 11 | ⭐ ██████████ 100% |
-| [`indigo.kStateChange`](#indigokstatechange) | 0 | 0 | 0 | 0 | 7 | ⭐ ██████████ 100% |
-| [`indigo.kVarChange`](#indigokvarchange) | 0 | 0 | 0 | 0 | 7 | ⭐ ██████████ 100% |
-| [`indigo.kLicenseStatus`](#indigoklicensestatus) | 0 | 0 | 0 | 0 | 4 | ⭐ ██████████ 100% |
-| [`indigo.kAcctCommResult`](#indigokacctcommresult) | 0 | 0 | 0 | 0 | 7 | ⭐ ██████████ 100% |
-| [`indigo.kDeviceAction`](#indigokdeviceaction) | 0 | 0 | 0 | 0 | 15 | ⭐ ██████████ 100% |
-| [`indigo.kDimmerRelayAction`](#indigokdimmerrelayaction) | 0 | 0 | 0 | 0 | 10 | ⭐ ██████████ 100% |
-| [`indigo.kSensorAction`](#indigoksensoraction) | 0 | 0 | 0 | 0 | 4 | ⭐ ██████████ 100% |
-| [`indigo.kSpeedControlAction`](#indigokspeedcontrolaction) | 0 | 0 | 0 | 0 | 8 | ⭐ ██████████ 100% |
-| [`indigo.kSprinklerAction`](#indigoksprinkleraction) | 0 | 0 | 0 | 0 | 10 | ⭐ ██████████ 100% |
-| [`indigo.kThermostatAction`](#indigokthermostataction) | 0 | 0 | 0 | 0 | 15 | ⭐ ██████████ 100% |
-| [`indigo.kUniversalAction`](#indigokuniversalaction) | 0 | 0 | 0 | 0 | 4 | ⭐ ██████████ 100% |
-| [`indigo.kInsteonCmd`](#indigokinsteoncmd) | 0 | 0 | 0 | 0 | 14 | ⭐ ██████████ 100% |
-| [`indigo.kX10Cmd`](#indigokx10cmd) | 0 | 0 | 0 | 0 | 13 | ⭐ ██████████ 100% |
-| [`indigo.kX10AvButton`](#indigokx10avbutton) | 0 | 0 | 0 | 0 | 25 | ⭐ ██████████ 100% |
-| [`indigo.kEmailFilter`](#indigokemailfilter) | 0 | 0 | 0 | 0 | 2 | ⭐ ██████████ 100% |
-| [`indigo.kElemTypeId`](#indigokelemtypeid) | 0 | 0 | 0 | 0 | 7 | ⭐ ██████████ 100% |
-| [`indigo.kSubAtomicTypeId`](#indigoksubatomictypeid) | 0 | 0 | 0 | 0 | 6 | ⭐ ██████████ 100% |
-| [`indigo.kProgressDescType`](#indigokprogressdesctype) | 0 | 0 | 0 | 0 | 11 | ⭐ ██████████ 100% |
-| [`indigo.kDeprecatedTypeId`](#indigokdeprecatedtypeid) | 0 | 0 | 0 | 0 | 2 | ⭐ ██████████ 100% |
-| [`indigo.RelayDeviceSubTypes`](#indigorelaydevicesubtypes) | 9 | 0 | 0 | 0 | 0 | 🔴 ░░░░░░░░░░ 0% |
-| [`indigo.DimmerDeviceSubTypes`](#indigodimmerdevicesubtypes) | 10 | 0 | 0 | 0 | 0 | 🔴 ░░░░░░░░░░ 0% |
-| [`indigo.SensorDeviceSubTypes`](#indigosensordevicesubtypes) | 19 | 0 | 0 | 0 | 0 | 🔴 ░░░░░░░░░░ 0% |
-| [`indigo.DeviceSubTypes`](#indigodevicesubtypes) | 14 | 0 | 0 | 0 | 0 | 🔴 ░░░░░░░░░░ 0% |
-| [`indigo.Dict`](#indigodict) | 0 | 0 | 0 | 0 | 2 | ⭐ ██████████ 100% |
-| [`indigo.List`](#indigolist) | 0 | 0 | 0 | 0 | 1 | ⭐ ██████████ 100% |
-| [`indigo.BaseElem`](#indigobaseelem) | 0 | 0 | 0 | 0 | 8 | ⭐ ██████████ 100% |
-| [`indigo.Folder`](#indigofolder) | 0 | 0 | 0 | 0 | 3 | ⭐ ██████████ 100% |
-| [`indigo.FolderCmds`](#indigofoldercmds) | 0 | 0 | 0 | 0 | 17 | ⭐ ██████████ 100% |
-| [`indigo._ElemCollection`](#indigo_elemcollection) | 0 | 14 | 0 | 0 | 1 | 🔴 ░░░░░░░░░░ 6% |
-| [`indigo.DeviceList`](#indigodevicelist) | 0 | 5 | 0 | 0 | 0 | 🔴 ░░░░░░░░░░ 0% |
-| [`indigo.VariableList`](#indigovariablelist) | 5 | 0 | 0 | 0 | 0 | 🔴 ░░░░░░░░░░ 0% |
-| [`indigo.TriggerList`](#indigotriggerlist) | 5 | 0 | 0 | 0 | 0 | 🔴 ░░░░░░░░░░ 0% |
-| [`indigo.ScheduleList`](#indigoschedulelist) | 5 | 0 | 0 | 0 | 0 | 🔴 ░░░░░░░░░░ 0% |
-| [`indigo.ActionGroupList`](#indigoactiongrouplist) | 5 | 0 | 0 | 0 | 0 | 🔴 ░░░░░░░░░░ 0% |
-| [`indigo.ControlPageList`](#indigocontrolpagelist) | 5 | 0 | 0 | 0 | 0 | 🔴 ░░░░░░░░░░ 0% |
-| [`indigo.Device`](#indigodevice) | 0 | 40 | 0 | 0 | 0 | 🔴 ░░░░░░░░░░ 0% |
-| [`indigo.RelayDevice`](#indigorelaydevice) | 0 | 3 | 0 | 0 | 0 | 🔴 ░░░░░░░░░░ 0% |
-| [`indigo.DimmerDevice`](#indigodimmerdevice) | 0 | 16 | 0 | 0 | 0 | 🔴 ░░░░░░░░░░ 0% |
-| [`indigo.SensorDevice`](#indigosensordevice) | 0 | 5 | 0 | 0 | 0 | 🔴 ░░░░░░░░░░ 0% |
-| [`indigo.SpeedControlDevice`](#indigospeedcontroldevice) | 0 | 4 | 0 | 0 | 0 | 🔴 ░░░░░░░░░░ 0% |
-| [`indigo.ThermostatDevice`](#indigothermostatdevice) | 0 | 30 | 0 | 0 | 0 | 🔴 ░░░░░░░░░░ 0% |
-| [`indigo.SprinklerDevice`](#indigosprinklerdevice) | 0 | 8 | 0 | 0 | 0 | 🔴 ░░░░░░░░░░ 0% |
-| [`indigo.MultiIODevice`](#indigomultiiodevice) | 0 | 8 | 0 | 0 | 0 | 🔴 ░░░░░░░░░░ 0% |
-| [`indigo.DeviceCmds`](#indigodevicecmds) | 0 | 24 | 2 | 2 | 1 | 🔴 ░░░░░░░░░░ 3% |
-| [`indigo.RelayDeviceCmds`](#indigorelaydevicecmds) | 0 | 3 | 0 | 0 | 0 | 🔴 ░░░░░░░░░░ 0% |
-| [`indigo.DimmerDeviceCmds`](#indigodimmerdevicecmds) | 0 | 4 | 0 | 0 | 0 | 🔴 ░░░░░░░░░░ 0% |
-| [`indigo.SensorDeviceCmds`](#indigosensordevicecmds) | 0 | 1 | 0 | 0 | 0 | 🔴 ░░░░░░░░░░ 0% |
-| [`indigo.SpeedControlDeviceCmds`](#indigospeedcontroldevicecmds) | 0 | 4 | 0 | 0 | 0 | 🔴 ░░░░░░░░░░ 0% |
-| [`indigo.ThermostatDeviceCmds`](#indigothermostatdevicecmds) | 0 | 8 | 0 | 0 | 0 | 🔴 ░░░░░░░░░░ 0% |
-| [`indigo.SprinklerDeviceCmds`](#indigosprinklerdevicecmds) | 0 | 8 | 0 | 0 | 0 | 🔴 ░░░░░░░░░░ 0% |
-| [`indigo.MultiIODeviceCmds`](#indigomultiiodevicecmds) | 0 | 1 | 0 | 0 | 0 | 🔴 ░░░░░░░░░░ 0% |
-| [`indigo.Variable`](#indigovariable) | 9 | 0 | 0 | 0 | 0 | 🔴 ░░░░░░░░░░ 0% |
-| [`indigo.VariableCmds`](#indigovariablecmds) | 7 | 0 | 0 | 0 | 0 | 🔴 ░░░░░░░░░░ 0% |
-| [`indigo.Event`](#indigoevent) | 6 | 0 | 0 | 0 | 0 | 🔴 ░░░░░░░░░░ 0% |
-| [`indigo.Trigger`](#indigotrigger) | 4 | 0 | 0 | 0 | 0 | 🔴 ░░░░░░░░░░ 0% |
-| [`indigo.PluginEventTrigger`](#indigoplugineventtrigger) | 2 | 0 | 0 | 0 | 0 | 🔴 ░░░░░░░░░░ 0% |
-| [`indigo.DeviceStateChangeTrigger`](#indigodevicestatechangetrigger) | 5 | 0 | 0 | 0 | 0 | 🔴 ░░░░░░░░░░ 0% |
-| [`indigo.VarValueChangeTrigger`](#indigovarvaluechangetrigger) | 3 | 0 | 0 | 0 | 0 | 🔴 ░░░░░░░░░░ 0% |
-| [`indigo.EventTriggerCmds`](#indigoeventtriggercmds) | 8 | 0 | 0 | 0 | 0 | 🔴 ░░░░░░░░░░ 0% |
-| [`indigo.TriggerDevStateChangeCmds`](#indigotriggerdevstatechangecmds) | 1 | 0 | 0 | 0 | 0 | 🔴 ░░░░░░░░░░ 0% |
-| [`indigo.TriggerVarValChangeCmds`](#indigotriggervarvalchangecmds) | 1 | 0 | 0 | 0 | 0 | 🔴 ░░░░░░░░░░ 0% |
-| [`indigo.TriggerPluginEventCmds`](#indigotriggerplugineventcmds) | 1 | 0 | 0 | 0 | 0 | 🔴 ░░░░░░░░░░ 0% |
-| [`indigo.Schedule`](#indigoschedule) | 14 | 0 | 0 | 0 | 0 | 🔴 ░░░░░░░░░░ 0% |
-| [`indigo.EventScheduleCmds`](#indigoeventschedulecmds) | 9 | 0 | 0 | 0 | 0 | 🔴 ░░░░░░░░░░ 0% |
-| [`indigo.ActionGroup`](#indigoactiongroup) | 6 | 0 | 0 | 0 | 0 | 🔴 ░░░░░░░░░░ 0% |
-| [`indigo.ActionGroupCmds`](#indigoactiongroupcmds) | 7 | 0 | 0 | 0 | 0 | 🔴 ░░░░░░░░░░ 0% |
-| [`indigo.ControlPage`](#indigocontrolpage) | 11 | 0 | 0 | 0 | 0 | 🔴 ░░░░░░░░░░ 0% |
-| [`indigo.ControlPageCmds`](#indigocontrolpagecmds) | 6 | 0 | 0 | 0 | 0 | 🔴 ░░░░░░░░░░ 0% |
-| [`indigo.BaseAction`](#indigobaseaction) | 5 | 0 | 0 | 0 | 0 | 🔴 ░░░░░░░░░░ 0% |
-| [`indigo.PluginAction`](#indigopluginaction) | 4 | 0 | 0 | 0 | 0 | 🔴 ░░░░░░░░░░ 0% |
-| [`indigo.UniversalAction`](#indigouniversalaction) | 0 | 0 | 0 | 0 | 0 | ⭐ ██████████ 100% |
-| [`indigo.DeviceAction`](#indigodeviceaction) | 0 | 0 | 0 | 0 | 0 | ⭐ ██████████ 100% |
-| [`indigo.ThermostatAction`](#indigothermostataction) | 0 | 0 | 0 | 0 | 0 | ⭐ ██████████ 100% |
-| [`indigo.SensorAction`](#indigosensoraction) | 0 | 0 | 0 | 0 | 0 | ⭐ ██████████ 100% |
-| [`indigo.SprinklerAction`](#indigosprinkleraction) | 0 | 0 | 0 | 0 | 0 | ⭐ ██████████ 100% |
-| [`indigo.SpeedControlAction`](#indigospeedcontrolaction) | 0 | 0 | 0 | 0 | 0 | ⭐ ██████████ 100% |
-| [`indigo.InsteonCmd`](#indigoinsteoncmd) | 8 | 0 | 0 | 0 | 0 | 🔴 ░░░░░░░░░░ 0% |
-| [`indigo.InsteonCmdInterface`](#indigoinsteoncmdinterface) | 13 | 0 | 0 | 0 | 0 | 🔴 ░░░░░░░░░░ 0% |
-| [`indigo.X10Cmd`](#indigox10cmd) | 10 | 0 | 0 | 0 | 0 | 🔴 ░░░░░░░░░░ 0% |
-| [`indigo.X10CmdInterface`](#indigox10cmdinterface) | 13 | 0 | 0 | 0 | 0 | 🔴 ░░░░░░░░░░ 0% |
-| [`indigo.ZWaveInterface`](#indigozwaveinterface) | 10 | 0 | 0 | 0 | 0 | 🔴 ░░░░░░░░░░ 0% |
-| [`indigo.PluginInfo`](#indigoplugininfo) | 22 | 0 | 0 | 0 | 0 | 🔴 ░░░░░░░░░░ 0% |
-| [`indigo.CallbackCompleteHandler`](#indigocallbackcompletehandler) | 4 | 0 | 0 | 0 | 0 | 🔴 ░░░░░░░░░░ 0% |
-| [`indigo.ServerInfo`](#indigoserverinfo) | 0 | 16 | 13 | 1 | 1 | 🔴 ░░░░░░░░░░ 3% |
-| [`indigo.HostInfo`](#indigohostinfo) | 4 | 0 | 0 | 0 | 0 | 🔴 ░░░░░░░░░░ 0% |
-| [`indigo.IndigoLogger`](#indigoindigologger) | 0 | 0 | 0 | 0 | 1 | ⭐ ██████████ 100% |
-| [`indigo.PluginBase`](#indigopluginbase) | 65 | 1 | 0 | 0 | 10 | 🔴 █░░░░░░░░░ 13% |
-| [`indigo.PluginBase.InterfaceError`](#indigopluginbaseinterfaceerror) | 0 | 0 | 0 | 0 | 0 | ⭐ ██████████ 100% |
-| [`indigo.PluginBase.PluginDisabled`](#indigopluginbaseplugindisabled) | 0 | 0 | 0 | 0 | 0 | ⭐ ██████████ 100% |
-| [`indigo.PluginBase.PluginNotInstalled`](#indigopluginbasepluginnotinstalled) | 0 | 0 | 0 | 0 | 0 | ⭐ ██████████ 100% |
-| [`indigo.PluginBase.InvalidAction`](#indigopluginbaseinvalidaction) | 0 | 0 | 0 | 0 | 0 | ⭐ ██████████ 100% |
-| [`indigo.PluginBase.InvalidParameter`](#indigopluginbaseinvalidparameter) | 0 | 0 | 0 | 0 | 0 | ⭐ ██████████ 100% |
-| [`indigo.PluginBase.StopThread`](#indigopluginbasestopthread) | 0 | 0 | 0 | 0 | 0 | ⭐ ██████████ 100% |
-| [`indigo.utils.JSONDateEncoder`](#indigoutilsjsondateencoder) | 1 | 0 | 0 | 0 | 0 | 🔴 ░░░░░░░░░░ 0% |
-| [`indigo.utils.ValidationError`](#indigoutilsvalidationerror) | 8 | 0 | 0 | 0 | 0 | 🔴 ░░░░░░░░░░ 0% |
-| [`indigo.utils.Size`](#indigoutilssize) | 3 | 0 | 0 | 0 | 0 | 🔴 ░░░░░░░░░░ 0% |
-| [`indigo.utils.Point`](#indigoutilspoint) | 3 | 0 | 0 | 0 | 0 | 🔴 ░░░░░░░░░░ 0% |
-| [`indigo.utils.RGBColor`](#indigoutilsrgbcolor) | 5 | 0 | 0 | 0 | 0 | 🔴 ░░░░░░░░░░ 0% |
-| [`indigo.utils.ControlPageBaseEnum`](#indigoutilscontrolpagebaseenum) | 1 | 0 | 0 | 0 | 0 | 🔴 ░░░░░░░░░░ 0% |
-| [`indigo.utils.CaptionPlacementEnum`](#indigoutilscaptionplacementenum) | 5 | 0 | 0 | 0 | 0 | 🔴 ░░░░░░░░░░ 0% |
-| [`indigo.utils.PageElementTypeEnum`](#indigoutilspageelementtypeenum) | 11 | 0 | 0 | 0 | 0 | 🔴 ░░░░░░░░░░ 0% |
-| [`indigo.utils.TextAlignmentTypeEnum`](#indigoutilstextalignmenttypeenum) | 3 | 0 | 0 | 0 | 0 | 🔴 ░░░░░░░░░░ 0% |
-| [`indigo.utils.FontTypeEnum`](#indigoutilsfonttypeenum) | 16 | 0 | 0 | 0 | 0 | 🔴 ░░░░░░░░░░ 0% |
-| [`indigo.utils.ClientActionTypeEnum`](#indigoutilsclientactiontypeenum) | 7 | 0 | 0 | 0 | 0 | 🔴 ░░░░░░░░░░ 0% |
-| [`indigo.utils.ServerActionClassEnum`](#indigoutilsserveractionclassenum) | 20 | 0 | 0 | 0 | 0 | 🔴 ░░░░░░░░░░ 0% |
-| [`indigo.utils.PageElement`](#indigoutilspageelement) | 35 | 0 | 0 | 0 | 0 | 🔴 ░░░░░░░░░░ 0% |
-| [`indigo.utils.DetailControlPage`](#indigoutilsdetailcontrolpage) | 16 | 0 | 0 | 0 | 0 | 🔴 ░░░░░░░░░░ 0% |
+| Status | Members |
+|---|---:|
+| Implemented | 401 |
+| Partial | 3 |
+| Not implemented | 15 |
+| Empty | 203 |
+| Missing | 583 |
+| **Total** | **1205** |
+
+| Name | Coverage | Implemented |
+|---|---|---:|
+| **Total** | 🟨⁠🟨⁠🟨⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 33% | 401 / 1205 |
+| [`indigo`](#indigo) | 🟨⁠🟨⁠🟨⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 38% | 52 / 134 |
+| [`indigo.utils`](#indigoutils) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0% | 0 / 32 |
+| [`indigo.kProtocol`](#indigokprotocol) | 🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩 100% | 4 / 4 |
+| [`indigo.kAllDeviceSel`](#indigokalldevicesel) | 🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩 100% | 20 / 20 |
+| [`indigo.kStateImageSel`](#indigokstateimagesel) | 🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩 100% | 72 / 72 |
+| [`indigo.kHvacMode`](#indigokhvacmode) | 🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩 100% | 7 / 7 |
+| [`indigo.kFanMode`](#indigokfanmode) | 🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩 100% | 2 / 2 |
+| [`indigo.kDateType`](#indigokdatetype) | 🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩 100% | 5 / 5 |
+| [`indigo.kTimeType`](#indigoktimetype) | 🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩 100% | 4 / 4 |
+| [`indigo.kDeviceSourceType`](#indigokdevicesourcetype) | 🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩 100% | 4 / 4 |
+| [`indigo.kInterface`](#indigokinterface) | 🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩 100% | 4 / 4 |
+| [`indigo.kTriggerKeyType`](#indigoktriggerkeytype) | 🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩 100% | 11 / 11 |
+| [`indigo.kStateChange`](#indigokstatechange) | 🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩 100% | 7 / 7 |
+| [`indigo.kVarChange`](#indigokvarchange) | 🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩 100% | 7 / 7 |
+| [`indigo.kLicenseStatus`](#indigoklicensestatus) | 🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩 100% | 4 / 4 |
+| [`indigo.kAcctCommResult`](#indigokacctcommresult) | 🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩 100% | 7 / 7 |
+| [`indigo.kDeviceAction`](#indigokdeviceaction) | 🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩 100% | 15 / 15 |
+| [`indigo.kDimmerRelayAction`](#indigokdimmerrelayaction) | 🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩 100% | 10 / 10 |
+| [`indigo.kSensorAction`](#indigoksensoraction) | 🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩 100% | 4 / 4 |
+| [`indigo.kSpeedControlAction`](#indigokspeedcontrolaction) | 🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩 100% | 8 / 8 |
+| [`indigo.kSprinklerAction`](#indigoksprinkleraction) | 🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩 100% | 10 / 10 |
+| [`indigo.kThermostatAction`](#indigokthermostataction) | 🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩 100% | 15 / 15 |
+| [`indigo.kUniversalAction`](#indigokuniversalaction) | 🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩 100% | 4 / 4 |
+| [`indigo.kInsteonCmd`](#indigokinsteoncmd) | 🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩 100% | 14 / 14 |
+| [`indigo.kX10Cmd`](#indigokx10cmd) | 🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩 100% | 13 / 13 |
+| [`indigo.kX10AvButton`](#indigokx10avbutton) | 🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩 100% | 25 / 25 |
+| [`indigo.kEmailFilter`](#indigokemailfilter) | 🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩 100% | 2 / 2 |
+| [`indigo.kElemTypeId`](#indigokelemtypeid) | 🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩 100% | 7 / 7 |
+| [`indigo.kSubAtomicTypeId`](#indigoksubatomictypeid) | 🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩 100% | 6 / 6 |
+| [`indigo.kProgressDescType`](#indigokprogressdesctype) | 🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩 100% | 11 / 11 |
+| [`indigo.kDeprecatedTypeId`](#indigokdeprecatedtypeid) | 🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩 100% | 2 / 2 |
+| [`indigo.RelayDeviceSubTypes`](#indigorelaydevicesubtypes) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0% | 0 / 9 |
+| [`indigo.DimmerDeviceSubTypes`](#indigodimmerdevicesubtypes) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0% | 0 / 10 |
+| [`indigo.SensorDeviceSubTypes`](#indigosensordevicesubtypes) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0% | 0 / 19 |
+| [`indigo.DeviceSubTypes`](#indigodevicesubtypes) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0% | 0 / 14 |
+| [`indigo.Dict`](#indigodict) | 🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩 100% | 2 / 2 |
+| [`indigo.List`](#indigolist) | 🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩 100% | 1 / 1 |
+| [`indigo.BaseElem`](#indigobaseelem) | 🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩 100% | 8 / 8 |
+| [`indigo.Folder`](#indigofolder) | 🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩 100% | 3 / 3 |
+| [`indigo.FolderCmds`](#indigofoldercmds) | 🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩 100% | 17 / 17 |
+| [`indigo._ElemCollection`](#indigo_elemcollection) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 6% | 1 / 15 |
+| [`indigo.DeviceList`](#indigodevicelist) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0% | 0 / 5 |
+| [`indigo.VariableList`](#indigovariablelist) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0% | 0 / 5 |
+| [`indigo.TriggerList`](#indigotriggerlist) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0% | 0 / 5 |
+| [`indigo.ScheduleList`](#indigoschedulelist) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0% | 0 / 5 |
+| [`indigo.ActionGroupList`](#indigoactiongrouplist) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0% | 0 / 5 |
+| [`indigo.ControlPageList`](#indigocontrolpagelist) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0% | 0 / 5 |
+| [`indigo.Device`](#indigodevice) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0% | 0 / 40 |
+| [`indigo.RelayDevice`](#indigorelaydevice) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0% | 0 / 3 |
+| [`indigo.DimmerDevice`](#indigodimmerdevice) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0% | 0 / 16 |
+| [`indigo.SensorDevice`](#indigosensordevice) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0% | 0 / 5 |
+| [`indigo.SpeedControlDevice`](#indigospeedcontroldevice) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0% | 0 / 4 |
+| [`indigo.ThermostatDevice`](#indigothermostatdevice) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0% | 0 / 30 |
+| [`indigo.SprinklerDevice`](#indigosprinklerdevice) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0% | 0 / 8 |
+| [`indigo.MultiIODevice`](#indigomultiiodevice) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0% | 0 / 8 |
+| [`indigo.DeviceCmds`](#indigodevicecmds) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 3% | 1 / 29 |
+| [`indigo.RelayDeviceCmds`](#indigorelaydevicecmds) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0% | 0 / 3 |
+| [`indigo.DimmerDeviceCmds`](#indigodimmerdevicecmds) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0% | 0 / 4 |
+| [`indigo.SensorDeviceCmds`](#indigosensordevicecmds) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0% | 0 / 1 |
+| [`indigo.SpeedControlDeviceCmds`](#indigospeedcontroldevicecmds) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0% | 0 / 4 |
+| [`indigo.ThermostatDeviceCmds`](#indigothermostatdevicecmds) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0% | 0 / 8 |
+| [`indigo.SprinklerDeviceCmds`](#indigosprinklerdevicecmds) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0% | 0 / 8 |
+| [`indigo.MultiIODeviceCmds`](#indigomultiiodevicecmds) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0% | 0 / 1 |
+| [`indigo.Variable`](#indigovariable) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0% | 0 / 9 |
+| [`indigo.VariableCmds`](#indigovariablecmds) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0% | 0 / 7 |
+| [`indigo.Event`](#indigoevent) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0% | 0 / 6 |
+| [`indigo.Trigger`](#indigotrigger) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0% | 0 / 4 |
+| [`indigo.PluginEventTrigger`](#indigoplugineventtrigger) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0% | 0 / 2 |
+| [`indigo.DeviceStateChangeTrigger`](#indigodevicestatechangetrigger) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0% | 0 / 5 |
+| [`indigo.VarValueChangeTrigger`](#indigovarvaluechangetrigger) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0% | 0 / 3 |
+| [`indigo.EventTriggerCmds`](#indigoeventtriggercmds) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0% | 0 / 8 |
+| [`indigo.TriggerDevStateChangeCmds`](#indigotriggerdevstatechangecmds) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0% | 0 / 1 |
+| [`indigo.TriggerVarValChangeCmds`](#indigotriggervarvalchangecmds) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0% | 0 / 1 |
+| [`indigo.TriggerPluginEventCmds`](#indigotriggerplugineventcmds) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0% | 0 / 1 |
+| [`indigo.Schedule`](#indigoschedule) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0% | 0 / 14 |
+| [`indigo.EventScheduleCmds`](#indigoeventschedulecmds) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0% | 0 / 9 |
+| [`indigo.ActionGroup`](#indigoactiongroup) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0% | 0 / 6 |
+| [`indigo.ActionGroupCmds`](#indigoactiongroupcmds) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0% | 0 / 7 |
+| [`indigo.ControlPage`](#indigocontrolpage) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0% | 0 / 11 |
+| [`indigo.ControlPageCmds`](#indigocontrolpagecmds) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0% | 0 / 6 |
+| [`indigo.BaseAction`](#indigobaseaction) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0% | 0 / 5 |
+| [`indigo.PluginAction`](#indigopluginaction) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0% | 0 / 4 |
+| [`indigo.UniversalAction`](#indigouniversalaction) | 🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩 100% | 0 / 0 |
+| [`indigo.DeviceAction`](#indigodeviceaction) | 🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩 100% | 0 / 0 |
+| [`indigo.ThermostatAction`](#indigothermostataction) | 🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩 100% | 0 / 0 |
+| [`indigo.SensorAction`](#indigosensoraction) | 🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩 100% | 0 / 0 |
+| [`indigo.SprinklerAction`](#indigosprinkleraction) | 🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩 100% | 0 / 0 |
+| [`indigo.SpeedControlAction`](#indigospeedcontrolaction) | 🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩 100% | 0 / 0 |
+| [`indigo.InsteonCmd`](#indigoinsteoncmd) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0% | 0 / 8 |
+| [`indigo.InsteonCmdInterface`](#indigoinsteoncmdinterface) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0% | 0 / 13 |
+| [`indigo.X10Cmd`](#indigox10cmd) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0% | 0 / 10 |
+| [`indigo.X10CmdInterface`](#indigox10cmdinterface) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0% | 0 / 13 |
+| [`indigo.ZWaveInterface`](#indigozwaveinterface) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0% | 0 / 10 |
+| [`indigo.PluginInfo`](#indigoplugininfo) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0% | 0 / 22 |
+| [`indigo.CallbackCompleteHandler`](#indigocallbackcompletehandler) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0% | 0 / 4 |
+| [`indigo.ServerInfo`](#indigoserverinfo) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 3% | 1 / 31 |
+| [`indigo.HostInfo`](#indigohostinfo) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0% | 0 / 4 |
+| [`indigo.IndigoLogger`](#indigoindigologger) | 🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩 100% | 1 / 1 |
+| [`indigo.PluginBase`](#indigopluginbase) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 13% | 10 / 76 |
+| [`indigo.PluginBase.InterfaceError`](#indigopluginbaseinterfaceerror) | 🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩 100% | 0 / 0 |
+| [`indigo.PluginBase.PluginDisabled`](#indigopluginbaseplugindisabled) | 🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩 100% | 0 / 0 |
+| [`indigo.PluginBase.PluginNotInstalled`](#indigopluginbasepluginnotinstalled) | 🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩 100% | 0 / 0 |
+| [`indigo.PluginBase.InvalidAction`](#indigopluginbaseinvalidaction) | 🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩 100% | 0 / 0 |
+| [`indigo.PluginBase.InvalidParameter`](#indigopluginbaseinvalidparameter) | 🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩 100% | 0 / 0 |
+| [`indigo.PluginBase.StopThread`](#indigopluginbasestopthread) | 🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩 100% | 0 / 0 |
+| [`indigo.utils.JSONDateEncoder`](#indigoutilsjsondateencoder) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0% | 0 / 1 |
+| [`indigo.utils.ValidationError`](#indigoutilsvalidationerror) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0% | 0 / 8 |
+| [`indigo.utils.Size`](#indigoutilssize) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0% | 0 / 3 |
+| [`indigo.utils.Point`](#indigoutilspoint) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0% | 0 / 3 |
+| [`indigo.utils.RGBColor`](#indigoutilsrgbcolor) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0% | 0 / 5 |
+| [`indigo.utils.ControlPageBaseEnum`](#indigoutilscontrolpagebaseenum) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0% | 0 / 1 |
+| [`indigo.utils.CaptionPlacementEnum`](#indigoutilscaptionplacementenum) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0% | 0 / 5 |
+| [`indigo.utils.PageElementTypeEnum`](#indigoutilspageelementtypeenum) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0% | 0 / 11 |
+| [`indigo.utils.TextAlignmentTypeEnum`](#indigoutilstextalignmenttypeenum) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0% | 0 / 3 |
+| [`indigo.utils.FontTypeEnum`](#indigoutilsfonttypeenum) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0% | 0 / 16 |
+| [`indigo.utils.ClientActionTypeEnum`](#indigoutilsclientactiontypeenum) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0% | 0 / 7 |
+| [`indigo.utils.ServerActionClassEnum`](#indigoutilsserveractionclassenum) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0% | 0 / 20 |
+| [`indigo.utils.PageElement`](#indigoutilspageelement) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0% | 0 / 35 |
+| [`indigo.utils.DetailControlPage`](#indigoutilsdetailcontrolpage) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0% | 0 / 16 |
 
 ## `indigo`
 
-Coverage: 🟡 ███░░░░░░░ 38% (52 of 134 members implemented).
+Coverage: 🟨⁠🟨⁠🟨⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 38%: 52 implemented, 0 partial, 0 not implemented, 0 empty, 82 missing.
 
 | Member | Kind | Status |
 |---|---|---|
@@ -285,7 +293,7 @@ Coverage: 🟡 ███░░░░░░░ 38% (52 of 134 members implemented
 
 ## `indigo.utils`
 
-Coverage: 🔴 ░░░░░░░░░░ 0% (0 of 32 members implemented).
+Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0%: 0 implemented, 0 partial, 0 not implemented, 0 empty, 32 missing.
 
 Not in the mock.
 
@@ -326,7 +334,7 @@ Not in the mock.
 
 ## `indigo.kProtocol`
 
-Coverage: ⭐ ██████████ 100% (4 of 4 members implemented).
+Coverage: 🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩 100%: 4 implemented, 0 partial, 0 not implemented, 0 empty, 0 missing.
 
 Mocked by `pytest_indigo.indigo.enums.kProtocol`, found through `indigo.kProtocol`.
 
@@ -339,7 +347,7 @@ Mocked by `pytest_indigo.indigo.enums.kProtocol`, found through `indigo.kProtoco
 
 ## `indigo.kAllDeviceSel`
 
-Coverage: ⭐ ██████████ 100% (20 of 20 members implemented).
+Coverage: 🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩 100%: 20 implemented, 0 partial, 0 not implemented, 0 empty, 0 missing.
 
 Mocked by `pytest_indigo.indigo.enums.kAllDeviceSel`, found through `indigo.kAllDeviceSel`.
 
@@ -368,7 +376,7 @@ Mocked by `pytest_indigo.indigo.enums.kAllDeviceSel`, found through `indigo.kAll
 
 ## `indigo.kStateImageSel`
 
-Coverage: ⭐ ██████████ 100% (72 of 72 members implemented).
+Coverage: 🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩 100%: 72 implemented, 0 partial, 0 not implemented, 0 empty, 0 missing.
 
 Mocked by `pytest_indigo.indigo.enums.kStateImageSel`, found through `indigo.kStateImageSel`.
 
@@ -449,7 +457,7 @@ Mocked by `pytest_indigo.indigo.enums.kStateImageSel`, found through `indigo.kSt
 
 ## `indigo.kHvacMode`
 
-Coverage: ⭐ ██████████ 100% (7 of 7 members implemented).
+Coverage: 🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩 100%: 7 implemented, 0 partial, 0 not implemented, 0 empty, 0 missing.
 
 Mocked by `pytest_indigo.indigo.enums.kHvacMode`, found through `indigo.kHvacMode`.
 
@@ -465,7 +473,7 @@ Mocked by `pytest_indigo.indigo.enums.kHvacMode`, found through `indigo.kHvacMod
 
 ## `indigo.kFanMode`
 
-Coverage: ⭐ ██████████ 100% (2 of 2 members implemented).
+Coverage: 🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩 100%: 2 implemented, 0 partial, 0 not implemented, 0 empty, 0 missing.
 
 Mocked by `pytest_indigo.indigo.enums.kFanMode`, found through `indigo.kFanMode`.
 
@@ -476,7 +484,7 @@ Mocked by `pytest_indigo.indigo.enums.kFanMode`, found through `indigo.kFanMode`
 
 ## `indigo.kDateType`
 
-Coverage: ⭐ ██████████ 100% (5 of 5 members implemented).
+Coverage: 🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩 100%: 5 implemented, 0 partial, 0 not implemented, 0 empty, 0 missing.
 
 Mocked by `pytest_indigo.indigo.enums.kDateType`, found through `indigo.kDateType`.
 
@@ -490,7 +498,7 @@ Mocked by `pytest_indigo.indigo.enums.kDateType`, found through `indigo.kDateTyp
 
 ## `indigo.kTimeType`
 
-Coverage: ⭐ ██████████ 100% (4 of 4 members implemented).
+Coverage: 🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩 100%: 4 implemented, 0 partial, 0 not implemented, 0 empty, 0 missing.
 
 Mocked by `pytest_indigo.indigo.enums.kTimeType`, found through `indigo.kTimeType`.
 
@@ -503,7 +511,7 @@ Mocked by `pytest_indigo.indigo.enums.kTimeType`, found through `indigo.kTimeTyp
 
 ## `indigo.kDeviceSourceType`
 
-Coverage: ⭐ ██████████ 100% (4 of 4 members implemented).
+Coverage: 🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩 100%: 4 implemented, 0 partial, 0 not implemented, 0 empty, 0 missing.
 
 Mocked by `pytest_indigo.indigo.enums.kDeviceSourceType`, found through `indigo.kDeviceSourceType`.
 
@@ -516,7 +524,7 @@ Mocked by `pytest_indigo.indigo.enums.kDeviceSourceType`, found through `indigo.
 
 ## `indigo.kInterface`
 
-Coverage: ⭐ ██████████ 100% (4 of 4 members implemented).
+Coverage: 🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩 100%: 4 implemented, 0 partial, 0 not implemented, 0 empty, 0 missing.
 
 Mocked by `pytest_indigo.indigo.enums.kInterface`, found through `indigo.kInterface`.
 
@@ -529,7 +537,7 @@ Mocked by `pytest_indigo.indigo.enums.kInterface`, found through `indigo.kInterf
 
 ## `indigo.kTriggerKeyType`
 
-Coverage: ⭐ ██████████ 100% (11 of 11 members implemented).
+Coverage: 🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩 100%: 11 implemented, 0 partial, 0 not implemented, 0 empty, 0 missing.
 
 Mocked by `pytest_indigo.indigo.enums.kTriggerKeyType`, found through `indigo.kTriggerKeyType`.
 
@@ -549,7 +557,7 @@ Mocked by `pytest_indigo.indigo.enums.kTriggerKeyType`, found through `indigo.kT
 
 ## `indigo.kStateChange`
 
-Coverage: ⭐ ██████████ 100% (7 of 7 members implemented).
+Coverage: 🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩 100%: 7 implemented, 0 partial, 0 not implemented, 0 empty, 0 missing.
 
 Mocked by `pytest_indigo.indigo.enums.kStateChange`, found through `indigo.kStateChange`.
 
@@ -565,7 +573,7 @@ Mocked by `pytest_indigo.indigo.enums.kStateChange`, found through `indigo.kStat
 
 ## `indigo.kVarChange`
 
-Coverage: ⭐ ██████████ 100% (7 of 7 members implemented).
+Coverage: 🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩 100%: 7 implemented, 0 partial, 0 not implemented, 0 empty, 0 missing.
 
 Mocked by `pytest_indigo.indigo.enums.kVarChange`, found through `indigo.kVarChange`.
 
@@ -581,7 +589,7 @@ Mocked by `pytest_indigo.indigo.enums.kVarChange`, found through `indigo.kVarCha
 
 ## `indigo.kLicenseStatus`
 
-Coverage: ⭐ ██████████ 100% (4 of 4 members implemented).
+Coverage: 🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩 100%: 4 implemented, 0 partial, 0 not implemented, 0 empty, 0 missing.
 
 Mocked by `pytest_indigo.indigo.enums.kLicenseStatus`, found through `indigo.kLicenseStatus`.
 
@@ -594,7 +602,7 @@ Mocked by `pytest_indigo.indigo.enums.kLicenseStatus`, found through `indigo.kLi
 
 ## `indigo.kAcctCommResult`
 
-Coverage: ⭐ ██████████ 100% (7 of 7 members implemented).
+Coverage: 🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩 100%: 7 implemented, 0 partial, 0 not implemented, 0 empty, 0 missing.
 
 Mocked by `pytest_indigo.indigo.enums.kAcctCommResult`, found through `indigo.kAcctCommResult`.
 
@@ -610,7 +618,7 @@ Mocked by `pytest_indigo.indigo.enums.kAcctCommResult`, found through `indigo.kA
 
 ## `indigo.kDeviceAction`
 
-Coverage: ⭐ ██████████ 100% (15 of 15 members implemented).
+Coverage: 🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩 100%: 15 implemented, 0 partial, 0 not implemented, 0 empty, 0 missing.
 
 Mocked by `pytest_indigo.indigo.enums.kDeviceAction`, found through `indigo.kDeviceAction`.
 
@@ -634,7 +642,7 @@ Mocked by `pytest_indigo.indigo.enums.kDeviceAction`, found through `indigo.kDev
 
 ## `indigo.kDimmerRelayAction`
 
-Coverage: ⭐ ██████████ 100% (10 of 10 members implemented).
+Coverage: 🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩 100%: 10 implemented, 0 partial, 0 not implemented, 0 empty, 0 missing.
 
 Mocked by `pytest_indigo.indigo.enums.kDimmerRelayAction`, found through `indigo.kDimmerRelayAction`.
 
@@ -653,7 +661,7 @@ Mocked by `pytest_indigo.indigo.enums.kDimmerRelayAction`, found through `indigo
 
 ## `indigo.kSensorAction`
 
-Coverage: ⭐ ██████████ 100% (4 of 4 members implemented).
+Coverage: 🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩 100%: 4 implemented, 0 partial, 0 not implemented, 0 empty, 0 missing.
 
 Mocked by `pytest_indigo.indigo.enums.kSensorAction`, found through `indigo.kSensorAction`.
 
@@ -666,7 +674,7 @@ Mocked by `pytest_indigo.indigo.enums.kSensorAction`, found through `indigo.kSen
 
 ## `indigo.kSpeedControlAction`
 
-Coverage: ⭐ ██████████ 100% (8 of 8 members implemented).
+Coverage: 🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩 100%: 8 implemented, 0 partial, 0 not implemented, 0 empty, 0 missing.
 
 Mocked by `pytest_indigo.indigo.enums.kSpeedControlAction`, found through `indigo.kSpeedControlAction`.
 
@@ -683,7 +691,7 @@ Mocked by `pytest_indigo.indigo.enums.kSpeedControlAction`, found through `indig
 
 ## `indigo.kSprinklerAction`
 
-Coverage: ⭐ ██████████ 100% (10 of 10 members implemented).
+Coverage: 🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩 100%: 10 implemented, 0 partial, 0 not implemented, 0 empty, 0 missing.
 
 Mocked by `pytest_indigo.indigo.enums.kSprinklerAction`, found through `indigo.kSprinklerAction`.
 
@@ -702,7 +710,7 @@ Mocked by `pytest_indigo.indigo.enums.kSprinklerAction`, found through `indigo.k
 
 ## `indigo.kThermostatAction`
 
-Coverage: ⭐ ██████████ 100% (15 of 15 members implemented).
+Coverage: 🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩 100%: 15 implemented, 0 partial, 0 not implemented, 0 empty, 0 missing.
 
 Mocked by `pytest_indigo.indigo.enums.kThermostatAction`, found through `indigo.kThermostatAction`.
 
@@ -726,7 +734,7 @@ Mocked by `pytest_indigo.indigo.enums.kThermostatAction`, found through `indigo.
 
 ## `indigo.kUniversalAction`
 
-Coverage: ⭐ ██████████ 100% (4 of 4 members implemented).
+Coverage: 🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩 100%: 4 implemented, 0 partial, 0 not implemented, 0 empty, 0 missing.
 
 Mocked by `pytest_indigo.indigo.enums.kUniversalAction`, found through `indigo.kUniversalAction`.
 
@@ -739,7 +747,7 @@ Mocked by `pytest_indigo.indigo.enums.kUniversalAction`, found through `indigo.k
 
 ## `indigo.kInsteonCmd`
 
-Coverage: ⭐ ██████████ 100% (14 of 14 members implemented).
+Coverage: 🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩 100%: 14 implemented, 0 partial, 0 not implemented, 0 empty, 0 missing.
 
 Mocked by `pytest_indigo.indigo.enums.kInsteonCmd`, found through `indigo.kInsteonCmd`.
 
@@ -762,7 +770,7 @@ Mocked by `pytest_indigo.indigo.enums.kInsteonCmd`, found through `indigo.kInste
 
 ## `indigo.kX10Cmd`
 
-Coverage: ⭐ ██████████ 100% (13 of 13 members implemented).
+Coverage: 🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩 100%: 13 implemented, 0 partial, 0 not implemented, 0 empty, 0 missing.
 
 Mocked by `pytest_indigo.indigo.enums.kX10Cmd`, found through `indigo.kX10Cmd`.
 
@@ -784,7 +792,7 @@ Mocked by `pytest_indigo.indigo.enums.kX10Cmd`, found through `indigo.kX10Cmd`.
 
 ## `indigo.kX10AvButton`
 
-Coverage: ⭐ ██████████ 100% (25 of 25 members implemented).
+Coverage: 🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩 100%: 25 implemented, 0 partial, 0 not implemented, 0 empty, 0 missing.
 
 Mocked by `pytest_indigo.indigo.enums.kX10AvButton`, found through `indigo.kX10AvButton`.
 
@@ -818,7 +826,7 @@ Mocked by `pytest_indigo.indigo.enums.kX10AvButton`, found through `indigo.kX10A
 
 ## `indigo.kEmailFilter`
 
-Coverage: ⭐ ██████████ 100% (2 of 2 members implemented).
+Coverage: 🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩 100%: 2 implemented, 0 partial, 0 not implemented, 0 empty, 0 missing.
 
 Mocked by `pytest_indigo.indigo.enums.kEmailFilter`, found through `indigo.kEmailFilter`.
 
@@ -829,7 +837,7 @@ Mocked by `pytest_indigo.indigo.enums.kEmailFilter`, found through `indigo.kEmai
 
 ## `indigo.kElemTypeId`
 
-Coverage: ⭐ ██████████ 100% (7 of 7 members implemented).
+Coverage: 🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩 100%: 7 implemented, 0 partial, 0 not implemented, 0 empty, 0 missing.
 
 Mocked by `pytest_indigo.indigo.enums.kElemTypeId`, found through `indigo.kElemTypeId`.
 
@@ -845,7 +853,7 @@ Mocked by `pytest_indigo.indigo.enums.kElemTypeId`, found through `indigo.kElemT
 
 ## `indigo.kSubAtomicTypeId`
 
-Coverage: ⭐ ██████████ 100% (6 of 6 members implemented).
+Coverage: 🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩 100%: 6 implemented, 0 partial, 0 not implemented, 0 empty, 0 missing.
 
 Mocked by `pytest_indigo.indigo.enums.kSubAtomicTypeId`, found through `indigo.kSubAtomicTypeId`.
 
@@ -860,7 +868,7 @@ Mocked by `pytest_indigo.indigo.enums.kSubAtomicTypeId`, found through `indigo.k
 
 ## `indigo.kProgressDescType`
 
-Coverage: ⭐ ██████████ 100% (11 of 11 members implemented).
+Coverage: 🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩 100%: 11 implemented, 0 partial, 0 not implemented, 0 empty, 0 missing.
 
 Mocked by `pytest_indigo.indigo.enums.kProgressDescType`, found through `indigo.kProgressDescType`.
 
@@ -880,7 +888,7 @@ Mocked by `pytest_indigo.indigo.enums.kProgressDescType`, found through `indigo.
 
 ## `indigo.kDeprecatedTypeId`
 
-Coverage: ⭐ ██████████ 100% (2 of 2 members implemented).
+Coverage: 🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩 100%: 2 implemented, 0 partial, 0 not implemented, 0 empty, 0 missing.
 
 Mocked by `pytest_indigo.indigo.enums.kDeprecatedTypeId`, found through `indigo.kDeprecatedTypeId`.
 
@@ -891,7 +899,7 @@ Mocked by `pytest_indigo.indigo.enums.kDeprecatedTypeId`, found through `indigo.
 
 ## `indigo.RelayDeviceSubTypes`
 
-Coverage: 🔴 ░░░░░░░░░░ 0% (0 of 9 members implemented).
+Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0%: 0 implemented, 0 partial, 0 not implemented, 0 empty, 9 missing.
 
 Not in the mock.
 
@@ -909,7 +917,7 @@ Not in the mock.
 
 ## `indigo.DimmerDeviceSubTypes`
 
-Coverage: 🔴 ░░░░░░░░░░ 0% (0 of 10 members implemented).
+Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0%: 0 implemented, 0 partial, 0 not implemented, 0 empty, 10 missing.
 
 Not in the mock.
 
@@ -928,7 +936,7 @@ Not in the mock.
 
 ## `indigo.SensorDeviceSubTypes`
 
-Coverage: 🔴 ░░░░░░░░░░ 0% (0 of 19 members implemented).
+Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0%: 0 implemented, 0 partial, 0 not implemented, 0 empty, 19 missing.
 
 Not in the mock.
 
@@ -956,7 +964,7 @@ Not in the mock.
 
 ## `indigo.DeviceSubTypes`
 
-Coverage: 🔴 ░░░░░░░░░░ 0% (0 of 14 members implemented).
+Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0%: 0 implemented, 0 partial, 0 not implemented, 0 empty, 14 missing.
 
 Not in the mock.
 
@@ -979,7 +987,7 @@ Not in the mock.
 
 ## `indigo.Dict`
 
-Coverage: ⭐ ██████████ 100% (2 of 2 members implemented).
+Coverage: 🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩 100%: 2 implemented, 0 partial, 0 not implemented, 0 empty, 0 missing.
 
 Mocked by `pytest_indigo.indigo.collections.Dict`, found through `indigo.Dict`.
 
@@ -990,7 +998,7 @@ Mocked by `pytest_indigo.indigo.collections.Dict`, found through `indigo.Dict`.
 
 ## `indigo.List`
 
-Coverage: ⭐ ██████████ 100% (1 of 1 members implemented).
+Coverage: 🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩 100%: 1 implemented, 0 partial, 0 not implemented, 0 empty, 0 missing.
 
 Mocked by `pytest_indigo.indigo.collections.List`, found through `indigo.List`.
 
@@ -1000,7 +1008,7 @@ Mocked by `pytest_indigo.indigo.collections.List`, found through `indigo.List`.
 
 ## `indigo.BaseElem`
 
-Coverage: ⭐ ██████████ 100% (8 of 8 members implemented).
+Coverage: 🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩 100%: 8 implemented, 0 partial, 0 not implemented, 0 empty, 0 missing.
 
 Mocked by `pytest_indigo.indigo.base.element.BaseElem`, found through base of `indigo.Device`.
 
@@ -1017,7 +1025,7 @@ Mocked by `pytest_indigo.indigo.base.element.BaseElem`, found through base of `i
 
 ## `indigo.Folder`
 
-Coverage: ⭐ ██████████ 100% (3 of 3 members implemented).
+Coverage: 🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩 100%: 3 implemented, 0 partial, 0 not implemented, 0 empty, 0 missing.
 
 Mocked by `pytest_indigo.indigo.folder.model.Folder`, found through subclass of `indigo.BaseElem`.
 
@@ -1029,7 +1037,7 @@ Mocked by `pytest_indigo.indigo.folder.model.Folder`, found through subclass of 
 
 ## `indigo.FolderCmds`
 
-Coverage: ⭐ ██████████ 100% (17 of 17 members implemented).
+Coverage: 🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩 100%: 17 implemented, 0 partial, 0 not implemented, 0 empty, 0 missing.
 
 Mocked by `pytest_indigo.indigo.folder.commands.FolderCmds`, found through `indigo.devices.folders`.
 
@@ -1055,7 +1063,7 @@ Mocked by `pytest_indigo.indigo.folder.commands.FolderCmds`, found through `indi
 
 ## `indigo._ElemCollection`
 
-Coverage: 🔴 ░░░░░░░░░░ 6% (1 of 15 members implemented).
+Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 6%: 1 implemented, 0 partial, 0 not implemented, 14 empty, 0 missing.
 
 Mocked by `pytest_indigo.indigo.base.collection._ElemCollection`, found through base of `indigo.DeviceList`.
 
@@ -1079,7 +1087,7 @@ Mocked by `pytest_indigo.indigo.base.collection._ElemCollection`, found through 
 
 ## `indigo.DeviceList`
 
-Coverage: 🔴 ░░░░░░░░░░ 0% (0 of 5 members implemented).
+Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0%: 0 implemented, 0 partial, 0 not implemented, 5 empty, 0 missing.
 
 Mocked by `pytest_indigo.indigo.device.collection.DeviceList`, found through `indigo.devices`.
 
@@ -1093,7 +1101,7 @@ Mocked by `pytest_indigo.indigo.device.collection.DeviceList`, found through `in
 
 ## `indigo.VariableList`
 
-Coverage: 🔴 ░░░░░░░░░░ 0% (0 of 5 members implemented).
+Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0%: 0 implemented, 0 partial, 0 not implemented, 0 empty, 5 missing.
 
 Not in the mock.
 
@@ -1107,7 +1115,7 @@ Not in the mock.
 
 ## `indigo.TriggerList`
 
-Coverage: 🔴 ░░░░░░░░░░ 0% (0 of 5 members implemented).
+Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0%: 0 implemented, 0 partial, 0 not implemented, 0 empty, 5 missing.
 
 Not in the mock.
 
@@ -1121,7 +1129,7 @@ Not in the mock.
 
 ## `indigo.ScheduleList`
 
-Coverage: 🔴 ░░░░░░░░░░ 0% (0 of 5 members implemented).
+Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0%: 0 implemented, 0 partial, 0 not implemented, 0 empty, 5 missing.
 
 Not in the mock.
 
@@ -1135,7 +1143,7 @@ Not in the mock.
 
 ## `indigo.ActionGroupList`
 
-Coverage: 🔴 ░░░░░░░░░░ 0% (0 of 5 members implemented).
+Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0%: 0 implemented, 0 partial, 0 not implemented, 0 empty, 5 missing.
 
 Not in the mock.
 
@@ -1149,7 +1157,7 @@ Not in the mock.
 
 ## `indigo.ControlPageList`
 
-Coverage: 🔴 ░░░░░░░░░░ 0% (0 of 5 members implemented).
+Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0%: 0 implemented, 0 partial, 0 not implemented, 0 empty, 5 missing.
 
 Not in the mock.
 
@@ -1163,7 +1171,7 @@ Not in the mock.
 
 ## `indigo.Device`
 
-Coverage: 🔴 ░░░░░░░░░░ 0% (0 of 40 members implemented).
+Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0%: 0 implemented, 0 partial, 0 not implemented, 40 empty, 0 missing.
 
 Mocked by `pytest_indigo.indigo.device.models.Device`, found through `indigo.Device`.
 
@@ -1212,7 +1220,7 @@ Mocked by `pytest_indigo.indigo.device.models.Device`, found through `indigo.Dev
 
 ## `indigo.RelayDevice`
 
-Coverage: 🔴 ░░░░░░░░░░ 0% (0 of 3 members implemented).
+Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0%: 0 implemented, 0 partial, 0 not implemented, 3 empty, 0 missing.
 
 Mocked by `pytest_indigo.indigo.device.models.RelayDevice`, found through `indigo.RelayDevice`.
 
@@ -1224,7 +1232,7 @@ Mocked by `pytest_indigo.indigo.device.models.RelayDevice`, found through `indig
 
 ## `indigo.DimmerDevice`
 
-Coverage: 🔴 ░░░░░░░░░░ 0% (0 of 16 members implemented).
+Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0%: 0 implemented, 0 partial, 0 not implemented, 16 empty, 0 missing.
 
 Mocked by `pytest_indigo.indigo.device.models.DimmerDevice`, found through `indigo.DimmerDevice`.
 
@@ -1249,7 +1257,7 @@ Mocked by `pytest_indigo.indigo.device.models.DimmerDevice`, found through `indi
 
 ## `indigo.SensorDevice`
 
-Coverage: 🔴 ░░░░░░░░░░ 0% (0 of 5 members implemented).
+Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0%: 0 implemented, 0 partial, 0 not implemented, 5 empty, 0 missing.
 
 Mocked by `pytest_indigo.indigo.device.models.SensorDevice`, found through `indigo.SensorDevice`.
 
@@ -1263,7 +1271,7 @@ Mocked by `pytest_indigo.indigo.device.models.SensorDevice`, found through `indi
 
 ## `indigo.SpeedControlDevice`
 
-Coverage: 🔴 ░░░░░░░░░░ 0% (0 of 4 members implemented).
+Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0%: 0 implemented, 0 partial, 0 not implemented, 4 empty, 0 missing.
 
 Mocked by `pytest_indigo.indigo.device.models.SpeedControlDevice`, found through `indigo.SpeedControlDevice`.
 
@@ -1276,7 +1284,7 @@ Mocked by `pytest_indigo.indigo.device.models.SpeedControlDevice`, found through
 
 ## `indigo.ThermostatDevice`
 
-Coverage: 🔴 ░░░░░░░░░░ 0% (0 of 30 members implemented).
+Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0%: 0 implemented, 0 partial, 0 not implemented, 30 empty, 0 missing.
 
 Mocked by `pytest_indigo.indigo.device.models.ThermostatDevice`, found through `indigo.ThermostatDevice`.
 
@@ -1315,7 +1323,7 @@ Mocked by `pytest_indigo.indigo.device.models.ThermostatDevice`, found through `
 
 ## `indigo.SprinklerDevice`
 
-Coverage: 🔴 ░░░░░░░░░░ 0% (0 of 8 members implemented).
+Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0%: 0 implemented, 0 partial, 0 not implemented, 8 empty, 0 missing.
 
 Mocked by `pytest_indigo.indigo.device.models.SprinklerDevice`, found through `indigo.SprinklerDevice`.
 
@@ -1332,7 +1340,7 @@ Mocked by `pytest_indigo.indigo.device.models.SprinklerDevice`, found through `i
 
 ## `indigo.MultiIODevice`
 
-Coverage: 🔴 ░░░░░░░░░░ 0% (0 of 8 members implemented).
+Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0%: 0 implemented, 0 partial, 0 not implemented, 8 empty, 0 missing.
 
 Mocked by `pytest_indigo.indigo.device.models.MultiIODevice`, found through `indigo.MultiIODevice`.
 
@@ -1349,7 +1357,7 @@ Mocked by `pytest_indigo.indigo.device.models.MultiIODevice`, found through `ind
 
 ## `indigo.DeviceCmds`
 
-Coverage: 🔴 ░░░░░░░░░░ 3% (1 of 29 members implemented).
+Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 3%: 1 implemented, 2 partial, 2 not implemented, 24 empty, 0 missing.
 
 Mocked by `pytest_indigo.indigo.device.commands.DeviceCmds`, found through `indigo.device`.
 
@@ -1387,7 +1395,7 @@ Mocked by `pytest_indigo.indigo.device.commands.DeviceCmds`, found through `indi
 
 ## `indigo.RelayDeviceCmds`
 
-Coverage: 🔴 ░░░░░░░░░░ 0% (0 of 3 members implemented).
+Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0%: 0 implemented, 0 partial, 0 not implemented, 3 empty, 0 missing.
 
 Mocked by `pytest_indigo.indigo.device.commands.RelayDeviceCmds`, found through `indigo.relay`.
 
@@ -1399,7 +1407,7 @@ Mocked by `pytest_indigo.indigo.device.commands.RelayDeviceCmds`, found through 
 
 ## `indigo.DimmerDeviceCmds`
 
-Coverage: 🔴 ░░░░░░░░░░ 0% (0 of 4 members implemented).
+Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0%: 0 implemented, 0 partial, 0 not implemented, 4 empty, 0 missing.
 
 Mocked by `pytest_indigo.indigo.device.commands.DimmerDeviceCmds`, found through `indigo.dimmer`.
 
@@ -1412,7 +1420,7 @@ Mocked by `pytest_indigo.indigo.device.commands.DimmerDeviceCmds`, found through
 
 ## `indigo.SensorDeviceCmds`
 
-Coverage: 🔴 ░░░░░░░░░░ 0% (0 of 1 members implemented).
+Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0%: 0 implemented, 0 partial, 0 not implemented, 1 empty, 0 missing.
 
 Mocked by `pytest_indigo.indigo.device.commands.SensorDeviceCmds`, found through `indigo.sensor`.
 
@@ -1422,7 +1430,7 @@ Mocked by `pytest_indigo.indigo.device.commands.SensorDeviceCmds`, found through
 
 ## `indigo.SpeedControlDeviceCmds`
 
-Coverage: 🔴 ░░░░░░░░░░ 0% (0 of 4 members implemented).
+Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0%: 0 implemented, 0 partial, 0 not implemented, 4 empty, 0 missing.
 
 Mocked by `pytest_indigo.indigo.device.commands.SpeedControlDeviceCmds`, found through `indigo.speedcontrol`.
 
@@ -1435,7 +1443,7 @@ Mocked by `pytest_indigo.indigo.device.commands.SpeedControlDeviceCmds`, found t
 
 ## `indigo.ThermostatDeviceCmds`
 
-Coverage: 🔴 ░░░░░░░░░░ 0% (0 of 8 members implemented).
+Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0%: 0 implemented, 0 partial, 0 not implemented, 8 empty, 0 missing.
 
 Mocked by `pytest_indigo.indigo.device.commands.ThermostatDeviceCmds`, found through `indigo.thermostat`.
 
@@ -1452,7 +1460,7 @@ Mocked by `pytest_indigo.indigo.device.commands.ThermostatDeviceCmds`, found thr
 
 ## `indigo.SprinklerDeviceCmds`
 
-Coverage: 🔴 ░░░░░░░░░░ 0% (0 of 8 members implemented).
+Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0%: 0 implemented, 0 partial, 0 not implemented, 8 empty, 0 missing.
 
 Mocked by `pytest_indigo.indigo.device.commands.SprinklerDeviceCmds`, found through `indigo.sprinkler`.
 
@@ -1469,7 +1477,7 @@ Mocked by `pytest_indigo.indigo.device.commands.SprinklerDeviceCmds`, found thro
 
 ## `indigo.MultiIODeviceCmds`
 
-Coverage: 🔴 ░░░░░░░░░░ 0% (0 of 1 members implemented).
+Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0%: 0 implemented, 0 partial, 0 not implemented, 1 empty, 0 missing.
 
 Mocked by `pytest_indigo.indigo.device.commands.MultiIODeviceCmds`, found through `indigo.iodevice`.
 
@@ -1479,7 +1487,7 @@ Mocked by `pytest_indigo.indigo.device.commands.MultiIODeviceCmds`, found throug
 
 ## `indigo.Variable`
 
-Coverage: 🔴 ░░░░░░░░░░ 0% (0 of 9 members implemented).
+Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0%: 0 implemented, 0 partial, 0 not implemented, 0 empty, 9 missing.
 
 Not in the mock.
 
@@ -1497,7 +1505,7 @@ Not in the mock.
 
 ## `indigo.VariableCmds`
 
-Coverage: 🔴 ░░░░░░░░░░ 0% (0 of 7 members implemented).
+Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0%: 0 implemented, 0 partial, 0 not implemented, 0 empty, 7 missing.
 
 Not in the mock.
 
@@ -1513,7 +1521,7 @@ Not in the mock.
 
 ## `indigo.Event`
 
-Coverage: 🔴 ░░░░░░░░░░ 0% (0 of 6 members implemented).
+Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0%: 0 implemented, 0 partial, 0 not implemented, 0 empty, 6 missing.
 
 Not in the mock.
 
@@ -1528,7 +1536,7 @@ Not in the mock.
 
 ## `indigo.Trigger`
 
-Coverage: 🔴 ░░░░░░░░░░ 0% (0 of 4 members implemented).
+Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0%: 0 implemented, 0 partial, 0 not implemented, 0 empty, 4 missing.
 
 Not in the mock.
 
@@ -1541,7 +1549,7 @@ Not in the mock.
 
 ## `indigo.PluginEventTrigger`
 
-Coverage: 🔴 ░░░░░░░░░░ 0% (0 of 2 members implemented).
+Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0%: 0 implemented, 0 partial, 0 not implemented, 0 empty, 2 missing.
 
 Not in the mock.
 
@@ -1552,7 +1560,7 @@ Not in the mock.
 
 ## `indigo.DeviceStateChangeTrigger`
 
-Coverage: 🔴 ░░░░░░░░░░ 0% (0 of 5 members implemented).
+Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0%: 0 implemented, 0 partial, 0 not implemented, 0 empty, 5 missing.
 
 Not in the mock.
 
@@ -1566,7 +1574,7 @@ Not in the mock.
 
 ## `indigo.VarValueChangeTrigger`
 
-Coverage: 🔴 ░░░░░░░░░░ 0% (0 of 3 members implemented).
+Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0%: 0 implemented, 0 partial, 0 not implemented, 0 empty, 3 missing.
 
 Not in the mock.
 
@@ -1578,7 +1586,7 @@ Not in the mock.
 
 ## `indigo.EventTriggerCmds`
 
-Coverage: 🔴 ░░░░░░░░░░ 0% (0 of 8 members implemented).
+Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0%: 0 implemented, 0 partial, 0 not implemented, 0 empty, 8 missing.
 
 Not in the mock.
 
@@ -1595,7 +1603,7 @@ Not in the mock.
 
 ## `indigo.TriggerDevStateChangeCmds`
 
-Coverage: 🔴 ░░░░░░░░░░ 0% (0 of 1 members implemented).
+Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0%: 0 implemented, 0 partial, 0 not implemented, 0 empty, 1 missing.
 
 Not in the mock.
 
@@ -1605,7 +1613,7 @@ Not in the mock.
 
 ## `indigo.TriggerVarValChangeCmds`
 
-Coverage: 🔴 ░░░░░░░░░░ 0% (0 of 1 members implemented).
+Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0%: 0 implemented, 0 partial, 0 not implemented, 0 empty, 1 missing.
 
 Not in the mock.
 
@@ -1615,7 +1623,7 @@ Not in the mock.
 
 ## `indigo.TriggerPluginEventCmds`
 
-Coverage: 🔴 ░░░░░░░░░░ 0% (0 of 1 members implemented).
+Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0%: 0 implemented, 0 partial, 0 not implemented, 0 empty, 1 missing.
 
 Not in the mock.
 
@@ -1625,7 +1633,7 @@ Not in the mock.
 
 ## `indigo.Schedule`
 
-Coverage: 🔴 ░░░░░░░░░░ 0% (0 of 14 members implemented).
+Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0%: 0 implemented, 0 partial, 0 not implemented, 0 empty, 14 missing.
 
 Not in the mock.
 
@@ -1648,7 +1656,7 @@ Not in the mock.
 
 ## `indigo.EventScheduleCmds`
 
-Coverage: 🔴 ░░░░░░░░░░ 0% (0 of 9 members implemented).
+Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0%: 0 implemented, 0 partial, 0 not implemented, 0 empty, 9 missing.
 
 Not in the mock.
 
@@ -1666,7 +1674,7 @@ Not in the mock.
 
 ## `indigo.ActionGroup`
 
-Coverage: 🔴 ░░░░░░░░░░ 0% (0 of 6 members implemented).
+Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0%: 0 implemented, 0 partial, 0 not implemented, 0 empty, 6 missing.
 
 Not in the mock.
 
@@ -1681,7 +1689,7 @@ Not in the mock.
 
 ## `indigo.ActionGroupCmds`
 
-Coverage: 🔴 ░░░░░░░░░░ 0% (0 of 7 members implemented).
+Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0%: 0 implemented, 0 partial, 0 not implemented, 0 empty, 7 missing.
 
 Not in the mock.
 
@@ -1697,7 +1705,7 @@ Not in the mock.
 
 ## `indigo.ControlPage`
 
-Coverage: 🔴 ░░░░░░░░░░ 0% (0 of 11 members implemented).
+Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0%: 0 implemented, 0 partial, 0 not implemented, 0 empty, 11 missing.
 
 Not in the mock.
 
@@ -1717,7 +1725,7 @@ Not in the mock.
 
 ## `indigo.ControlPageCmds`
 
-Coverage: 🔴 ░░░░░░░░░░ 0% (0 of 6 members implemented).
+Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0%: 0 implemented, 0 partial, 0 not implemented, 0 empty, 6 missing.
 
 Not in the mock.
 
@@ -1732,7 +1740,7 @@ Not in the mock.
 
 ## `indigo.BaseAction`
 
-Coverage: 🔴 ░░░░░░░░░░ 0% (0 of 5 members implemented).
+Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0%: 0 implemented, 0 partial, 0 not implemented, 0 empty, 5 missing.
 
 Not in the mock.
 
@@ -1746,7 +1754,7 @@ Not in the mock.
 
 ## `indigo.PluginAction`
 
-Coverage: 🔴 ░░░░░░░░░░ 0% (0 of 4 members implemented).
+Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0%: 0 implemented, 0 partial, 0 not implemented, 0 empty, 4 missing.
 
 Not in the mock.
 
@@ -1795,7 +1803,7 @@ No public members.
 
 ## `indigo.InsteonCmd`
 
-Coverage: 🔴 ░░░░░░░░░░ 0% (0 of 8 members implemented).
+Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0%: 0 implemented, 0 partial, 0 not implemented, 0 empty, 8 missing.
 
 Not in the mock.
 
@@ -1812,7 +1820,7 @@ Not in the mock.
 
 ## `indigo.InsteonCmdInterface`
 
-Coverage: 🔴 ░░░░░░░░░░ 0% (0 of 13 members implemented).
+Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0%: 0 implemented, 0 partial, 0 not implemented, 0 empty, 13 missing.
 
 Not in the mock.
 
@@ -1834,7 +1842,7 @@ Not in the mock.
 
 ## `indigo.X10Cmd`
 
-Coverage: 🔴 ░░░░░░░░░░ 0% (0 of 10 members implemented).
+Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0%: 0 implemented, 0 partial, 0 not implemented, 0 empty, 10 missing.
 
 Not in the mock.
 
@@ -1853,7 +1861,7 @@ Not in the mock.
 
 ## `indigo.X10CmdInterface`
 
-Coverage: 🔴 ░░░░░░░░░░ 0% (0 of 13 members implemented).
+Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0%: 0 implemented, 0 partial, 0 not implemented, 0 empty, 13 missing.
 
 Not in the mock.
 
@@ -1875,7 +1883,7 @@ Not in the mock.
 
 ## `indigo.ZWaveInterface`
 
-Coverage: 🔴 ░░░░░░░░░░ 0% (0 of 10 members implemented).
+Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0%: 0 implemented, 0 partial, 0 not implemented, 0 empty, 10 missing.
 
 Not in the mock.
 
@@ -1894,7 +1902,7 @@ Not in the mock.
 
 ## `indigo.PluginInfo`
 
-Coverage: 🔴 ░░░░░░░░░░ 0% (0 of 22 members implemented).
+Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0%: 0 implemented, 0 partial, 0 not implemented, 0 empty, 22 missing.
 
 Not in the mock.
 
@@ -1925,7 +1933,7 @@ Not in the mock.
 
 ## `indigo.CallbackCompleteHandler`
 
-Coverage: 🔴 ░░░░░░░░░░ 0% (0 of 4 members implemented).
+Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0%: 0 implemented, 0 partial, 0 not implemented, 0 empty, 4 missing.
 
 Not in the mock.
 
@@ -1938,7 +1946,7 @@ Not in the mock.
 
 ## `indigo.ServerInfo`
 
-Coverage: 🔴 ░░░░░░░░░░ 3% (1 of 31 members implemented).
+Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 3%: 1 implemented, 1 partial, 13 not implemented, 16 empty, 0 missing.
 
 Mocked by `pytest_indigo.indigo.server.ServerInfo`, found through `indigo.server`.
 
@@ -1978,7 +1986,7 @@ Mocked by `pytest_indigo.indigo.server.ServerInfo`, found through `indigo.server
 
 ## `indigo.HostInfo`
 
-Coverage: 🔴 ░░░░░░░░░░ 0% (0 of 4 members implemented).
+Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0%: 0 implemented, 0 partial, 0 not implemented, 0 empty, 4 missing.
 
 Not in the mock.
 
@@ -1991,7 +1999,7 @@ Not in the mock.
 
 ## `indigo.IndigoLogger`
 
-Coverage: ⭐ ██████████ 100% (1 of 1 members implemented).
+Coverage: 🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩 100%: 1 implemented, 0 partial, 0 not implemented, 0 empty, 0 missing.
 
 Mocked by `pytest_indigo.indigo.plugin_base.IndigoLogger`, found through `indigo.IndigoLogger`.
 
@@ -2001,7 +2009,7 @@ Mocked by `pytest_indigo.indigo.plugin_base.IndigoLogger`, found through `indigo
 
 ## `indigo.PluginBase`
 
-Coverage: 🔴 █░░░░░░░░░ 13% (10 of 76 members implemented).
+Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 13%: 10 implemented, 0 partial, 0 not implemented, 1 empty, 65 missing.
 
 Mocked by `pytest_indigo.indigo.plugin_base.PluginBase`, found through `indigo.PluginBase`.
 
@@ -2122,7 +2130,7 @@ No public members.
 
 ## `indigo.utils.JSONDateEncoder`
 
-Coverage: 🔴 ░░░░░░░░░░ 0% (0 of 1 members implemented).
+Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0%: 0 implemented, 0 partial, 0 not implemented, 0 empty, 1 missing.
 
 Not in the mock.
 
@@ -2132,7 +2140,7 @@ Not in the mock.
 
 ## `indigo.utils.ValidationError`
 
-Coverage: 🔴 ░░░░░░░░░░ 0% (0 of 8 members implemented).
+Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0%: 0 implemented, 0 partial, 0 not implemented, 0 empty, 8 missing.
 
 Not in the mock.
 
@@ -2149,7 +2157,7 @@ Not in the mock.
 
 ## `indigo.utils.Size`
 
-Coverage: 🔴 ░░░░░░░░░░ 0% (0 of 3 members implemented).
+Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0%: 0 implemented, 0 partial, 0 not implemented, 0 empty, 3 missing.
 
 Not in the mock.
 
@@ -2161,7 +2169,7 @@ Not in the mock.
 
 ## `indigo.utils.Point`
 
-Coverage: 🔴 ░░░░░░░░░░ 0% (0 of 3 members implemented).
+Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0%: 0 implemented, 0 partial, 0 not implemented, 0 empty, 3 missing.
 
 Not in the mock.
 
@@ -2173,7 +2181,7 @@ Not in the mock.
 
 ## `indigo.utils.RGBColor`
 
-Coverage: 🔴 ░░░░░░░░░░ 0% (0 of 5 members implemented).
+Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0%: 0 implemented, 0 partial, 0 not implemented, 0 empty, 5 missing.
 
 Not in the mock.
 
@@ -2187,7 +2195,7 @@ Not in the mock.
 
 ## `indigo.utils.ControlPageBaseEnum`
 
-Coverage: 🔴 ░░░░░░░░░░ 0% (0 of 1 members implemented).
+Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0%: 0 implemented, 0 partial, 0 not implemented, 0 empty, 1 missing.
 
 Not in the mock.
 
@@ -2197,7 +2205,7 @@ Not in the mock.
 
 ## `indigo.utils.CaptionPlacementEnum`
 
-Coverage: 🔴 ░░░░░░░░░░ 0% (0 of 5 members implemented).
+Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0%: 0 implemented, 0 partial, 0 not implemented, 0 empty, 5 missing.
 
 Not in the mock.
 
@@ -2211,7 +2219,7 @@ Not in the mock.
 
 ## `indigo.utils.PageElementTypeEnum`
 
-Coverage: 🔴 ░░░░░░░░░░ 0% (0 of 11 members implemented).
+Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0%: 0 implemented, 0 partial, 0 not implemented, 0 empty, 11 missing.
 
 Not in the mock.
 
@@ -2231,7 +2239,7 @@ Not in the mock.
 
 ## `indigo.utils.TextAlignmentTypeEnum`
 
-Coverage: 🔴 ░░░░░░░░░░ 0% (0 of 3 members implemented).
+Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0%: 0 implemented, 0 partial, 0 not implemented, 0 empty, 3 missing.
 
 Not in the mock.
 
@@ -2243,7 +2251,7 @@ Not in the mock.
 
 ## `indigo.utils.FontTypeEnum`
 
-Coverage: 🔴 ░░░░░░░░░░ 0% (0 of 16 members implemented).
+Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0%: 0 implemented, 0 partial, 0 not implemented, 0 empty, 16 missing.
 
 Not in the mock.
 
@@ -2268,7 +2276,7 @@ Not in the mock.
 
 ## `indigo.utils.ClientActionTypeEnum`
 
-Coverage: 🔴 ░░░░░░░░░░ 0% (0 of 7 members implemented).
+Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0%: 0 implemented, 0 partial, 0 not implemented, 0 empty, 7 missing.
 
 Not in the mock.
 
@@ -2284,7 +2292,7 @@ Not in the mock.
 
 ## `indigo.utils.ServerActionClassEnum`
 
-Coverage: 🔴 ░░░░░░░░░░ 0% (0 of 20 members implemented).
+Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0%: 0 implemented, 0 partial, 0 not implemented, 0 empty, 20 missing.
 
 Not in the mock.
 
@@ -2313,7 +2321,7 @@ Not in the mock.
 
 ## `indigo.utils.PageElement`
 
-Coverage: 🔴 ░░░░░░░░░░ 0% (0 of 35 members implemented).
+Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0%: 0 implemented, 0 partial, 0 not implemented, 0 empty, 35 missing.
 
 Not in the mock.
 
@@ -2357,7 +2365,7 @@ Not in the mock.
 
 ## `indigo.utils.DetailControlPage`
 
-Coverage: 🔴 ░░░░░░░░░░ 0% (0 of 16 members implemented).
+Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0%: 0 implemented, 0 partial, 0 not implemented, 0 empty, 16 missing.
 
 Not in the mock.
 
