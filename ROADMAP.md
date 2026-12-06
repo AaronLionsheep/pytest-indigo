@@ -1,5 +1,7 @@
 # Roadmap
-This is the plan for building out pytest-indigo's mock of the Indigo API. Two plugins drive it: ShellyNGMQTT and SmartRent. Both use pytest-indigo today, but neither can mock Indigo devices with it.
+This is the plan for building out pytest-indigo's mock of the Indigo API. Three plugins drive it:
+- **ShellyNGMQTT** and **SmartRent** use pytest-indigo today, but neither can mock Indigo devices with it.
+- **PluginUpdater** is still being planned. It manages other plugins, serves a web UI and runs on a timer, so it needs parts of Indigo the other two don't.
 
 Progress is tracked in [🛣️ Road to 1.0 (#28)](https://github.com/AaronLionsheep/pytest-indigo/issues/28) and its sub-issues.
 
@@ -45,6 +47,20 @@ The fakes work, but they hide real bugs:
 | Every test parses `call_args` | Each plugin rewrites the same helpers |
 
 The goal is for pytest-indigo to provide the real version, so both plugins can delete their fakes and get the stricter behaviour.
+
+**PluginUpdater** has no code yet; its plan is in its own `docs/plans/0001-ROADMAP.md`. It could be built test-first, but its plan needs Indigo features that neither the mock nor this roadmap covered:
+
+| PluginUpdater needs to | Indigo API involved |
+|---|---|
+| Find installed plugins and their versions | `getInstallFolderPath()`, `Plugins/` and `Plugins (Disabled)/` bundles and their `Info.plist`, `getPluginList()` |
+| Restart a plugin after swapping its bundle, including itself | `getPlugin(id).restart()` |
+| Serve a web UI with CSRF and `Origin` checks | Plugin HTTP handler actions behind `/message/<plugin id>/<action>/` |
+| Check for updates on a timer | `runConcurrentThread`, `self.sleep()` |
+| Pick a version from cascading menus | Dynamic `List` callbacks and `CallbackMethod`s in `Actions.xml` dialogs |
+| Notify with event data on 3.7+, falling back to variables on older versions | Plugin events, trigger data, `indigo.variable.updateValue` |
+| Email install results | `indigo.server.sendEmailTo` |
+
+Network calls, subprocesses and file swaps are outside pytest-indigo's scope; ordinary tools such as `responses` and `tmp_path` cover them.
 
 ## Principles
 - **Fail loudly.** Every Indigo API either does what Indigo does, warns with `@partially_implemented`, or raises with `@not_implemented`. Nothing returns `None` silently.
@@ -102,12 +118,14 @@ The 2.x and 1.x release notes still need reading. The existing `@min_api_version
 The long-term fix is upstream: `indigo-stubs-generator` writes the version into each stub docstring, for example `Added in API 3.7`, and the map is generated from the stubs.
 
 ### Versions also change what Indigo passes *to* the plugin
-Version gating isn't only about what the plugin may call. From 3.7, Indigo passes `event_data` to plugin action callbacks (`def callback(self, action, dev, callerWaitingForResult, event_data=None)`). When the mock dispatches actions (Phase 1e and plugin actions in Phase 2), it passes `event_data` only when the mocked API version is 3.7 or newer. The same applies to `startup()`'s return value from 3.4: the mock only honours the shut-down request on 3.4 and newer.
+Version gating isn't only about what the plugin may call. From 3.7, Indigo passes `event_data` to plugin action callbacks (`def callback(self, action, dev, callerWaitingForResult, event_data=None)`). When the mock dispatches actions (Phase 1e and plugin actions in Phase 3), it passes `event_data` only when the mocked API version is 3.7 or newer. The same applies to `startup()`'s return value from 3.4: the mock only honours the shut-down request on 3.4 and newer.
 
 ### Open question: `trigger_data` on `indigo.trigger.execute`
 The documented way to pass event data is `event_data`, which API 3.7 added to action group execution and to plugin action callbacks. However, the stubs also list `indigo.trigger.execute(elem, ignoreConditions=False, trigger_data=None)`, and none of the 3.0–3.9 release notes mention `trigger_data` or `indigo.trigger.execute`. Before the mock accepts `trigger_data`, find out:
 - whether it is real but undocumented (the stubs were generated from Indigo's C++ bindings), and in which API version it was added;
 - or whether the stub is wrong.
+
+PluginUpdater's plan points to the first answer. It expects its plugin event to carry event data on Indigo 2025.1 (API 3.7) and newer, and 3.7's release notes describe `event_data` in plugin action callbacks as information "about the triggering event". So `trigger_data` is probably a 3.7 feature the release notes don't name, delivered to the trigger's actions as `event_data`. This needs confirming on a real server.
 
 Until then, `trigger_data` on `indigo.trigger.execute` is `@partially_implemented`: it is accepted and recorded, with a warning that its version is unconfirmed.
 
@@ -223,14 +241,85 @@ SmartRent's conftest joins the plugin's asyncio thread so pytest doesn't hang. T
 - set `stopThread`;
 - warn when non-daemon threads the plugin started are still running.
 
-## Phase 2: Triggers, broadcasts and groups
-These are the other APIs ShellyNGMQTT relies on:
+## Phase 2: Plugin runtime
+Every plugin has a concurrent thread and configuration dialogs, so these come before the more specialised APIs.
+
+### 2a. `runConcurrentThread` and time
+Most plugins do periodic work in `runConcurrentThread`, a loop around `self.sleep()` that Indigo ends by raising `StopThread`. Testing it today means running it on a thread and trying to stop it, which is slow and timing-dependent.
+
+```python
+def test_checks_once_per_interval(plugin, run_concurrent_thread, indigo_clock):
+    plugin.pluginPrefs["checkIntervalHours"] = "6"
+
+    run_concurrent_thread(until=indigo_clock.now() + timedelta(hours=13))
+
+    assert plugin.check_count == 3  # at 0h, 6h and 12h
+```
+
+- `PluginBase.sleep()` advances a test clock instead of blocking.
+- `run_concurrent_thread(iterations=, until=)` runs the loop on the test thread and stops it with `StopThread`, either after a number of sleeps or when the clock passes a time.
+- `indigo_clock` controls `indigo.server.getTime()`, `self.sleep()`, and `calculateSunrise` / `calculateSunset`. For plugin code that reads `datetime.now()` directly, document how to combine it with `time-machine` or `freezegun`.
+
+### 2b. Config UI dialogs
+Indigo drives every configuration dialog the same way, whether it is defined in `PluginConfig.xml`, `Devices.xml`, `Actions.xml`, `Events.xml` or `MenuItems.xml`:
+- it gets the starting values;
+- it fills dynamic `List`s from plugin methods;
+- it calls `CallbackMethod`s when fields change;
+- it validates, saves, then calls `closed...ConfigUi`.
+
+Plugins currently test these callbacks by calling them by hand, with dicts that may not match what Indigo sends.
+
+```python
+def test_version_menu_follows_plugin(plugin, config_ui):
+    dialog = config_ui.action("updateToVersion")
+
+    dialog.set("plugin", "com.example.weather")  # runs the field's CallbackMethod
+    assert dialog.list_items("version") == [("1.3.0", "1.3.0"), ("1.2.0", "1.2.0 (installed)")]
+
+    dialog.set("version", "1.3.0")
+    dialog.save()  # validate, then closed...ConfigUi; raises with the errors if validation fails
+```
+
+There are `config_ui.plugin_prefs()`, `.device()`, `.device_factory()`, `.action()`, `.event()` and `.menu()`. They follow the XML's visibility and enabled bindings, `dynamicReload`, `<Template>` imports, and Indigo's built-in lists.
+
+## Phase 3: Triggers, actions and other plugins
 - **Triggers:** parse `Events.xml`; add `indigo.triggers` / `TriggerList`, `PluginEventTrigger`, `triggerStartProcessing` / `triggerStopProcessing`, and `indigo.trigger.execute`. Then add test helpers, described in [Trigger and action group test helpers](#trigger-and-action-group-test-helpers).
-- **Broadcasts:** `indigo.server.subscribeToBroadcast` and `broadcastToSubscribers`, plus a helper that delivers a broadcast to the plugin in a test.
-- **Plugin info:** `indigo.server.getPlugin` returns a `PluginInfo` whose `isEnabled` and `isRunning` can be configured, and whose `executeAction` call can be checked.
-- **Device groups:** `getGroupList`, `groupWithDevice` and `ungroupDevice`, replacing today's partial version that always returns `[]`. This makes the device factory UI testable (`getDeviceFactoryUiValues`, `validateDeviceFactoryUi`).
-- **Plugin actions:** parse `Actions.xml`; `executeAction` dispatches `PluginAction` to the plugin's callback methods. On API 3.7 and newer, callbacks also receive `event_data` (see [What Indigo passes to the plugin](#versions-also-change-what-indigo-passes-to-the-plugin)).
-- **Action groups:** `indigo.actionGroup.execute`, with `event_data` gated to 3.7. It moves here from Phase 3 so that triggers and action groups share the same test helpers.
+- **Action groups:** `indigo.actionGroup.execute`, with `event_data` gated to 3.7. It comes with triggers so that the two share the same test helpers.
+- **Variables:** `indigo.variables` / `indigo.variable` (`create`, `updateValue`, ...), `variableUpdated` callbacks after `subscribeToChanges()`, a `create_variable` fixture and a value history. These were planned for after 1.0, but PluginUpdater needs them early: before API 3.7 it writes its notification to variables, then fires the trigger.
+- **Plugin actions:** parse `Actions.xml` and `MenuItems.xml`; `executeAction` dispatches `PluginAction` to the plugin's callback methods. On API 3.7 and newer, callbacks also receive `event_data` (see [What Indigo passes to the plugin](#versions-also-change-what-indigo-passes-to-the-plugin)).
+- **Install folder and other plugins:** see [3a](#3a-install-folder-and-other-plugins).
+- **HTTP requests:** see [3b](#3b-http-requests).
+- **Broadcasts and emails:** `indigo.server.subscribeToBroadcast` and `broadcastToSubscribers`, with a helper that delivers a broadcast to the plugin in a test. `indigo.server.sendEmailTo` is recorded, with an assertion helper.
+- **Device groups:** `getGroupList`, `groupWithDevice` and `ungroupDevice`, replacing today's partial version that always returns `[]`. With [config UI dialogs](#2b-config-ui-dialogs), this makes the device factory testable.
+
+### 3a. Install folder and other plugins
+PluginUpdater scans the install folder, reads plugin bundles, and restarts plugins. ShellyNGMQTT checks other plugins with `getPlugin`.
+
+```python
+def test_restarts_after_swap(plugin, indigo_install):
+    weather = indigo_install.add_plugin("com.example.weather", version="1.2.0")
+
+    plugin.install_update("com.example.weather", "1.3.0")
+
+    assert weather.restarts == 1
+```
+
+- The `indigo_install` fixture creates a temporary install folder, and points `getInstallFolderPath()` and `getLogsFolderPath()` into it.
+- `add_plugin(...)` writes a minimal `.indigoPlugin` bundle, with a real `Info.plist`, into `Plugins/` or `Plugins (Disabled)/`.
+- `getPluginList()` and `getPlugin(id)` read the bundles on disk, so a swap by the test or by the plugin shows up on the next call.
+- `restart`, enable, disable and `executeAction` are recorded per plugin. Restarting the plugin under test is recorded, not performed.
+
+### 3b. HTTP requests
+Plugins serve pages and JSON at `/message/<plugin id>/<action id>/`. The web server calls a hidden plugin action with the request in `action.props`, and returns the action's reply dict. PluginUpdater's CSRF, `Origin` and confirmation-token checks need tests that send real-looking requests.
+
+```python
+def test_post_without_csrf_token_rejected(plugin, http_request):
+    reply = http_request("POST", "/message/com.example.updater/api/install", json={"plugin": "x"})
+
+    assert reply.status == 403
+```
+
+Before building it, confirm exactly what goes into `action.props` and what the reply dict may contain, against the Indigo Web Server documentation and a real server.
 
 ### Trigger and action group test helpers
 Tests need to say "this trigger ran, with these parameters, this many times" without patching `indigo.trigger.execute`. Every `indigo.trigger.execute` and `indigo.actionGroup.execute` call is recorded with the element's id and the call's arguments (`ignoreConditions` for triggers, `event_data` for action groups). The record belongs to pytest-indigo, so the plugin can't see it.
@@ -285,20 +374,21 @@ The same version split applies in the other direction. When the mock dispatches 
 - Executing a disabled trigger, or one that has been deleted, behaves as it does in Indigo. Which behaviour that is, raise or silently skip, should be confirmed against real Indigo first.
 - Executions are recorded in the order they are made, from any thread. Code that executes triggers from the plugin's asyncio or MQTT threads can be tested after waiting for that work, as SmartRent's `submitted` fixture does.
 
-## Phase 3: The rest of the API
-`variables` / `VariableCmds`, the rest of `ActionGroupCmds`, `schedules` and `controlPages`, in the order that `--usage` across the other Lionsheep plugins (Frigate, HomeStatus, ShellyMQTT, ...) suggests. The protocol interfaces (`insteon`, `x10`, `zwave`) stay `@not_implemented` until a plugin needs them.
+## Phase 4: The rest of the API (after 1.0)
+The rest of `ActionGroupCmds`, `schedules` (PluginUpdater's planned "managed schedule" uses them), `controlPages`, and the 3.9 tag APIs, in the order that `--usage` across the other Lionsheep plugins (Frigate, HomeStatus, ShellyMQTT, ...) suggests. The protocol interfaces (`insteon`, `x10`, `zwave`) stay `@not_implemented` until a plugin needs them.
 
 ## Supporting work
 ### Downstream CI
-Add a CI job that runs the ShellyNGMQTT and SmartRent test suites against the pytest-indigo branch. A change to device behaviour is then tested against real plugin tests before release.
+Add a CI job that runs the ShellyNGMQTT and SmartRent test suites against the pytest-indigo branch, and PluginUpdater's once it has tests. A change to device behaviour is then tested against real plugin tests before release.
 
 ### Checking against real Indigo
 Some behaviours can't be read from the stubs: error messages, callback order, when `deviceUpdated` fires, and what an invalid state update does. A small probe plugin, in the style of `indigo-stubs-generator`, would run scripted scenarios on a real Indigo server and write the results to fixture files. pytest-indigo's own tests would then check the mock against those files. This is lower priority than Phases 0 and 1, but it is the long-term answer to whether the mock behaves like Indigo.
 
 ## Order of work
-1. Phase 0: audit, then `--usage` on both plugins, then `--scaffold`, then make `--check` required in CI. Extend `@min_api_version` with `params=` and start `api_versions.toml` at the same time, so the audit can report versions from the start.
+1. Phase 0: audit, then `--usage` on ShellyNGMQTT and SmartRent, then `--scaffold`, then make `--check` required in CI. Extend `@min_api_version` with `params=` and start `api_versions.toml` at the same time, so the audit can report versions from the start.
 2. Phase 1a → 1g, ported tests landing with 1f.
-3. Phase 2, ordered by the merged usage report.
-4. Phase 3, and checks against real Indigo, as needed.
+3. Phase 2: the concurrent thread, then config UI dialogs.
+4. Phase 3, ordered by the merged usage report and by what PluginUpdater is building at the time.
+5. Phase 4, and checks against real Indigo, as needed.
 
-By the end of Phase 1, ShellyNGMQTT can test `deviceStartComm` and its state updates without fakes, and SmartRent can delete `make_device`, `state_updates` and its thread-joining fixture.
+By the end of Phase 1, ShellyNGMQTT can test `deviceStartComm` and its state updates without fakes, and SmartRent can delete `make_device`, `state_updates` and its thread-joining fixture. By the end of Phase 3, PluginUpdater can be built test-first, from inventory scanning through to its web UI.
