@@ -114,8 +114,9 @@ class TestToUsageMarkdown:
             "\n"
             "## Probably missing from the stubs\n"
             "\n"
-            "Attributes of variables named like actions, and keywords of test fakes set to `indigo` values, that "
-            "the stubs don't declare. Check them, then report them to the Indigo team.\n"
+            "Attributes the stubs don't declare, read from variables named like actions, such as an `action` a "
+            "plugin passes on from `actionControlDevice` to its own methods, and keywords of test fakes set to "
+            "`indigo` values. The variable's type is a guess, so check them, then report them to the Indigo team.\n"
             "\n"
             "| Name | alpha | beta | Total |\n"
             "|---|---:|---:|---:|\n"
@@ -126,8 +127,10 @@ class TestToUsageMarkdown:
             "- **`indigo.*`**: attribute chains such as `indigo.devices.folders.create`, followed through the stubs.\n"
             "- **plugin**: `self.X` in a `PluginBase` subclass, and `indigo.activePlugin.X`. Names the plugin defines "
             "itself are skipped.\n"
+            "- **callback**: attributes of the action Indigo passes to a callback such as "
+            "`actionControlDevice(self, action, dev)`, looked up in its stub class such as `DeviceAction`.\n"
             "- **name**: attributes of variables named like Indigo objects, such as `device.states`. The name is only "
-            "a guess at the type, so these are never listed as missing from the stubs.\n"
+            "a guess at the type, so an attribute the stubs don't declare is at most probably missing.\n"
             "- **fake**: keyword arguments of fakes in tests, such as `MagicMock(deviceAction=...)`.\n"
         )
 
@@ -152,7 +155,9 @@ class TestToUsageMarkdown:
         result = empty(plugins={"alpha": 1})
         result.apis[use.api] = use
 
-        assert "| `indigo.*`, plugin, name, fake |" in to_usage_markdown(result, "c")
+        assert "| `indigo.*`, plugin, callback, name, fake |" in to_usage_markdown(
+            result, "c"
+        )
 
     def test_plugins_with_no_uses_have_empty_cells(self, result):
         lines = to_usage_markdown(result, "cmd").splitlines()

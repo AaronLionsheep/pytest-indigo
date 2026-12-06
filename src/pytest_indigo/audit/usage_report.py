@@ -9,6 +9,7 @@ from .usage import DEFAULT_EXCLUDES, Source, UsageResult
 SOURCE_LABELS = {
     Source.CHAIN: "`indigo.*`",
     Source.PLUGIN: "plugin",
+    Source.CALLBACK: "callback",
     Source.NAME: "name",
     Source.FAKE: "fake",
 }
@@ -129,8 +130,9 @@ def to_usage_markdown(result: UsageResult, command: str) -> str:
         "## Probably missing from the stubs",
         "",
         (
-            "Attributes of variables named like actions, and keywords of test fakes set to `indigo` values, that "
-            "the stubs don't declare. Check them, then report them to the Indigo team."
+            "Attributes the stubs don't declare, read from variables named like actions, such as an `action` a "
+            "plugin passes on from `actionControlDevice` to its own methods, and keywords of test fakes set to "
+            "`indigo` values. The variable's type is a guess, so check them, then report them to the Indigo team."
         ),
         "",
         _row(["Name", *plugins, "Total"]),
@@ -153,8 +155,12 @@ def to_usage_markdown(result: UsageResult, command: str) -> str:
             "itself are skipped."
         ),
         (
+            "- **callback**: attributes of the action Indigo passes to a callback such as "
+            "`actionControlDevice(self, action, dev)`, looked up in its stub class such as `DeviceAction`."
+        ),
+        (
             "- **name**: attributes of variables named like Indigo objects, such as `device.states`. The name is only a "
-            "guess at the type, so these are never listed as missing from the stubs."
+            "guess at the type, so an attribute the stubs don't declare is at most probably missing."
         ),
         "- **fake**: keyword arguments of fakes in tests, such as `MagicMock(deviceAction=...)`.",
     ]

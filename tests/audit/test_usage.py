@@ -534,6 +534,114 @@ class TestSelf:
 
 
 # MARK: variable names
+class TestCallbacks:
+    def test_the_action_parameter_is_typed_whatever_its_name(self, plugin):
+        result = plugin(
+            """
+            class Plugin(indigo.PluginBase):
+                def actionControlSensor(self, act, dev):
+                    act.sensorValue
+                    act.deviceAction
+            """
+        )
+
+        assert used(result) == {
+            ("indigo.SensorAction", "sensorValue"): 1,
+            ("indigo.BaseAction", "deviceAction"): 1,
+        }
+        assert written(result)[("indigo.SensorAction", "sensorValue")] == [
+            "act.sensorValue"
+        ]
+        assert result.apis[Api("indigo.SensorAction", "sensorValue")].sources == {
+            Source.CALLBACK
+        }
+
+    def test_an_undeclared_attribute_is_not_in_the_stubs(self, plugin):
+        result = plugin(
+            """
+            class Plugin(indigo.PluginBase):
+                def actionControlDevice(self, action, dev):
+                    action.actionValue
+            """
+        )
+
+        assert not_in_stubs(result) == {"indigo.DeviceAction.actionValue": 1}
+        assert probably(result) == {}
+
+    def test_async_callbacks(self, plugin):
+        result = plugin(
+            """
+            class Plugin(indigo.PluginBase):
+                async def actionControlSensor(self, act, dev):
+                    act.sensorValue
+            """
+        )
+
+        assert used(result) == {("indigo.SensorAction", "sensorValue"): 1}
+
+    def test_nested_functions_see_the_action(self, plugin):
+        result = plugin(
+            """
+            class Plugin(indigo.PluginBase):
+                def actionControlSensor(self, act, dev):
+                    def later():
+                        act.sensorValue
+            """
+        )
+
+        assert used(result) == {("indigo.SensorAction", "sensorValue"): 1}
+
+    def test_a_parameter_of_the_same_name_hides_the_action(self, plugin):
+        result = plugin(
+            """
+            class Plugin(indigo.PluginBase):
+                def actionControlSensor(self, act, dev):
+                    def later(*, act):
+                        act.sensorValue
+                    act.deviceAction
+            """
+        )
+
+        assert used(result) == {("indigo.BaseAction", "deviceAction"): 1}
+
+    def test_the_action_is_only_known_inside_the_callback(self, plugin):
+        result = plugin(
+            """
+            class Plugin(indigo.PluginBase):
+                def actionControlSensor(self, act, dev):
+                    pass
+                def other(self, act):
+                    act.sensorValue
+            """
+        )
+
+        assert used(result) == {}
+
+    def test_only_in_a_plugin_base_subclass(self, plugin):
+        result = plugin(
+            """
+            class Helper:
+                def actionControlSensor(self, act, dev):
+                    act.sensorValue
+            def actionControlSensor(act):
+                act.sensorValue
+            """
+        )
+
+        assert used(result) == {}
+
+    def test_a_callback_without_an_action_parameter(self, plugin):
+        result = plugin(
+            """
+            class Plugin(indigo.PluginBase):
+                def actionControlSensor(self):
+                    act.sensorValue
+            """
+        )
+
+        assert used(result) == {}
+
+
 class TestVariableNames:
     @pytest.mark.parametrize(
         "receiver",

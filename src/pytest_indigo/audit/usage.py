@@ -1,17 +1,19 @@
 """
 Find which Indigo APIs a plugin uses, so the unimplemented ones can be ranked by use.
 
-A plugin's source is read with ``ast``. Uses are found in four ways:
+A plugin's source is read with ``ast``. Uses are found in five ways:
 
 1. ``indigo.*`` attribute chains, followed through the stubs: ``indigo.devices.folders.create`` is ``create`` on
    ``FolderCmds``, because ``devices`` is a ``DeviceList`` and its ``folders`` a ``FolderCmds``.
 2. The plugin's own ``PluginBase`` members: ``self.X`` in a ``PluginBase`` subclass, and ``indigo.activePlugin.X``.
    Names the plugin defines itself are skipped.
-3. Attributes of variables named like Indigo objects, for example ``device.updateStateOnServer``. A variable's name is
+3. Attributes of the action that Indigo passes to a ``PluginBase`` callback such as ``actionControlDevice``, whatever
+   its parameter is called: ``action.deviceAction`` is ``deviceAction`` on ``DeviceAction``.
+4. Attributes of variables named like Indigo objects, for example ``device.updateStateOnServer``. A variable's name is
    only a guess at its type, so these uses are never reported as missing from the stubs.
-4. Keyword arguments of hand-made fakes in tests, for example ``MagicMock(deviceAction=...)``.
+5. Keyword arguments of hand-made fakes in tests, for example ``MagicMock(deviceAction=...)``.
 
-Names from 1 and 2 that the stubs don't declare are listed separately: they are gaps to report to the Indigo team.
+Names from 1 to 3 that the stubs don't declare are listed separately: they are gaps to report to the Indigo team.
 """
 
 import ast
@@ -59,6 +61,20 @@ MOCK_ARGUMENTS = {
 
 ACTION = "BaseAction"
 
+ACTION_CALLBACKS = {
+    "actionControlDevice": "DeviceAction",
+    "actionControlDimmerRelay": "DeviceAction",
+    "actionControlSensor": "SensorAction",
+    "actionControlSpeedControl": "SpeedControlAction",
+    "actionControlSprinkler": "SprinklerAction",
+    "actionControlThermostat": "ThermostatAction",
+    "actionControlUniversal": "UniversalAction",
+}
+"""
+``PluginBase`` callbacks, and the stub class of the action Indigo passes as their first parameter after ``self``. The
+stubs don't declare the callbacks, so they're listed here.
+"""
+
 OBJECT_NAMES = (
     (re.compile(r"(?i)(^|_)dev(ice)?$"), "Device"),
     (re.compile(r"(?i)action$"), ACTION),
@@ -71,6 +87,7 @@ OBJECT_NAMES = (
 class Source(StrEnum):
     CHAIN = "indigo.*"
     PLUGIN = "plugin"
+    CALLBACK = "callback"
     NAME = "variable name"
     FAKE = "test fake"
 
@@ -260,6 +277,8 @@ class _Scanner(ast.NodeVisitor):
         self.plugin = plugin
         self.own_names = own_names
         self.in_plugin_class = False
+        self.actions: dict[str, str] = {}
+        """Parameters of the enclosing functions that hold an Indigo action, and the action's stub class."""
 
     def visit_ClassDef(self, node: ast.ClassDef) -> None:
         outer = self.in_plugin_class
@@ -271,12 +290,33 @@ class _Scanner(ast.NodeVisitor):
             self.visit(child)
         self.in_plugin_class = outer
 
+    def visit_FunctionDef(self, node: ast.FunctionDef | ast.AsyncFunctionDef) -> None:
+        outer = self.actions
+        params = [*node.args.posonlyargs, *node.args.args]
+        # A parameter hides an outer function's action of the same name
+        self.actions = {
+            name: klass
+            for name, klass in outer.items()
+            if name
+            not in {arg.arg for arg in ast.walk(node.args) if isinstance(arg, ast.arg)}
+        }
+        if self.in_plugin_class and node.name in ACTION_CALLBACKS and len(params) > 1:
+            self.actions[params[1].arg] = (
+                f"{self.stubs.package.name}.{ACTION_CALLBACKS[node.name]}"
+            )
+        self.generic_visit(node)
+        self.actions = outer
+
+    visit_AsyncFunctionDef = visit_FunctionDef
+
     def visit_Attribute(self, node: ast.Attribute) -> None:
         chain = _chain(node)
         if chain and chain[0] == self.stubs.package.name:
             self._chain(chain)
             return  # The chain's inner attributes are part of it
-        if isinstance(node.value, ast.Name) and node.value.id == "self":
+        if isinstance(node.value, ast.Name) and node.value.id in self.actions:
+            self._action_member(self.actions[node.value.id], node.value.id, node.attr)
+        elif isinstance(node.value, ast.Name) and node.value.id == "self":
             if self.in_plugin_class:
                 self._plugin_member(node.attr, f"self.{node.attr}")
         else:
@@ -325,6 +365,14 @@ class _Scanner(ast.NodeVisitor):
             self._count(found[0], written, Source.PLUGIN)
         elif name not in self.own_names:
             self._not_in_stubs(written)
+
+    def _action_member(self, klass: str, receiver: str, name: str) -> None:
+        """An attribute of the action passed to a callback, which is known to be a ``klass``."""
+        found = self.stubs.class_member(klass, name)
+        if found is not None:
+            self._count(found[0], f"{receiver}.{name}", Source.CALLBACK)
+        else:
+            self._not_in_stubs(f"{klass}.{name}")
 
     def _by_variable_name(self, node: ast.Attribute) -> None:
         receiver = _last_name(node.value)
