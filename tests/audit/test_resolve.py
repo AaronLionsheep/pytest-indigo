@@ -1,0 +1,1016 @@
+import ast
+import textwrap
+from types import SimpleNamespace
+
+import pytest
+
+from pytest_indigo.audit.resolve import (
+    _MISSING,
+    AuditResult,
+    MemberResult,
+    Status,
+    audit,
+    classify,
+    classify_function,
+    is_empty,
+    lookup,
+)
+from pytest_indigo.audit.stubs import Kind, StubModule, read_module
+from pytest_indigo.decorators import (
+    min_api_version,
+    not_implemented,
+    partially_implemented,
+)
+
+
+def stubs(init: str = "", **submodules: str) -> list[StubModule]:
+    """Stub modules from source text: ``indigo`` first, then ``indigo.<name>``."""
+    modules = [read_module("indigo", ast.parse(textwrap.dedent(init)))]
+    for name, source in submodules.items():
+        modules.append(
+            read_module(f"indigo.{name}", ast.parse(textwrap.dedent(source)))
+        )
+    return modules
+
+
+def audit_classes(init: str, mock, **submodules: str) -> dict:
+    result = audit(stubs(init, **submodules), mock)
+    return {klass.name: klass for klass in result.classes}
+
+
+def statuses(members: list[MemberResult]) -> dict[str, Status]:
+    return {member.name: member.status for member in members}
+
+
+# Functions with each kind of body, for is_empty() and classify(). Their source is read from this file.
+def docstring_only():
+    """Only a docstring."""
+
+
+def ellipsis_only(): ...
+
+
+def pass_only():
+    pass
+
+
+def docstring_and_ellipsis():
+    """Docstring."""
+    ...  # noqa: PIE790
+
+
+def docstring_and_pass():
+    """Docstring."""
+    pass  # noqa: PIE790
+
+
+def pass_and_ellipsis():
+    pass  # noqa: PIE790
+    ...  # noqa: PIE790
+
+
+def returns_value():
+    return 1
+
+
+def docstring_and_code():
+    """Docstring."""
+    return 1
+
+
+def string_after_pass():
+    pass  # noqa: PIE790
+    "not a docstring"
+
+
+def ellipsis_then_code():
+    ...  # noqa: PIE790
+    return 1
+
+
+def decorator(f):
+    return f
+
+
+@decorator
+def decorated_empty(): ...
+
+
+@decorator
+def decorated_real():
+    return 1
+
+
+async def async_empty(): ...
+
+
+async def async_real():
+    return 1
+
+
+# MARK: lookup()
+class TestLookup:
+    def test_class_attribute(self):
+        class Target:
+            value = 1
+
+        assert lookup(Target, "value") == 1
+
+    def test_class_inherited_through_mro(self):
+        class Base:
+            value = 1
+
+        class Target(Base):
+            pass
+
+        assert lookup(Target, "value") == 1
+
+    def test_subclass_overrides_base(self):
+        class Base:
+            value = 1
+
+        class Target(Base):
+            value = 2
+
+        assert lookup(Target, "value") == 2
+
+    def test_instance_dict_wins_over_class(self):
+        class Target:
+            value = 1
+
+        target = Target()
+        target.value = 2
+
+        assert lookup(target, "value") == 2
+
+    def test_instance_falls_back_to_class(self):
+        class Target:
+            def method(self): ...
+
+        assert lookup(Target(), "method") is Target.method
+
+    def test_does_not_run_properties(self):
+        class Target:
+            @property
+            def value(self):
+                raise AssertionError("ran the property")
+
+        assert isinstance(lookup(Target(), "value"), property)
+
+    def test_missing(self):
+        assert lookup(SimpleNamespace(), "value") is _MISSING
+        assert lookup(SimpleNamespace, "value") is _MISSING
+
+    @pytest.mark.parametrize("name", ["__str__", "__init__", "__eq__", "__hash__"])
+    def test_object_members_do_not_count(self, name):
+        class Target:
+            pass
+
+        assert lookup(Target, name) is _MISSING
+        assert lookup(Target(), name) is _MISSING
+
+    def test_dunder_defined_by_class_counts(self):
+        class Target:
+            def __str__(self):
+                return "target"
+
+        assert lookup(Target, "__str__") is Target.__str__
+        assert lookup(Target(), "__str__") is Target.__str__
+
+
+# MARK: classify()
+class TestClassify:
+    def test_missing(self):
+        assert classify(_MISSING) is Status.MISSING
+
+    def test_property_with_function(self):
+        class Target:
+            @property
+            def value(self):
+                return 1
+
+        assert classify(vars(Target)["value"]) is Status.IMPLEMENTED
+
+    def test_empty_property(self):
+        class Target:
+            @property
+            def value(self): ...
+
+        assert classify(vars(Target)["value"]) is Status.EMPTY
+
+    def test_property_without_getter(self):
+        assert classify(property()) is Status.EMPTY
+
+    def test_not_implemented_property(self):
+        class Target:
+            @property
+            @not_implemented
+            def value(self): ...
+
+        assert classify(vars(Target)["value"]) is Status.NOT_IMPLEMENTED
+
+    def test_staticmethod(self):
+        assert classify(staticmethod(returns_value)) is Status.IMPLEMENTED
+        assert classify(staticmethod(pass_only)) is Status.EMPTY
+
+    def test_classmethod(self):
+        assert classify(classmethod(returns_value)) is Status.IMPLEMENTED
+        assert classify(classmethod(pass_only)) is Status.EMPTY
+
+    def test_not_implemented_staticmethod(self):
+        assert classify(staticmethod(not_implemented(pass_only))) is (
+            Status.NOT_IMPLEMENTED
+        )
+
+    def test_function(self):
+        assert classify(returns_value) is Status.IMPLEMENTED
+        assert classify(pass_only) is Status.EMPTY
+
+    def test_partial_function(self):
+        assert classify(partially_implemented()(returns_value)) is Status.PARTIAL
+
+    @pytest.mark.parametrize("value", [1, "text", None, [], dict, len, dict.get])
+    def test_values_classes_and_builtins_are_implemented(self, value):
+        assert classify(value) is Status.IMPLEMENTED
+
+
+# MARK: classify_function()
+class TestClassifyFunction:
+    def test_none_is_empty(self):
+        assert classify_function(None) is Status.EMPTY
+
+    def test_not_implemented(self):
+        assert classify_function(not_implemented(returns_value)) is (
+            Status.NOT_IMPLEMENTED
+        )
+
+    def test_partial(self):
+        assert classify_function(partially_implemented("n")(pass_only)) is (
+            Status.PARTIAL
+        )
+
+    def test_status_survives_min_api_version(self):
+        outer = min_api_version("2.4")(not_implemented(returns_value))
+
+        assert classify_function(outer) is Status.NOT_IMPLEMENTED
+
+    def test_partial_survives_min_api_version(self):
+        outer = min_api_version("2.4")(partially_implemented()(returns_value))
+
+        assert classify_function(outer) is Status.PARTIAL
+
+    def test_min_api_version_around_empty_function(self):
+        assert classify_function(min_api_version("2.4")(ellipsis_only)) is Status.EMPTY
+
+    def test_min_api_version_around_real_function(self):
+        outer = min_api_version("2.4")(returns_value)
+
+        assert classify_function(outer) is Status.IMPLEMENTED
+
+    def test_plain_function_has_no_status(self):
+        assert classify_function(returns_value) is Status.IMPLEMENTED
+
+
+# MARK: is_empty()
+class TestIsEmpty:
+    @pytest.mark.parametrize(
+        "function",
+        [
+            docstring_only,
+            ellipsis_only,
+            pass_only,
+            docstring_and_ellipsis,
+            docstring_and_pass,
+            pass_and_ellipsis,
+            decorated_empty,
+            async_empty,
+        ],
+    )
+    def test_empty(self, function):
+        assert is_empty(function)
+
+    @pytest.mark.parametrize(
+        "function",
+        [
+            returns_value,
+            docstring_and_code,
+            string_after_pass,
+            ellipsis_then_code,
+            decorated_real,
+            async_real,
+        ],
+    )
+    def test_not_empty(self, function):
+        assert not is_empty(function)
+
+    def test_method(self):
+        class Target:
+            def empty(self): ...
+
+            def real(self):
+                return 1
+
+        assert is_empty(Target.empty)
+        assert not is_empty(Target.real)
+
+    def test_function_without_source_file(self):
+        namespace = {}
+        exec("def func(): pass", namespace)  # noqa: S102
+
+        assert not is_empty(namespace["func"])
+
+    def test_lambda_has_no_function_definition(self):
+        assert not is_empty(lambda: None)
+
+    def test_object_without_code(self):
+        assert not is_empty(len)
+        assert not is_empty(object())
+
+
+# MARK: audit() modules and members
+class TestAuditModules:
+    def test_package_members_are_read_from_the_mock(self):
+        class Mock:
+            def implemented(self):
+                return 1
+
+            def empty(self): ...
+
+            @not_implemented
+            def todo(self): ...
+
+            @partially_implemented()
+            def partial(self):
+                return 1
+
+        result = audit(
+            stubs(
+                """
+                def implemented(): ...
+                def empty(): ...
+                def todo(): ...
+                def partial(): ...
+                def absent(): ...
+                """
+            ),
+            Mock(),
+        )
+
+        assert result.modules[0].present
+        assert statuses(result.modules[0].members) == {
+            "implemented": Status.IMPLEMENTED,
+            "empty": Status.EMPTY,
+            "todo": Status.NOT_IMPLEMENTED,
+            "partial": Status.PARTIAL,
+            "absent": Status.MISSING,
+        }
+
+    def test_member_result_fields(self):
+        result = audit(stubs("x: int"), SimpleNamespace(x=1))
+
+        assert result.modules[0].members == [
+            MemberResult("x", Kind.ATTRIBUTE, Status.IMPLEMENTED)
+        ]
+
+    def test_instance_attribute_of_the_mock(self):
+        result = audit(stubs("x: int"), SimpleNamespace(x=1))
+
+        assert statuses(result.modules[0].members) == {"x": Status.IMPLEMENTED}
+
+    def test_submodule_is_an_attribute_of_the_mock(self):
+        result = audit(
+            stubs(utils="def helper(): ..."),
+            SimpleNamespace(utils=SimpleNamespace(helper=returns_value)),
+        )
+
+        assert [(m.name, m.present) for m in result.modules] == [
+            ("indigo", True),
+            ("indigo.utils", True),
+        ]
+        assert statuses(result.modules[1].members) == {"helper": Status.IMPLEMENTED}
+
+    def test_missing_submodule(self):
+        result = audit(
+            stubs(utils="def helper(): ...\nclass Thing: ..."), SimpleNamespace()
+        )
+
+        assert not result.modules[1].present
+        assert statuses(result.modules[1].members) == {
+            "helper": Status.MISSING,
+            "Thing": Status.MISSING,
+        }
+        assert result.classes[0].runtime is None
+        assert statuses(result.classes[0].members) == {}
+
+    def test_module_member_from_dot_import(self):
+        init = "from . import utils"
+
+        present = audit(stubs(init, utils=""), SimpleNamespace(utils=SimpleNamespace()))
+        missing = audit(stubs(init, utils=""), SimpleNamespace())
+
+        assert statuses(present.modules[0].members) == {"utils": Status.IMPLEMENTED}
+        assert statuses(missing.modules[0].members) == {"utils": Status.MISSING}
+
+    def test_class_member_of_module(self):
+        class Thing: ...
+
+        result = audit(
+            stubs("class Thing: ...\nclass Gone: ..."), SimpleNamespace(Thing=Thing)
+        )
+
+        assert statuses(result.modules[0].members) == {
+            "Thing": Status.IMPLEMENTED,
+            "Gone": Status.MISSING,
+        }
+
+    def test_all_members(self):
+        class Thing:
+            x: int
+
+        result = audit(
+            stubs("def f(): ...\nclass Thing:\n    x: int"),
+            SimpleNamespace(f=returns_value, Thing=Thing),
+        )
+
+        assert isinstance(result, AuditResult)
+        assert [(m.name, m.status) for m in result.members()] == [
+            ("f", Status.IMPLEMENTED),
+            ("Thing", Status.IMPLEMENTED),
+            ("x", Status.IMPLEMENTED),
+        ]
+
+
+# MARK: audit() class members
+class TestAuditClassMembers:
+    def test_statuses(self):
+        class Thing:
+            def implemented(self):
+                return 1
+
+            def empty(self): ...
+
+            @not_implemented
+            def todo(self): ...
+
+            @min_api_version("2.4")
+            @partially_implemented()
+            def partial(self):
+                return 1
+
+            @property
+            def prop(self):
+                return 1
+
+        classes = audit_classes(
+            """
+            class Thing:
+                def implemented(self): ...
+                def empty(self): ...
+                def todo(self): ...
+                def partial(self): ...
+                def absent(self): ...
+                prop: int
+            """,
+            SimpleNamespace(Thing=Thing),
+        )
+
+        assert statuses(classes["indigo.Thing"].members) == {
+            "implemented": Status.IMPLEMENTED,
+            "empty": Status.EMPTY,
+            "todo": Status.NOT_IMPLEMENTED,
+            "partial": Status.PARTIAL,
+            "absent": Status.MISSING,
+            "prop": Status.IMPLEMENTED,
+        }
+
+    def test_annotated_attribute_is_implemented(self):
+        class Thing:
+            value: int
+
+        classes = audit_classes(
+            "class Thing:\n    value: int\n    other: int", SimpleNamespace(Thing=Thing)
+        )
+
+        assert statuses(classes["indigo.Thing"].members) == {
+            "value": Status.IMPLEMENTED,
+            "other": Status.MISSING,
+        }
+
+    def test_annotation_on_a_base_class(self):
+        class Base:
+            value: int
+
+        class Thing(Base):
+            pass
+
+        classes = audit_classes(
+            "class Thing:\n    value: int", SimpleNamespace(Thing=Thing)
+        )
+
+        assert statuses(classes["indigo.Thing"].members) == {
+            "value": Status.IMPLEMENTED
+        }
+
+    def test_annotation_only_counts_for_attributes(self):
+        class Thing:
+            run: int
+
+        classes = audit_classes(
+            "class Thing:\n    def run(self): ...", SimpleNamespace(Thing=Thing)
+        )
+
+        assert statuses(classes["indigo.Thing"].members) == {"run": Status.MISSING}
+
+    def test_dunder_provided_only_by_object_is_missing(self):
+        class Thing:
+            def __len__(self):
+                return 0
+
+        classes = audit_classes(
+            "class Thing:\n    def __len__(self): ...\n    def __str__(self): ...",
+            SimpleNamespace(Thing=Thing),
+        )
+
+        assert statuses(classes["indigo.Thing"].members) == {
+            "__len__": Status.IMPLEMENTED,
+            "__str__": Status.MISSING,
+        }
+
+    def test_inherited_member(self):
+        class Base:
+            def run(self):
+                return 1
+
+        class Thing(Base):
+            pass
+
+        classes = audit_classes(
+            "class Thing:\n    def run(self): ...", SimpleNamespace(Thing=Thing)
+        )
+
+        assert statuses(classes["indigo.Thing"].members) == {"run": Status.IMPLEMENTED}
+
+
+# MARK: anchors: exports
+class TestAnchorExports:
+    def test_exported_class(self):
+        class Device: ...
+
+        classes = audit_classes("class Device: ...", SimpleNamespace(Device=Device))
+
+        assert classes["indigo.Device"].runtime is Device
+        assert classes["indigo.Device"].via == "indigo.Device"
+
+    def test_missing_class(self):
+        classes = audit_classes(
+            "class Device:\n    def run(self): ...", SimpleNamespace()
+        )
+
+        assert classes["indigo.Device"].runtime is None
+        assert classes["indigo.Device"].via is None
+        assert statuses(classes["indigo.Device"].members) == {"run": Status.MISSING}
+
+    def test_export_that_is_not_a_class_is_ignored(self):
+        classes = audit_classes("class Device: ...", SimpleNamespace(Device=1))
+
+        assert classes["indigo.Device"].runtime is None
+
+    def test_submodule_export(self):
+        class Helper: ...
+
+        classes = audit_classes(
+            "",
+            SimpleNamespace(utils=SimpleNamespace(Helper=Helper)),
+            utils="class Helper: ...",
+        )
+
+        assert classes["indigo.utils.Helper"].runtime is Helper
+        assert classes["indigo.utils.Helper"].via == "indigo.utils.Helper"
+
+    def test_nested_class_is_not_looked_up_in_the_module(self):
+        class Inner: ...
+
+        classes = audit_classes(
+            "class Outer:\n    class Inner: ...", SimpleNamespace(Inner=Inner)
+        )
+
+        assert classes["indigo.Outer.Inner"].runtime is None
+
+
+# MARK: anchors: attributes
+class TestAnchorAttributes:
+    def test_type_of_a_module_attribute(self):
+        class Devices: ...
+
+        classes = audit_classes(
+            "class Devices: ...\ndevices: Devices",
+            SimpleNamespace(devices=Devices()),
+        )
+
+        assert classes["indigo.Devices"].runtime is Devices
+        assert classes["indigo.Devices"].via == "indigo.devices"
+
+    def test_string_annotation(self):
+        class Devices: ...
+
+        classes = audit_classes(
+            'class Devices: ...\ndevices: "Devices"',
+            SimpleNamespace(devices=Devices()),
+        )
+
+        assert classes["indigo.Devices"].via == "indigo.devices"
+
+    def test_export_wins_over_attribute(self):
+        class Devices: ...
+
+        classes = audit_classes(
+            "class Devices: ...\ndevices: Devices",
+            SimpleNamespace(Devices=Devices, devices=Devices()),
+        )
+
+        assert classes["indigo.Devices"].via == "indigo.Devices"
+
+    def test_annotation_that_is_not_a_stub_class(self):
+        classes = audit_classes("count: int", SimpleNamespace(count=3))
+
+        assert classes == {}
+
+    def test_method_is_not_followed(self):
+        class Devices: ...
+
+        classes = audit_classes(
+            "class Devices: ...\ndef devices(): ...", SimpleNamespace(devices=Devices())
+        )
+
+        assert classes["indigo.Devices"].runtime is None
+
+    def test_attribute_missing_from_the_mock(self):
+        classes = audit_classes(
+            "class Devices: ...\ndevices: Devices", SimpleNamespace()
+        )
+
+        assert classes["indigo.Devices"].runtime is None
+
+    def test_descriptors_are_skipped(self):
+        class Devices: ...
+
+        class Mock:
+            @property
+            def devices(self):
+                raise AssertionError("ran the property")
+
+            @property
+            def other(self):
+                raise AssertionError("ran the property")
+
+        classes = audit_classes(
+            "class Devices: ...\ndevices: Devices\nother: Devices", Mock()
+        )
+
+        assert classes["indigo.Devices"].runtime is None
+
+    def test_same_class_found_twice_keeps_the_first(self):
+        class Devices: ...
+
+        classes = audit_classes(
+            "class Devices: ...\nfirst: Devices\nsecond: Devices",
+            SimpleNamespace(first=Devices(), second=Devices()),
+        )
+
+        assert classes["indigo.Devices"].via == "indigo.first"
+
+    def test_follows_attributes_of_the_found_class(self):
+        class Folders: ...
+
+        class Devices:
+            def __init__(self):
+                self.folders = Folders()
+
+        classes = audit_classes(
+            """
+            class Folders: ...
+            class Devices:
+                folders: Folders
+            devices: Devices
+            """,
+            SimpleNamespace(devices=Devices()),
+        )
+
+        assert classes["indigo.Folders"].runtime is Folders
+        assert classes["indigo.Folders"].via == "indigo.devices.folders"
+
+    def test_follows_attributes_declared_on_stub_base_classes(self):
+        class Folders: ...
+
+        class Devices:
+            def __init__(self):
+                self.folders = Folders()
+
+        classes = audit_classes(
+            """
+            class Folders: ...
+            class Base:
+                folders: Folders
+            class Devices(Base): ...
+            devices: Devices
+            """,
+            SimpleNamespace(devices=Devices()),
+        )
+
+        assert classes["indigo.Folders"].via == "indigo.devices.folders"
+
+    def test_follows_through_several_levels_of_stub_bases(self):
+        class Leaf: ...
+
+        class Devices:
+            def __init__(self):
+                self.leaf = Leaf()
+
+        classes = audit_classes(
+            """
+            class Leaf: ...
+            class Root:
+                leaf: Leaf
+            class Middle(Root): ...
+            class Devices(Middle): ...
+            devices: Devices
+            """,
+            SimpleNamespace(devices=Devices()),
+        )
+
+        assert classes["indigo.Leaf"].via == "indigo.devices.leaf"
+
+    def test_stub_base_that_is_not_a_stub_class_is_ignored(self):
+        class Devices: ...
+
+        classes = audit_classes(
+            "class Devices(Unknown, dict[str, int]): ...\ndevices: Devices",
+            SimpleNamespace(devices=Devices()),
+        )
+
+        assert classes["indigo.Devices"].via == "indigo.devices"
+
+    def test_attributes_of_a_submodule(self):
+        class Thing: ...
+
+        classes = audit_classes(
+            "",
+            SimpleNamespace(utils=SimpleNamespace(thing=Thing())),
+            utils="class Thing: ...\nthing: Thing",
+        )
+
+        assert classes["indigo.utils.Thing"].via == "indigo.utils.thing"
+
+    def test_nested_attribute_type_is_not_followed_across_modules(self):
+        class Thing: ...
+
+        classes = audit_classes(
+            "thing: Thing",
+            SimpleNamespace(thing=Thing()),
+            utils="class Thing: ...",
+        )
+
+        assert classes["indigo.utils.Thing"].runtime is None
+
+
+# MARK: anchors: hierarchy
+class TestAnchorHierarchy:
+    def test_base_of_a_found_class(self):
+        class BaseElem: ...
+
+        class Device(BaseElem): ...
+
+        classes = audit_classes(
+            "class BaseElem: ...\nclass Device(BaseElem): ...",
+            SimpleNamespace(Device=Device),
+        )
+
+        assert classes["indigo.BaseElem"].runtime is BaseElem
+        assert classes["indigo.BaseElem"].via == "base of indigo.Device"
+
+    def test_subclass_of_a_found_class(self):
+        class BaseElem: ...
+
+        class Folder(BaseElem): ...
+
+        classes = audit_classes(
+            "class BaseElem: ...\nclass Folder(BaseElem): ...",
+            SimpleNamespace(BaseElem=BaseElem),
+        )
+
+        assert classes["indigo.Folder"].runtime is Folder
+        assert classes["indigo.Folder"].via == "subclass of indigo.BaseElem"
+
+    def test_subclass_of_a_subclass(self):
+        class Root: ...
+
+        class Middle(Root): ...
+
+        class Leaf(Middle): ...
+
+        classes = audit_classes(
+            "class Root: ...\nclass Leaf: ...", SimpleNamespace(Root=Root)
+        )
+
+        assert classes["indigo.Leaf"].runtime is Leaf
+        assert classes["indigo.Leaf"].via == "subclass of indigo.Root"
+
+    def test_classes_without_a_stub_are_ignored(self):
+        class Unrelated: ...
+
+        class Device(Unrelated): ...
+
+        classes = audit_classes("class Device: ...", SimpleNamespace(Device=Device))
+
+        assert list(classes) == ["indigo.Device"]
+
+    def test_needs_more_than_one_pass(self):
+        # Device is exported. Pass 1 finds Middle (base of Device). Only in pass 2 is Middle's own
+        # subclass, Sibling, reached. Pass 3 finds nothing new and the loop ends.
+        class Middle: ...
+
+        class Device(Middle): ...
+
+        class Sibling(Middle): ...
+
+        classes = audit_classes(
+            "class Middle: ...\nclass Device(Middle): ...\nclass Sibling(Middle): ...",
+            SimpleNamespace(Device=Device),
+        )
+
+        assert classes["indigo.Middle"].via == "base of indigo.Device"
+        assert classes["indigo.Sibling"].runtime is Sibling
+        assert classes["indigo.Sibling"].via == "subclass of indigo.Middle"
+
+    def test_hierarchy_stays_within_the_module_of_the_found_class(self):
+        class Base: ...
+
+        class Device(Base): ...
+
+        classes = audit_classes(
+            "class Device: ...",
+            SimpleNamespace(Device=Device),
+            utils="class Base: ...",
+        )
+
+        assert classes["indigo.utils.Base"].runtime is None
+
+    def test_first_found_wins(self):
+        class Base: ...
+
+        class Device(Base): ...
+
+        classes = audit_classes(
+            "class Base: ...\nclass Device(Base): ...",
+            SimpleNamespace(Base=Base, Device=Device),
+        )
+
+        assert classes["indigo.Base"].via == "indigo.Base"
+
+
+# MARK: anchors: nesting
+class TestAnchorNesting:
+    def test_nested_in_a_found_class(self):
+        class Outer:
+            class Inner: ...
+
+        classes = audit_classes(
+            "class Outer:\n    class Inner: ...", SimpleNamespace(Outer=Outer)
+        )
+
+        assert classes["indigo.Outer.Inner"].runtime is Outer.Inner
+        assert classes["indigo.Outer.Inner"].via == "nested in indigo.Outer"
+
+    def test_deeply_nested_needs_more_than_one_pass(self):
+        class Outer:
+            class Middle:
+                class Inner: ...
+
+        classes = audit_classes(
+            """
+            class Outer:
+                class Middle:
+                    class Inner: ...
+            """,
+            SimpleNamespace(Outer=Outer),
+        )
+
+        assert classes["indigo.Outer.Middle.Inner"].runtime is Outer.Middle.Inner
+        assert classes["indigo.Outer.Middle.Inner"].via == (
+            "nested in indigo.Outer.Middle"
+        )
+
+    def test_nested_found_by_hierarchy_is_followed(self):
+        class Base:
+            class Inner: ...
+
+        class Outer(Base): ...
+
+        classes = audit_classes(
+            "class Base:\n    class Inner: ...\nclass Outer(Base): ...",
+            SimpleNamespace(Outer=Outer),
+        )
+
+        assert classes["indigo.Base.Inner"].via == "nested in indigo.Base"
+
+    def test_nested_class_missing_from_the_runtime(self):
+        class Outer: ...
+
+        classes = audit_classes(
+            "class Outer:\n    class Inner: ...", SimpleNamespace(Outer=Outer)
+        )
+
+        assert classes["indigo.Outer.Inner"].runtime is None
+
+    def test_nested_in_a_class_that_is_not_found(self):
+        classes = audit_classes("class Outer:\n    class Inner: ...", SimpleNamespace())
+
+        assert classes["indigo.Outer.Inner"].runtime is None
+
+    def test_nested_attribute_that_is_not_a_class(self):
+        class Outer:
+            Inner = 1
+
+        classes = audit_classes(
+            "class Outer:\n    class Inner: ...", SimpleNamespace(Outer=Outer)
+        )
+
+        assert classes["indigo.Outer.Inner"].runtime is None
+
+
+# MARK: anchors: stub subclasses
+class TestAnchorStubSubclasses:
+    def test_members_looked_up_on_the_stub_subclass(self):
+        class Impl:
+            def run(self):
+                return 1
+
+        classes = audit_classes(
+            "class Base:\n    def run(self): ...\nclass Sub(Base): ...",
+            SimpleNamespace(Sub=Impl),
+        )
+
+        assert classes["indigo.Base"].runtime is Impl
+        assert classes["indigo.Base"].via == "stub subclass indigo.Sub"
+        assert statuses(classes["indigo.Base"].members) == {"run": Status.IMPLEMENTED}
+
+    def test_indirect_subclass_found_in_stub_order(self):
+        class Impl: ...
+
+        classes = audit_classes(
+            "class Root: ...\nclass Middle(Root): ...\nclass Leaf(Middle): ...",
+            SimpleNamespace(Leaf=Impl),
+        )
+
+        assert classes["indigo.Root"].via == "stub subclass indigo.Leaf"
+        assert classes["indigo.Middle"].via == "stub subclass indigo.Leaf"
+
+    def test_skips_stub_subclasses_that_were_not_found(self):
+        class Impl: ...
+
+        classes = audit_classes(
+            "class Base: ...\nclass Unfound(Base): ...\nclass Found(Base): ...",
+            SimpleNamespace(Found=Impl),
+        )
+
+        assert classes["indigo.Base"].via == "stub subclass indigo.Found"
+        assert classes["indigo.Unfound"].runtime is None
+
+    def test_no_subclass_found(self):
+        classes = audit_classes(
+            "class Base: ...\nclass Sub(Base): ...", SimpleNamespace()
+        )
+
+        assert classes["indigo.Base"].runtime is None
+        assert classes["indigo.Sub"].runtime is None
+
+    def test_unrelated_classes_are_not_subclasses(self):
+        class Impl: ...
+
+        classes = audit_classes(
+            "class Base: ...\nclass Other: ...", SimpleNamespace(Other=Impl)
+        )
+
+        assert classes["indigo.Base"].runtime is None
+
+    def test_subclasses_in_other_modules_do_not_count(self):
+        class Impl: ...
+
+        classes = audit_classes(
+            "class Base: ...",
+            SimpleNamespace(utils=SimpleNamespace(Base=Impl)),
+            utils="class Base: ...",
+        )
+
+        assert classes["indigo.Base"].runtime is None
+        assert classes["indigo.utils.Base"].runtime is Impl
+
+    def test_subclass_with_unrelated_base(self):
+        class Impl: ...
+
+        classes = audit_classes(
+            "class Base: ...\nclass Other(Unknown): ...",
+            SimpleNamespace(Other=Impl),
+        )
+
+        assert classes["indigo.Base"].runtime is None

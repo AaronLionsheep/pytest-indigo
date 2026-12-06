@@ -115,7 +115,7 @@ Entries from the 3.x release notes, as a starting point:
 
 The 2.x and 1.x release notes still need reading. The existing `@min_api_version("2.4")` on `ServerInfo.getPlugin` is not confirmed by any page read so far.
 
-The long-term fix is upstream: `indigo-stubs-generator` writes the version into each stub docstring, for example `Added in API 3.7`, and the map is generated from the stubs.
+The long-term fix is upstream: ask the Indigo team, who publish the stubs, to write the version into each stub docstring, for example `Added in API 3.7`, so the map can be generated from the stubs.
 
 ### Versions also change what Indigo passes *to* the plugin
 Version gating isn't only about what the plugin may call. From 3.7, Indigo passes `event_data` to plugin action callbacks (`def callback(self, action, dev, callerWaitingForResult, event_data=None)`). When the mock dispatches actions (Phase 1e and plugin actions in Phase 3), it passes `event_data` only when the mocked API version is 3.7 or newer. The same applies to `startup()`'s return value from 3.4: the mock only honours the shut-down request on 3.4 and newer.
@@ -159,10 +159,10 @@ A replacement that uses only the standard library (`ast` and `inspect`):
 5. **`--usage PATH`:** scan a plugin's source with `ast` for `indigo.*` attribute chains, device method calls, and hand-faked Indigo objects such as `MagicMock(deviceAction=...)`.
    - Report the APIs the plugin uses that aren't implemented, ranked by how often they are used.
    - Run it against ShellyNGMQTT and SmartRent and merge the results: APIs both plugins use come first.
-   - Also report APIs that are used but **not in the stubs**. For example, the `getDeviceStateDictFor*Type` helpers, which ShellyNGMQTT calls hundreds of times, are missing from `indigo-stubs/__init__.pyi`. Fix those upstream in `indigo-stubs-generator`.
+   - Also report APIs that are used but **not in the stubs**. For example, the `getDeviceStateDictFor*Type` helpers, which ShellyNGMQTT calls hundreds of times, are missing from `indigo-stubs/__init__.pyi`. Report those to the Indigo team, who publish the stubs.
 6. **`--scaffold`:** generate `@not_implemented` methods, with the stub's exact signatures, for every `missing` or `empty` member. After one scaffold pass, every Indigo API exists and fails with a clear message. Make `--check` required in CI at the same point.
 
-**Housekeeping:** there are two copies of the stubs, `./indigo-stubs` and `../indigo-stubs`. Choose one source of truth for the audit, either the installed `indigo-stubs` package or the vendored copy, and remove `indigo_coverage.sh`.
+**Stubs:** the audit reads `./indigo-stubs`, which comes from the Indigo project. `indigo-stubs/README.md` records where and when the copy was taken.
 
 ## Phase 1: Devices
 Each step is roughly one PR.

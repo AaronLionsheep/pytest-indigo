@@ -2,6 +2,9 @@ import pytest
 
 from pytest_indigo import IndigoMock
 from pytest_indigo.decorators import (
+    NOT_IMPLEMENTED,
+    PARTIAL,
+    STATUS_ATTRIBUTE,
     min_api_version,
     not_implemented,
     partially_implemented,
@@ -66,6 +69,22 @@ class TestPartiallyImplemented:
         assert func.__name__ == "func"
         assert func.__doc__ == "Docstring."
 
+    def test_sets_status_attribute(self):
+        @partially_implemented()
+        def func():
+            pass
+
+        assert STATUS_ATTRIBUTE == "__pytest_indigo_status__"
+        assert getattr(func, STATUS_ATTRIBUTE) == PARTIAL == "partial"
+
+    def test_status_attribute_survives_outer_wraps(self):
+        @min_api_version("2.4")
+        @partially_implemented()
+        def func():
+            pass
+
+        assert getattr(func, STATUS_ATTRIBUTE) == PARTIAL
+
 
 # MARK: not_implemented()
 class TestNotImplemented:
@@ -107,6 +126,21 @@ class TestNotImplemented:
 
         assert func.__name__ == "func"
         assert func.__doc__ == "Docstring."
+
+    def test_sets_status_attribute(self):
+        @not_implemented
+        def func():
+            pass
+
+        assert getattr(func, STATUS_ATTRIBUTE) == NOT_IMPLEMENTED == "not_implemented"
+
+    def test_status_attribute_survives_outer_wraps(self):
+        @min_api_version("2.4")
+        @not_implemented
+        def func():
+            pass
+
+        assert getattr(func, STATUS_ATTRIBUTE) == NOT_IMPLEMENTED
 
 
 # MARK: min_api_version()
@@ -170,3 +204,10 @@ class TestMinApiVersion:
 
         assert func.__name__ == "func"
         assert func.__doc__ == "Docstring."
+
+    def test_does_not_set_status_attribute(self):
+        @min_api_version("2.4")
+        def func():
+            pass
+
+        assert not hasattr(func, STATUS_ATTRIBUTE)

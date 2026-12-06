@@ -1,0 +1,388 @@
+"""Resolve the stubs against a live mock and give every member a status."""
+
+import ast
+import inspect
+from dataclasses import dataclass
+from enum import StrEnum
+from functools import cache
+from pathlib import Path
+from typing import Any
+
+from pytest_indigo.decorators import STATUS_ATTRIBUTE
+
+from .stubs import Kind, StubClass, StubMember, StubModule
+
+
+class Status(StrEnum):
+    MISSING = "missing"
+    """Not present on the mock."""
+    EMPTY = "empty"
+    """Present, but the body is only a docstring, ``...`` or ``pass``, so it returns ``None`` silently."""
+    NOT_IMPLEMENTED = "not_implemented"
+    """Decorated with ``@not_implemented``: raises when used."""
+    PARTIAL = "partial"
+    """Decorated with ``@partially_implemented``: warns when used."""
+    IMPLEMENTED = "implemented"
+
+
+@dataclass(frozen=True)
+class MemberResult:
+    name: str
+    kind: Kind
+    status: Status
+
+
+@dataclass
+class ModuleResult:
+    name: str
+    present: bool
+    members: list[MemberResult]
+
+
+@dataclass
+class ClassResult:
+    name: str
+    """The stub's full name, for example ``indigo.Device``."""
+    runtime: type | None
+    """The mock's class, or ``None`` when the mock doesn't have one."""
+    via: str | None
+    """How the runtime class was found, for example ``indigo.devices``."""
+    members: list[MemberResult]
+
+
+@dataclass
+class AuditResult:
+    modules: list[ModuleResult]
+    classes: list[ClassResult]
+
+    def members(self) -> list[MemberResult]:
+        """Every member of every module and class."""
+        return [
+            member
+            for result in [*self.modules, *self.classes]
+            for member in result.members
+        ]
+
+
+_MISSING = object()
+
+
+def lookup(target: Any, name: str) -> Any:
+    """
+    Find ``name`` on ``target`` without running descriptors such as properties.
+
+    Looks in an instance's ``__dict__`` first, then through the class's MRO. Members that only ``object`` provides,
+    such as its default ``__str__``, don't count. Returns ``_MISSING`` when nothing is found.
+    """
+    if isinstance(target, type):
+        mro = target.__mro__
+    else:
+        if name in vars(target):
+            return vars(target)[name]
+        mro = type(target).__mro__
+
+    for klass in mro:
+        if klass is not object and name in vars(klass):
+            return vars(klass)[name]
+
+    return _MISSING
+
+
+def classify(value: Any) -> Status:
+    """The status of a member found on the mock."""
+    if value is _MISSING:
+        return Status.MISSING
+
+    if isinstance(value, property):
+        return classify_function(value.fget)
+    if isinstance(value, staticmethod | classmethod):
+        return classify_function(value.__func__)
+    if inspect.isfunction(value):
+        return classify_function(value)
+
+    # A class, a value, or a member implemented in C (a dict method, for example)
+    return Status.IMPLEMENTED
+
+
+def classify_function(function: Any) -> Status:
+    if function is None:
+        return Status.EMPTY
+
+    # functools.wraps copies __dict__, so the status survives further decorators such as @min_api_version
+    if status := getattr(function, STATUS_ATTRIBUTE, None):
+        return Status(status)
+
+    return Status.EMPTY if is_empty(inspect.unwrap(function)) else Status.IMPLEMENTED
+
+
+def is_empty(function: Any) -> bool:
+    """
+    True when the function's body is only a docstring, ``...`` or ``pass``.
+
+    The source is found by parsing the function's file and matching the definition's first line, which avoids
+    re-indenting the source of a method. Functions without a source file count as implemented.
+    """
+    code = getattr(function, "__code__", None)
+    if code is None:
+        return False
+
+    node = _function_node(code.co_filename, code.co_firstlineno)
+    if node is None:
+        return False
+
+    body = node.body
+    if _is_docstring(body[0]):
+        body = body[1:]
+
+    return all(_is_placeholder(statement) for statement in body)
+
+
+def _function_node(
+    filename: str, first_line: int
+) -> ast.FunctionDef | ast.AsyncFunctionDef | None:
+    for node in ast.walk(_parse(filename)):
+        # A decorated function's code starts at its first decorator
+        if (
+            isinstance(node, ast.FunctionDef | ast.AsyncFunctionDef)
+            and min(
+                [node.lineno, *(decorator.lineno for decorator in node.decorator_list)]
+            )
+            == first_line
+        ):
+            return node
+
+    return None
+
+
+@cache
+def _parse(filename: str) -> ast.Module:
+    try:
+        return ast.parse(Path(filename).read_text())
+    except OSError:
+        # Defined outside a file, for example with exec()
+        return ast.Module(body=[], type_ignores=[])
+
+
+def _is_docstring(statement: ast.stmt) -> bool:
+    return (
+        isinstance(statement, ast.Expr)
+        and isinstance(statement.value, ast.Constant)
+        and isinstance(statement.value.value, str)
+    )
+
+
+def _is_placeholder(statement: ast.stmt) -> bool:
+    if isinstance(statement, ast.Pass):
+        return True
+    return (
+        isinstance(statement, ast.Expr)
+        and isinstance(statement.value, ast.Constant)
+        and statement.value.value is ...
+    )
+
+
+def audit(stub_modules: list[StubModule], mock: Any) -> AuditResult:
+    """Resolve the stubs against ``mock``, an ``IndigoMock``."""
+    targets = {
+        module.name: _module_target(module.name, stub_modules[0].name, mock)
+        for module in stub_modules
+    }
+    anchors = _Anchors(stub_modules, targets)
+
+    modules = [
+        ModuleResult(
+            module.name,
+            present=targets[module.name] is not _MISSING,
+            members=_members(module.members.values(), targets[module.name]),
+        )
+        for module in stub_modules
+    ]
+
+    classes = []
+    for module in stub_modules:
+        for stub_class in module.classes.values():
+            runtime, via = anchors.found.get(stub_class.name, (None, None))
+            target = _MISSING if runtime is None else runtime
+            classes.append(
+                ClassResult(
+                    stub_class.name,
+                    runtime,
+                    via,
+                    _members(stub_class.members.values(), target),
+                )
+            )
+
+    return AuditResult(modules, classes)
+
+
+def _module_target(name: str, package: str, mock: Any) -> Any:
+    """The mock itself for the package (``indigo``), or its attribute for a submodule (``indigo.utils``)."""
+    if name == package:
+        return mock
+    return lookup(mock, name.removeprefix(f"{package}."))
+
+
+def _members(members, target: Any) -> list[MemberResult]:
+    results = []
+    for member in members:
+        if target is _MISSING:
+            status = Status.MISSING
+        elif (
+            isinstance(target, type)
+            and member.kind is Kind.ATTRIBUTE
+            and _is_annotated(target, member.name)
+        ):
+            # Declared on the class and only set on instances
+            status = Status.IMPLEMENTED
+        else:
+            status = classify(lookup(target, member.name))
+        results.append(MemberResult(member.name, member.kind, status))
+
+    return results
+
+
+def _is_annotated(klass: type, name: str) -> bool:
+    return any(
+        name in inspect.get_annotations(base)
+        for base in klass.__mro__
+        if base is not object
+    )
+
+
+class _Anchors:
+    """
+    Finds the mock's class for each stub class. In order:
+
+    1. The class is exported by the mock's module, for example ``indigo.Device``.
+    2. It is the type of an attribute whose stub annotation names it, for example ``devices: DeviceList``.
+    3. A class of the same name is a base or a subclass of a class already found, for example ``BaseElem`` behind
+       ``Device``, or ``Folder``, which the mock doesn't export, below ``BaseElem``.
+    4. It is nested in a class already found, for example ``PluginBase.StopThread``.
+    5. A stub subclass of it was found: its members are looked up on that subclass.
+    """
+
+    def __init__(self, stub_modules: list[StubModule], targets: dict[str, Any]):
+        self.classes = {
+            stub_class.name: stub_class
+            for module in stub_modules
+            for stub_class in module.classes.values()
+        }
+        self.found: dict[str, tuple[type, str]] = {}
+
+        for module in stub_modules:
+            target = targets[module.name]
+            if target is _MISSING:
+                continue
+            self._from_exports(module, target)
+            self._from_attributes(
+                module.name, module.members.values(), target, via=module.name
+            )
+
+        while self._from_hierarchy() | self._from_nesting():
+            pass
+        self._from_subclasses()
+
+    def _add(self, name: str, runtime: Any, via: str) -> bool:
+        if name in self.found or not isinstance(runtime, type):
+            return False
+        self.found[name] = (runtime, via)
+        return True
+
+    def _from_exports(self, module: StubModule, target: Any) -> None:
+        for qualname in module.classes:
+            if "." not in qualname:
+                self._add(
+                    f"{module.name}.{qualname}",
+                    lookup(target, qualname),
+                    f"{module.name}.{qualname}",
+                )
+
+    def _from_attributes(self, module: str, members, instance: Any, via: str) -> None:
+        """Follow annotated attributes that hold plain values, without running properties."""
+        for member in members:
+            stub_name = f"{module}.{member.annotation}"
+            if member.kind is not Kind.ATTRIBUTE or stub_name not in self.classes:
+                continue
+
+            value = lookup(instance, member.name)
+            if value is _MISSING or hasattr(type(value), "__get__"):
+                continue
+
+            if self._add(stub_name, type(value), f"{via}.{member.name}"):
+                self._from_attributes(
+                    module,
+                    self._members_with_bases(self.classes[stub_name]),
+                    value,
+                    f"{via}.{member.name}",
+                )
+
+    def _members_with_bases(self, stub_class: StubClass) -> list[StubMember]:
+        """The stub class's members, then those it inherits from other stub classes."""
+        members = list(stub_class.members.values())
+        for base in stub_class.bases:
+            parent = self.classes.get(f"{stub_class.module}.{base}")
+            if parent is not None:
+                members += self._members_with_bases(parent)
+        return members
+
+    def _from_hierarchy(self) -> bool:
+        changed = False
+        for name, (runtime, _) in list(self.found.items()):
+            module = self.classes[name].module
+            related = [(base, f"base of {name}") for base in runtime.__mro__[1:]]
+            related += [
+                (sub, f"subclass of {name}") for sub in _all_subclasses(runtime)
+            ]
+            for klass, via in related:
+                stub_name = f"{module}.{klass.__name__}"
+                if stub_name in self.classes:
+                    changed |= self._add(stub_name, klass, via)
+        return changed
+
+    def _from_nesting(self) -> bool:
+        changed = False
+        for name, stub_class in self.classes.items():
+            parent = name.rpartition(".")[0]
+            if "." in stub_class.qualname and parent in self.found:
+                nested = lookup(
+                    self.found[parent][0], stub_class.qualname.rpartition(".")[2]
+                )
+                changed |= self._add(name, nested, f"nested in {parent}")
+        return changed
+
+    def _from_subclasses(self) -> None:
+        for name, stub_class in self.classes.items():
+            if name in self.found:
+                continue
+            for subclass in self._stub_subclasses(stub_class):
+                if subclass.name in self.found:
+                    self._add(
+                        name,
+                        self.found[subclass.name][0],
+                        f"stub subclass {subclass.name}",
+                    )
+                    break
+
+    def _stub_subclasses(self, stub_class: StubClass) -> list[StubClass]:
+        """Every stub class that inherits from ``stub_class``, directly or not, in stub order."""
+        result: list[StubClass] = []
+        for candidate in self.classes.values():
+            if candidate.module == stub_class.module and self._inherits(
+                candidate, stub_class.qualname
+            ):
+                result.append(candidate)
+        return result
+
+    def _inherits(self, stub_class: StubClass, base: str) -> bool:
+        for name in stub_class.bases:
+            parent = self.classes.get(f"{stub_class.module}.{name}")
+            if name == base or (parent is not None and self._inherits(parent, base)):
+                return True
+        return False
+
+
+def _all_subclasses(klass: type) -> list[type]:
+    result = []
+    for subclass in klass.__subclasses__():
+        result += [subclass, *_all_subclasses(subclass)]
+    return result

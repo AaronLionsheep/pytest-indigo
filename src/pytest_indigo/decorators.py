@@ -6,6 +6,12 @@ from semver import Version
 from pytest_indigo.exceptions import ApiVersionException, NotImplementedException
 from pytest_indigo.warnings import PartiallyImplementedWarning
 
+STATUS_ATTRIBUTE = "__pytest_indigo_status__"
+"""Attribute the decorators set on their wrappers, so the coverage audit can read a member's status."""
+
+NOT_IMPLEMENTED = "not_implemented"
+PARTIAL = "partial"
+
 
 def partially_implemented(notes: str = ""):
     def _decorator(f):
@@ -24,6 +30,7 @@ def partially_implemented(notes: str = ""):
             )
             return f(*args, **kwds)
 
+        setattr(wrapper, STATUS_ATTRIBUTE, PARTIAL)
         return wrapper
 
     return _decorator
@@ -37,6 +44,7 @@ def not_implemented(f):
             "has not been implemented by pytest-indigo!"
         )
 
+    setattr(wrapper, STATUS_ATTRIBUTE, NOT_IMPLEMENTED)
     return wrapper
 
 
