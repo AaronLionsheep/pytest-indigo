@@ -2,7 +2,7 @@ import json
 
 import pytest
 
-from pytest_indigo.audit.report import summarize, to_json, to_markdown
+from pytest_indigo.audit.report import coverage, summarize, to_json, to_markdown
 from pytest_indigo.audit.resolve import (
     AuditResult,
     ClassResult,
@@ -98,6 +98,35 @@ class TestSummarize:
         assert summarize([member("a", Status.MISSING)])["coverage"] == 0.0
 
 
+# MARK: coverage()
+class TestCoverage:
+    @staticmethod
+    def of(implemented: int, total: int) -> str:
+        return coverage({"total": total, "implemented": implemented})
+
+    @pytest.mark.parametrize(
+        ("implemented", "total", "expected"),
+        [
+            (4, 4, "⭐ ██████████ 100%"),
+            (99, 100, "🟢 █████████░ 99%"),
+            (75, 100, "🟢 ███████░░░ 75%"),
+            (74, 100, "🟡 ███████░░░ 74%"),
+            (25, 100, "🟡 ██░░░░░░░░ 25%"),
+            (24, 100, "🔴 ██░░░░░░░░ 24%"),
+            (1, 31, "🔴 ░░░░░░░░░░ 3%"),
+            (0, 5, "🔴 ░░░░░░░░░░ 0%"),
+        ],
+    )
+    def test_levels(self, implemented, total, expected):
+        assert self.of(implemented, total) == expected
+
+    def test_rounds_down_so_only_full_coverage_shows_100(self):
+        assert self.of(999, 1000) == "🟢 █████████░ 99%"
+
+    def test_no_members_is_fully_covered(self):
+        assert self.of(0, 0) == "⭐ ██████████ 100%"
+
+
 # MARK: to_json()
 class TestToJson:
     def test_ends_with_newline(self, result):
@@ -167,28 +196,40 @@ class TestToMarkdown:
             "`indigo-stubs/`. Don't edit it by hand."
         )
 
+    def test_legend(self, lines):
+        start = lines.index("Coverage is the share of members that are implemented:")
+
+        assert lines[start + 2 : start + 6] == [
+            "- ⭐ Fully covered: 100%",
+            "- 🟢 Mostly covered: 75% or more",
+            "- 🟡 Partially covered: 25% to 74%",
+            "- 🔴 Poorly or not covered: below 25%",
+        ]
+
     def test_summary_table(self, lines):
         assert lines[lines.index("## Summary") + 2 :][:7] == [
             "| Name | Missing | Empty | Not implemented | Partial | Implemented | Coverage |",
-            "|---|---:|---:|---:|---:|---:|---:|",
-            "| **Total** | 2 | 1 | 1 | 1 | 3 | 38% |",
-            "| [`indigo`](#indigo) | 0 | 0 | 0 | 0 | 1 | 100% |",
-            "| [`indigo.utils`](#indigoutils) | 1 | 0 | 0 | 0 | 0 | 0% |",
-            "| [`indigo.Device`](#indigodevice) | 0 | 1 | 1 | 1 | 1 | 25% |",
-            "| [`indigo.BaseElem`](#indigobaseelem) | 0 | 0 | 0 | 0 | 1 | 100% |",
+            "|---|---:|---:|---:|---:|---:|---|",
+            "| **Total** | 2 | 1 | 1 | 1 | 3 | 🟡 ███░░░░░░░ 37% |",
+            "| [`indigo`](#indigo) | 0 | 0 | 0 | 0 | 1 | ⭐ ██████████ 100% |",
+            "| [`indigo.utils`](#indigoutils) | 1 | 0 | 0 | 0 | 0 | 🔴 ░░░░░░░░░░ 0% |",
+            "| [`indigo.Device`](#indigodevice) | 0 | 1 | 1 | 1 | 1 | 🟡 ██░░░░░░░░ 25% |",
+            "| [`indigo.BaseElem`](#indigobaseelem) | 0 | 0 | 0 | 0 | 1 | ⭐ ██████████ 100% |",
         ]
 
     def test_class_without_members_has_full_coverage(self, lines):
         assert (
             "| [`indigo.PluginBase.Thread`](#indigopluginbasethread) "
-            "| 0 | 0 | 0 | 0 | 0 | 100% |"
+            "| 0 | 0 | 0 | 0 | 0 | ⭐ ██████████ 100% |"
         ) in lines
 
     def test_module_sections(self, lines):
         start = lines.index("## `indigo`")
 
-        assert lines[start : start + 5] == [
+        assert lines[start : start + 7] == [
             "## `indigo`",
+            "",
+            "Coverage: ⭐ ██████████ 100% (1 of 1 members implemented).",
             "",
             "| Member | Kind | Status |",
             "|---|---|---|",
@@ -198,8 +239,10 @@ class TestToMarkdown:
     def test_missing_module_is_flagged(self, lines):
         start = lines.index("## `indigo.utils`")
 
-        assert lines[start : start + 4] == [
+        assert lines[start : start + 6] == [
             "## `indigo.utils`",
+            "",
+            "Coverage: 🔴 ░░░░░░░░░░ 0% (0 of 1 members implemented).",
             "",
             "Not in the mock.",
             "",
@@ -209,13 +252,15 @@ class TestToMarkdown:
     def test_present_module_is_not_flagged(self, lines):
         start = lines.index("## `indigo`")
 
-        assert "Not in the mock." not in lines[start : start + 4]
+        assert "Not in the mock." not in lines[start : start + 6]
 
     def test_class_section_and_labels(self, lines):
         start = lines.index("## `indigo.Device`")
 
-        assert lines[start : start + 12] == [
+        assert lines[start : start + 14] == [
             "## `indigo.Device`",
+            "",
+            "Coverage: 🟡 ██░░░░░░░░ 25% (1 of 4 members implemented).",
             "",
             f"Mocked by `{__name__}.Runtime`, found through `indigo.Device`.",
             "",
@@ -242,11 +287,19 @@ class TestToMarkdown:
     def test_class_not_in_the_mock(self, lines):
         start = lines.index("## `indigo.Gone`")
 
-        assert lines[start : start + 3] == ["## `indigo.Gone`", "", "Not in the mock."]
+        assert lines[start : start + 5] == [
+            "## `indigo.Gone`",
+            "",
+            "Coverage: 🔴 ░░░░░░░░░░ 0% (0 of 1 members implemented).",
+            "",
+            "Not in the mock.",
+        ]
         assert "| `x` | method | Missing |" in lines
 
     def test_no_public_members(self, lines):
         start = lines.index("## `indigo.PluginBase.Thread`")
 
+        # No coverage line: the section goes straight from the resolution to the note
+        assert lines[start + 2].startswith("Mocked by")
         assert lines[start + 4] == "No public members."
         assert "| Member | Kind | Status |" not in lines[start + 4 :]

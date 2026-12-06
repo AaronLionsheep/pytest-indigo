@@ -2,6 +2,7 @@
 
 import json
 from collections import Counter
+from math import floor
 
 from .resolve import AuditResult, ClassResult, MemberResult, Status
 
@@ -14,6 +15,16 @@ STATUS_LABELS = {
     Status.EMPTY: "Empty",
     Status.MISSING: "Missing",
 }
+
+COVERAGE_LEVELS = [
+    (1.0, "⭐", "Fully covered", "100%"),
+    (0.75, "🟢", "Mostly covered", "75% or more"),
+    (0.25, "🟡", "Partially covered", "25% to 74%"),
+    (0.0, "🔴", "Poorly or not covered", "below 25%"),
+]
+"""Coverage levels, highest first: (lowest share, icon, label, description)."""
+
+BAR_WIDTH = 10
 
 
 def summarize(members: list[MemberResult]) -> dict:
@@ -72,7 +83,12 @@ def to_markdown(result: AuditResult, stubs: str) -> str:
         "- **Empty**: the body is only a docstring, `...` or `pass`, so it returns `None` silently.",
         "- **Missing**: not in the mock.",
         "",
-        "Coverage is the share of members that are implemented.",
+        "Coverage is the share of members that are implemented:",
+        "",
+        *[
+            f"- {icon} {label}: {description}"
+            for _, icon, label, description in COVERAGE_LEVELS
+        ],
         "",
         "## Summary",
         "",
@@ -88,13 +104,14 @@ def to_markdown(result: AuditResult, stubs: str) -> str:
         )
 
     for module in result.modules:
-        lines += ["", f"## `{module.name}`", ""]
+        lines += ["", f"## `{module.name}`", "", *_coverage_line(module.members)]
         if not module.present:
             lines += ["Not in the mock.", ""]
         lines += _member_table(module.members)
 
     for klass in result.classes:
-        lines += ["", f"## `{klass.name}`", "", _resolution(klass), ""]
+        lines += ["", f"## `{klass.name}`", "", *_coverage_line(klass.members)]
+        lines += [_resolution(klass), ""]
         lines += _member_table(klass.members)
 
     return "\n".join(lines) + "\n"
@@ -129,12 +146,36 @@ def _summary_header() -> str:
 
 
 def _summary_separator() -> str:
-    return "|---|" + "---:|" * (len(Status) + 1)
+    return "|---|" + "---:|" * len(Status) + "---|"
 
 
 def _summary_row(name: str, summary: dict) -> str:
     counts = " | ".join(str(summary[status.value]) for status in Status)
-    return f"| {name} | {counts} | {summary['coverage']:.0%} |"
+    return f"| {name} | {counts} | {coverage(summary)} |"
+
+
+def coverage(summary: dict) -> str:
+    """
+    The coverage level's icon, a bar and the percentage, for example ``🟢 ████████░░ 85%``.
+
+    The bar and the percentage round down, so only a fully covered section shows a full bar and 100%.
+    """
+    total, implemented = summary["total"], summary[Status.IMPLEMENTED.value]
+    share = implemented / total if total else 1.0
+    icon = next(icon for minimum, icon, _, _ in COVERAGE_LEVELS if share >= minimum)
+    filled = floor(share * BAR_WIDTH)
+    bar = "█" * filled + "░" * (BAR_WIDTH - filled)
+    return f"{icon} {bar} {floor(share * 100)}%"
+
+
+def _coverage_line(members: list[MemberResult]) -> list[str]:
+    """A section's coverage, for example ``Coverage: 🟢 ████████░░ 85% (17 of 20 members implemented).``"""
+    if not members:
+        return []
+    summary = summarize(members)
+    implemented = summary[Status.IMPLEMENTED.value]
+    counts = f"{implemented} of {summary['total']} members implemented"
+    return [f"Coverage: {coverage(summary)} ({counts}).", ""]
 
 
 def _member_table(members: list[MemberResult]) -> list[str]:

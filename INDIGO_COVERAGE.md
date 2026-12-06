@@ -10,134 +10,141 @@ Every member of the stubs has one status:
 - **Empty**: the body is only a docstring, `...` or `pass`, so it returns `None` silently.
 - **Missing**: not in the mock.
 
-Coverage is the share of members that are implemented.
+Coverage is the share of members that are implemented:
+
+- ⭐ Fully covered: 100%
+- 🟢 Mostly covered: 75% or more
+- 🟡 Partially covered: 25% to 74%
+- 🔴 Poorly or not covered: below 25%
 
 ## Summary
 
 | Name | Missing | Empty | Not implemented | Partial | Implemented | Coverage |
-|---|---:|---:|---:|---:|---:|---:|
-| **Total** | 583 | 203 | 15 | 3 | 401 | 33% |
-| [`indigo`](#indigo) | 82 | 0 | 0 | 0 | 52 | 39% |
-| [`indigo.utils`](#indigoutils) | 32 | 0 | 0 | 0 | 0 | 0% |
-| [`indigo.kProtocol`](#indigokprotocol) | 0 | 0 | 0 | 0 | 4 | 100% |
-| [`indigo.kAllDeviceSel`](#indigokalldevicesel) | 0 | 0 | 0 | 0 | 20 | 100% |
-| [`indigo.kStateImageSel`](#indigokstateimagesel) | 0 | 0 | 0 | 0 | 72 | 100% |
-| [`indigo.kHvacMode`](#indigokhvacmode) | 0 | 0 | 0 | 0 | 7 | 100% |
-| [`indigo.kFanMode`](#indigokfanmode) | 0 | 0 | 0 | 0 | 2 | 100% |
-| [`indigo.kDateType`](#indigokdatetype) | 0 | 0 | 0 | 0 | 5 | 100% |
-| [`indigo.kTimeType`](#indigoktimetype) | 0 | 0 | 0 | 0 | 4 | 100% |
-| [`indigo.kDeviceSourceType`](#indigokdevicesourcetype) | 0 | 0 | 0 | 0 | 4 | 100% |
-| [`indigo.kInterface`](#indigokinterface) | 0 | 0 | 0 | 0 | 4 | 100% |
-| [`indigo.kTriggerKeyType`](#indigoktriggerkeytype) | 0 | 0 | 0 | 0 | 11 | 100% |
-| [`indigo.kStateChange`](#indigokstatechange) | 0 | 0 | 0 | 0 | 7 | 100% |
-| [`indigo.kVarChange`](#indigokvarchange) | 0 | 0 | 0 | 0 | 7 | 100% |
-| [`indigo.kLicenseStatus`](#indigoklicensestatus) | 0 | 0 | 0 | 0 | 4 | 100% |
-| [`indigo.kAcctCommResult`](#indigokacctcommresult) | 0 | 0 | 0 | 0 | 7 | 100% |
-| [`indigo.kDeviceAction`](#indigokdeviceaction) | 0 | 0 | 0 | 0 | 15 | 100% |
-| [`indigo.kDimmerRelayAction`](#indigokdimmerrelayaction) | 0 | 0 | 0 | 0 | 10 | 100% |
-| [`indigo.kSensorAction`](#indigoksensoraction) | 0 | 0 | 0 | 0 | 4 | 100% |
-| [`indigo.kSpeedControlAction`](#indigokspeedcontrolaction) | 0 | 0 | 0 | 0 | 8 | 100% |
-| [`indigo.kSprinklerAction`](#indigoksprinkleraction) | 0 | 0 | 0 | 0 | 10 | 100% |
-| [`indigo.kThermostatAction`](#indigokthermostataction) | 0 | 0 | 0 | 0 | 15 | 100% |
-| [`indigo.kUniversalAction`](#indigokuniversalaction) | 0 | 0 | 0 | 0 | 4 | 100% |
-| [`indigo.kInsteonCmd`](#indigokinsteoncmd) | 0 | 0 | 0 | 0 | 14 | 100% |
-| [`indigo.kX10Cmd`](#indigokx10cmd) | 0 | 0 | 0 | 0 | 13 | 100% |
-| [`indigo.kX10AvButton`](#indigokx10avbutton) | 0 | 0 | 0 | 0 | 25 | 100% |
-| [`indigo.kEmailFilter`](#indigokemailfilter) | 0 | 0 | 0 | 0 | 2 | 100% |
-| [`indigo.kElemTypeId`](#indigokelemtypeid) | 0 | 0 | 0 | 0 | 7 | 100% |
-| [`indigo.kSubAtomicTypeId`](#indigoksubatomictypeid) | 0 | 0 | 0 | 0 | 6 | 100% |
-| [`indigo.kProgressDescType`](#indigokprogressdesctype) | 0 | 0 | 0 | 0 | 11 | 100% |
-| [`indigo.kDeprecatedTypeId`](#indigokdeprecatedtypeid) | 0 | 0 | 0 | 0 | 2 | 100% |
-| [`indigo.RelayDeviceSubTypes`](#indigorelaydevicesubtypes) | 9 | 0 | 0 | 0 | 0 | 0% |
-| [`indigo.DimmerDeviceSubTypes`](#indigodimmerdevicesubtypes) | 10 | 0 | 0 | 0 | 0 | 0% |
-| [`indigo.SensorDeviceSubTypes`](#indigosensordevicesubtypes) | 19 | 0 | 0 | 0 | 0 | 0% |
-| [`indigo.DeviceSubTypes`](#indigodevicesubtypes) | 14 | 0 | 0 | 0 | 0 | 0% |
-| [`indigo.Dict`](#indigodict) | 0 | 0 | 0 | 0 | 2 | 100% |
-| [`indigo.List`](#indigolist) | 0 | 0 | 0 | 0 | 1 | 100% |
-| [`indigo.BaseElem`](#indigobaseelem) | 0 | 0 | 0 | 0 | 8 | 100% |
-| [`indigo.Folder`](#indigofolder) | 0 | 0 | 0 | 0 | 3 | 100% |
-| [`indigo.FolderCmds`](#indigofoldercmds) | 0 | 0 | 0 | 0 | 17 | 100% |
-| [`indigo._ElemCollection`](#indigo_elemcollection) | 0 | 14 | 0 | 0 | 1 | 7% |
-| [`indigo.DeviceList`](#indigodevicelist) | 0 | 5 | 0 | 0 | 0 | 0% |
-| [`indigo.VariableList`](#indigovariablelist) | 5 | 0 | 0 | 0 | 0 | 0% |
-| [`indigo.TriggerList`](#indigotriggerlist) | 5 | 0 | 0 | 0 | 0 | 0% |
-| [`indigo.ScheduleList`](#indigoschedulelist) | 5 | 0 | 0 | 0 | 0 | 0% |
-| [`indigo.ActionGroupList`](#indigoactiongrouplist) | 5 | 0 | 0 | 0 | 0 | 0% |
-| [`indigo.ControlPageList`](#indigocontrolpagelist) | 5 | 0 | 0 | 0 | 0 | 0% |
-| [`indigo.Device`](#indigodevice) | 0 | 40 | 0 | 0 | 0 | 0% |
-| [`indigo.RelayDevice`](#indigorelaydevice) | 0 | 3 | 0 | 0 | 0 | 0% |
-| [`indigo.DimmerDevice`](#indigodimmerdevice) | 0 | 16 | 0 | 0 | 0 | 0% |
-| [`indigo.SensorDevice`](#indigosensordevice) | 0 | 5 | 0 | 0 | 0 | 0% |
-| [`indigo.SpeedControlDevice`](#indigospeedcontroldevice) | 0 | 4 | 0 | 0 | 0 | 0% |
-| [`indigo.ThermostatDevice`](#indigothermostatdevice) | 0 | 30 | 0 | 0 | 0 | 0% |
-| [`indigo.SprinklerDevice`](#indigosprinklerdevice) | 0 | 8 | 0 | 0 | 0 | 0% |
-| [`indigo.MultiIODevice`](#indigomultiiodevice) | 0 | 8 | 0 | 0 | 0 | 0% |
-| [`indigo.DeviceCmds`](#indigodevicecmds) | 0 | 24 | 2 | 2 | 1 | 3% |
-| [`indigo.RelayDeviceCmds`](#indigorelaydevicecmds) | 0 | 3 | 0 | 0 | 0 | 0% |
-| [`indigo.DimmerDeviceCmds`](#indigodimmerdevicecmds) | 0 | 4 | 0 | 0 | 0 | 0% |
-| [`indigo.SensorDeviceCmds`](#indigosensordevicecmds) | 0 | 1 | 0 | 0 | 0 | 0% |
-| [`indigo.SpeedControlDeviceCmds`](#indigospeedcontroldevicecmds) | 0 | 4 | 0 | 0 | 0 | 0% |
-| [`indigo.ThermostatDeviceCmds`](#indigothermostatdevicecmds) | 0 | 8 | 0 | 0 | 0 | 0% |
-| [`indigo.SprinklerDeviceCmds`](#indigosprinklerdevicecmds) | 0 | 8 | 0 | 0 | 0 | 0% |
-| [`indigo.MultiIODeviceCmds`](#indigomultiiodevicecmds) | 0 | 1 | 0 | 0 | 0 | 0% |
-| [`indigo.Variable`](#indigovariable) | 9 | 0 | 0 | 0 | 0 | 0% |
-| [`indigo.VariableCmds`](#indigovariablecmds) | 7 | 0 | 0 | 0 | 0 | 0% |
-| [`indigo.Event`](#indigoevent) | 6 | 0 | 0 | 0 | 0 | 0% |
-| [`indigo.Trigger`](#indigotrigger) | 4 | 0 | 0 | 0 | 0 | 0% |
-| [`indigo.PluginEventTrigger`](#indigoplugineventtrigger) | 2 | 0 | 0 | 0 | 0 | 0% |
-| [`indigo.DeviceStateChangeTrigger`](#indigodevicestatechangetrigger) | 5 | 0 | 0 | 0 | 0 | 0% |
-| [`indigo.VarValueChangeTrigger`](#indigovarvaluechangetrigger) | 3 | 0 | 0 | 0 | 0 | 0% |
-| [`indigo.EventTriggerCmds`](#indigoeventtriggercmds) | 8 | 0 | 0 | 0 | 0 | 0% |
-| [`indigo.TriggerDevStateChangeCmds`](#indigotriggerdevstatechangecmds) | 1 | 0 | 0 | 0 | 0 | 0% |
-| [`indigo.TriggerVarValChangeCmds`](#indigotriggervarvalchangecmds) | 1 | 0 | 0 | 0 | 0 | 0% |
-| [`indigo.TriggerPluginEventCmds`](#indigotriggerplugineventcmds) | 1 | 0 | 0 | 0 | 0 | 0% |
-| [`indigo.Schedule`](#indigoschedule) | 14 | 0 | 0 | 0 | 0 | 0% |
-| [`indigo.EventScheduleCmds`](#indigoeventschedulecmds) | 9 | 0 | 0 | 0 | 0 | 0% |
-| [`indigo.ActionGroup`](#indigoactiongroup) | 6 | 0 | 0 | 0 | 0 | 0% |
-| [`indigo.ActionGroupCmds`](#indigoactiongroupcmds) | 7 | 0 | 0 | 0 | 0 | 0% |
-| [`indigo.ControlPage`](#indigocontrolpage) | 11 | 0 | 0 | 0 | 0 | 0% |
-| [`indigo.ControlPageCmds`](#indigocontrolpagecmds) | 6 | 0 | 0 | 0 | 0 | 0% |
-| [`indigo.BaseAction`](#indigobaseaction) | 5 | 0 | 0 | 0 | 0 | 0% |
-| [`indigo.PluginAction`](#indigopluginaction) | 4 | 0 | 0 | 0 | 0 | 0% |
-| [`indigo.UniversalAction`](#indigouniversalaction) | 0 | 0 | 0 | 0 | 0 | 100% |
-| [`indigo.DeviceAction`](#indigodeviceaction) | 0 | 0 | 0 | 0 | 0 | 100% |
-| [`indigo.ThermostatAction`](#indigothermostataction) | 0 | 0 | 0 | 0 | 0 | 100% |
-| [`indigo.SensorAction`](#indigosensoraction) | 0 | 0 | 0 | 0 | 0 | 100% |
-| [`indigo.SprinklerAction`](#indigosprinkleraction) | 0 | 0 | 0 | 0 | 0 | 100% |
-| [`indigo.SpeedControlAction`](#indigospeedcontrolaction) | 0 | 0 | 0 | 0 | 0 | 100% |
-| [`indigo.InsteonCmd`](#indigoinsteoncmd) | 8 | 0 | 0 | 0 | 0 | 0% |
-| [`indigo.InsteonCmdInterface`](#indigoinsteoncmdinterface) | 13 | 0 | 0 | 0 | 0 | 0% |
-| [`indigo.X10Cmd`](#indigox10cmd) | 10 | 0 | 0 | 0 | 0 | 0% |
-| [`indigo.X10CmdInterface`](#indigox10cmdinterface) | 13 | 0 | 0 | 0 | 0 | 0% |
-| [`indigo.ZWaveInterface`](#indigozwaveinterface) | 10 | 0 | 0 | 0 | 0 | 0% |
-| [`indigo.PluginInfo`](#indigoplugininfo) | 22 | 0 | 0 | 0 | 0 | 0% |
-| [`indigo.CallbackCompleteHandler`](#indigocallbackcompletehandler) | 4 | 0 | 0 | 0 | 0 | 0% |
-| [`indigo.ServerInfo`](#indigoserverinfo) | 0 | 16 | 13 | 1 | 1 | 3% |
-| [`indigo.HostInfo`](#indigohostinfo) | 4 | 0 | 0 | 0 | 0 | 0% |
-| [`indigo.IndigoLogger`](#indigoindigologger) | 0 | 0 | 0 | 0 | 1 | 100% |
-| [`indigo.PluginBase`](#indigopluginbase) | 65 | 1 | 0 | 0 | 10 | 13% |
-| [`indigo.PluginBase.InterfaceError`](#indigopluginbaseinterfaceerror) | 0 | 0 | 0 | 0 | 0 | 100% |
-| [`indigo.PluginBase.PluginDisabled`](#indigopluginbaseplugindisabled) | 0 | 0 | 0 | 0 | 0 | 100% |
-| [`indigo.PluginBase.PluginNotInstalled`](#indigopluginbasepluginnotinstalled) | 0 | 0 | 0 | 0 | 0 | 100% |
-| [`indigo.PluginBase.InvalidAction`](#indigopluginbaseinvalidaction) | 0 | 0 | 0 | 0 | 0 | 100% |
-| [`indigo.PluginBase.InvalidParameter`](#indigopluginbaseinvalidparameter) | 0 | 0 | 0 | 0 | 0 | 100% |
-| [`indigo.PluginBase.StopThread`](#indigopluginbasestopthread) | 0 | 0 | 0 | 0 | 0 | 100% |
-| [`indigo.utils.JSONDateEncoder`](#indigoutilsjsondateencoder) | 1 | 0 | 0 | 0 | 0 | 0% |
-| [`indigo.utils.ValidationError`](#indigoutilsvalidationerror) | 8 | 0 | 0 | 0 | 0 | 0% |
-| [`indigo.utils.Size`](#indigoutilssize) | 3 | 0 | 0 | 0 | 0 | 0% |
-| [`indigo.utils.Point`](#indigoutilspoint) | 3 | 0 | 0 | 0 | 0 | 0% |
-| [`indigo.utils.RGBColor`](#indigoutilsrgbcolor) | 5 | 0 | 0 | 0 | 0 | 0% |
-| [`indigo.utils.ControlPageBaseEnum`](#indigoutilscontrolpagebaseenum) | 1 | 0 | 0 | 0 | 0 | 0% |
-| [`indigo.utils.CaptionPlacementEnum`](#indigoutilscaptionplacementenum) | 5 | 0 | 0 | 0 | 0 | 0% |
-| [`indigo.utils.PageElementTypeEnum`](#indigoutilspageelementtypeenum) | 11 | 0 | 0 | 0 | 0 | 0% |
-| [`indigo.utils.TextAlignmentTypeEnum`](#indigoutilstextalignmenttypeenum) | 3 | 0 | 0 | 0 | 0 | 0% |
-| [`indigo.utils.FontTypeEnum`](#indigoutilsfonttypeenum) | 16 | 0 | 0 | 0 | 0 | 0% |
-| [`indigo.utils.ClientActionTypeEnum`](#indigoutilsclientactiontypeenum) | 7 | 0 | 0 | 0 | 0 | 0% |
-| [`indigo.utils.ServerActionClassEnum`](#indigoutilsserveractionclassenum) | 20 | 0 | 0 | 0 | 0 | 0% |
-| [`indigo.utils.PageElement`](#indigoutilspageelement) | 35 | 0 | 0 | 0 | 0 | 0% |
-| [`indigo.utils.DetailControlPage`](#indigoutilsdetailcontrolpage) | 16 | 0 | 0 | 0 | 0 | 0% |
+|---|---:|---:|---:|---:|---:|---|
+| **Total** | 583 | 203 | 15 | 3 | 401 | 🟡 ███░░░░░░░ 33% |
+| [`indigo`](#indigo) | 82 | 0 | 0 | 0 | 52 | 🟡 ███░░░░░░░ 38% |
+| [`indigo.utils`](#indigoutils) | 32 | 0 | 0 | 0 | 0 | 🔴 ░░░░░░░░░░ 0% |
+| [`indigo.kProtocol`](#indigokprotocol) | 0 | 0 | 0 | 0 | 4 | ⭐ ██████████ 100% |
+| [`indigo.kAllDeviceSel`](#indigokalldevicesel) | 0 | 0 | 0 | 0 | 20 | ⭐ ██████████ 100% |
+| [`indigo.kStateImageSel`](#indigokstateimagesel) | 0 | 0 | 0 | 0 | 72 | ⭐ ██████████ 100% |
+| [`indigo.kHvacMode`](#indigokhvacmode) | 0 | 0 | 0 | 0 | 7 | ⭐ ██████████ 100% |
+| [`indigo.kFanMode`](#indigokfanmode) | 0 | 0 | 0 | 0 | 2 | ⭐ ██████████ 100% |
+| [`indigo.kDateType`](#indigokdatetype) | 0 | 0 | 0 | 0 | 5 | ⭐ ██████████ 100% |
+| [`indigo.kTimeType`](#indigoktimetype) | 0 | 0 | 0 | 0 | 4 | ⭐ ██████████ 100% |
+| [`indigo.kDeviceSourceType`](#indigokdevicesourcetype) | 0 | 0 | 0 | 0 | 4 | ⭐ ██████████ 100% |
+| [`indigo.kInterface`](#indigokinterface) | 0 | 0 | 0 | 0 | 4 | ⭐ ██████████ 100% |
+| [`indigo.kTriggerKeyType`](#indigoktriggerkeytype) | 0 | 0 | 0 | 0 | 11 | ⭐ ██████████ 100% |
+| [`indigo.kStateChange`](#indigokstatechange) | 0 | 0 | 0 | 0 | 7 | ⭐ ██████████ 100% |
+| [`indigo.kVarChange`](#indigokvarchange) | 0 | 0 | 0 | 0 | 7 | ⭐ ██████████ 100% |
+| [`indigo.kLicenseStatus`](#indigoklicensestatus) | 0 | 0 | 0 | 0 | 4 | ⭐ ██████████ 100% |
+| [`indigo.kAcctCommResult`](#indigokacctcommresult) | 0 | 0 | 0 | 0 | 7 | ⭐ ██████████ 100% |
+| [`indigo.kDeviceAction`](#indigokdeviceaction) | 0 | 0 | 0 | 0 | 15 | ⭐ ██████████ 100% |
+| [`indigo.kDimmerRelayAction`](#indigokdimmerrelayaction) | 0 | 0 | 0 | 0 | 10 | ⭐ ██████████ 100% |
+| [`indigo.kSensorAction`](#indigoksensoraction) | 0 | 0 | 0 | 0 | 4 | ⭐ ██████████ 100% |
+| [`indigo.kSpeedControlAction`](#indigokspeedcontrolaction) | 0 | 0 | 0 | 0 | 8 | ⭐ ██████████ 100% |
+| [`indigo.kSprinklerAction`](#indigoksprinkleraction) | 0 | 0 | 0 | 0 | 10 | ⭐ ██████████ 100% |
+| [`indigo.kThermostatAction`](#indigokthermostataction) | 0 | 0 | 0 | 0 | 15 | ⭐ ██████████ 100% |
+| [`indigo.kUniversalAction`](#indigokuniversalaction) | 0 | 0 | 0 | 0 | 4 | ⭐ ██████████ 100% |
+| [`indigo.kInsteonCmd`](#indigokinsteoncmd) | 0 | 0 | 0 | 0 | 14 | ⭐ ██████████ 100% |
+| [`indigo.kX10Cmd`](#indigokx10cmd) | 0 | 0 | 0 | 0 | 13 | ⭐ ██████████ 100% |
+| [`indigo.kX10AvButton`](#indigokx10avbutton) | 0 | 0 | 0 | 0 | 25 | ⭐ ██████████ 100% |
+| [`indigo.kEmailFilter`](#indigokemailfilter) | 0 | 0 | 0 | 0 | 2 | ⭐ ██████████ 100% |
+| [`indigo.kElemTypeId`](#indigokelemtypeid) | 0 | 0 | 0 | 0 | 7 | ⭐ ██████████ 100% |
+| [`indigo.kSubAtomicTypeId`](#indigoksubatomictypeid) | 0 | 0 | 0 | 0 | 6 | ⭐ ██████████ 100% |
+| [`indigo.kProgressDescType`](#indigokprogressdesctype) | 0 | 0 | 0 | 0 | 11 | ⭐ ██████████ 100% |
+| [`indigo.kDeprecatedTypeId`](#indigokdeprecatedtypeid) | 0 | 0 | 0 | 0 | 2 | ⭐ ██████████ 100% |
+| [`indigo.RelayDeviceSubTypes`](#indigorelaydevicesubtypes) | 9 | 0 | 0 | 0 | 0 | 🔴 ░░░░░░░░░░ 0% |
+| [`indigo.DimmerDeviceSubTypes`](#indigodimmerdevicesubtypes) | 10 | 0 | 0 | 0 | 0 | 🔴 ░░░░░░░░░░ 0% |
+| [`indigo.SensorDeviceSubTypes`](#indigosensordevicesubtypes) | 19 | 0 | 0 | 0 | 0 | 🔴 ░░░░░░░░░░ 0% |
+| [`indigo.DeviceSubTypes`](#indigodevicesubtypes) | 14 | 0 | 0 | 0 | 0 | 🔴 ░░░░░░░░░░ 0% |
+| [`indigo.Dict`](#indigodict) | 0 | 0 | 0 | 0 | 2 | ⭐ ██████████ 100% |
+| [`indigo.List`](#indigolist) | 0 | 0 | 0 | 0 | 1 | ⭐ ██████████ 100% |
+| [`indigo.BaseElem`](#indigobaseelem) | 0 | 0 | 0 | 0 | 8 | ⭐ ██████████ 100% |
+| [`indigo.Folder`](#indigofolder) | 0 | 0 | 0 | 0 | 3 | ⭐ ██████████ 100% |
+| [`indigo.FolderCmds`](#indigofoldercmds) | 0 | 0 | 0 | 0 | 17 | ⭐ ██████████ 100% |
+| [`indigo._ElemCollection`](#indigo_elemcollection) | 0 | 14 | 0 | 0 | 1 | 🔴 ░░░░░░░░░░ 6% |
+| [`indigo.DeviceList`](#indigodevicelist) | 0 | 5 | 0 | 0 | 0 | 🔴 ░░░░░░░░░░ 0% |
+| [`indigo.VariableList`](#indigovariablelist) | 5 | 0 | 0 | 0 | 0 | 🔴 ░░░░░░░░░░ 0% |
+| [`indigo.TriggerList`](#indigotriggerlist) | 5 | 0 | 0 | 0 | 0 | 🔴 ░░░░░░░░░░ 0% |
+| [`indigo.ScheduleList`](#indigoschedulelist) | 5 | 0 | 0 | 0 | 0 | 🔴 ░░░░░░░░░░ 0% |
+| [`indigo.ActionGroupList`](#indigoactiongrouplist) | 5 | 0 | 0 | 0 | 0 | 🔴 ░░░░░░░░░░ 0% |
+| [`indigo.ControlPageList`](#indigocontrolpagelist) | 5 | 0 | 0 | 0 | 0 | 🔴 ░░░░░░░░░░ 0% |
+| [`indigo.Device`](#indigodevice) | 0 | 40 | 0 | 0 | 0 | 🔴 ░░░░░░░░░░ 0% |
+| [`indigo.RelayDevice`](#indigorelaydevice) | 0 | 3 | 0 | 0 | 0 | 🔴 ░░░░░░░░░░ 0% |
+| [`indigo.DimmerDevice`](#indigodimmerdevice) | 0 | 16 | 0 | 0 | 0 | 🔴 ░░░░░░░░░░ 0% |
+| [`indigo.SensorDevice`](#indigosensordevice) | 0 | 5 | 0 | 0 | 0 | 🔴 ░░░░░░░░░░ 0% |
+| [`indigo.SpeedControlDevice`](#indigospeedcontroldevice) | 0 | 4 | 0 | 0 | 0 | 🔴 ░░░░░░░░░░ 0% |
+| [`indigo.ThermostatDevice`](#indigothermostatdevice) | 0 | 30 | 0 | 0 | 0 | 🔴 ░░░░░░░░░░ 0% |
+| [`indigo.SprinklerDevice`](#indigosprinklerdevice) | 0 | 8 | 0 | 0 | 0 | 🔴 ░░░░░░░░░░ 0% |
+| [`indigo.MultiIODevice`](#indigomultiiodevice) | 0 | 8 | 0 | 0 | 0 | 🔴 ░░░░░░░░░░ 0% |
+| [`indigo.DeviceCmds`](#indigodevicecmds) | 0 | 24 | 2 | 2 | 1 | 🔴 ░░░░░░░░░░ 3% |
+| [`indigo.RelayDeviceCmds`](#indigorelaydevicecmds) | 0 | 3 | 0 | 0 | 0 | 🔴 ░░░░░░░░░░ 0% |
+| [`indigo.DimmerDeviceCmds`](#indigodimmerdevicecmds) | 0 | 4 | 0 | 0 | 0 | 🔴 ░░░░░░░░░░ 0% |
+| [`indigo.SensorDeviceCmds`](#indigosensordevicecmds) | 0 | 1 | 0 | 0 | 0 | 🔴 ░░░░░░░░░░ 0% |
+| [`indigo.SpeedControlDeviceCmds`](#indigospeedcontroldevicecmds) | 0 | 4 | 0 | 0 | 0 | 🔴 ░░░░░░░░░░ 0% |
+| [`indigo.ThermostatDeviceCmds`](#indigothermostatdevicecmds) | 0 | 8 | 0 | 0 | 0 | 🔴 ░░░░░░░░░░ 0% |
+| [`indigo.SprinklerDeviceCmds`](#indigosprinklerdevicecmds) | 0 | 8 | 0 | 0 | 0 | 🔴 ░░░░░░░░░░ 0% |
+| [`indigo.MultiIODeviceCmds`](#indigomultiiodevicecmds) | 0 | 1 | 0 | 0 | 0 | 🔴 ░░░░░░░░░░ 0% |
+| [`indigo.Variable`](#indigovariable) | 9 | 0 | 0 | 0 | 0 | 🔴 ░░░░░░░░░░ 0% |
+| [`indigo.VariableCmds`](#indigovariablecmds) | 7 | 0 | 0 | 0 | 0 | 🔴 ░░░░░░░░░░ 0% |
+| [`indigo.Event`](#indigoevent) | 6 | 0 | 0 | 0 | 0 | 🔴 ░░░░░░░░░░ 0% |
+| [`indigo.Trigger`](#indigotrigger) | 4 | 0 | 0 | 0 | 0 | 🔴 ░░░░░░░░░░ 0% |
+| [`indigo.PluginEventTrigger`](#indigoplugineventtrigger) | 2 | 0 | 0 | 0 | 0 | 🔴 ░░░░░░░░░░ 0% |
+| [`indigo.DeviceStateChangeTrigger`](#indigodevicestatechangetrigger) | 5 | 0 | 0 | 0 | 0 | 🔴 ░░░░░░░░░░ 0% |
+| [`indigo.VarValueChangeTrigger`](#indigovarvaluechangetrigger) | 3 | 0 | 0 | 0 | 0 | 🔴 ░░░░░░░░░░ 0% |
+| [`indigo.EventTriggerCmds`](#indigoeventtriggercmds) | 8 | 0 | 0 | 0 | 0 | 🔴 ░░░░░░░░░░ 0% |
+| [`indigo.TriggerDevStateChangeCmds`](#indigotriggerdevstatechangecmds) | 1 | 0 | 0 | 0 | 0 | 🔴 ░░░░░░░░░░ 0% |
+| [`indigo.TriggerVarValChangeCmds`](#indigotriggervarvalchangecmds) | 1 | 0 | 0 | 0 | 0 | 🔴 ░░░░░░░░░░ 0% |
+| [`indigo.TriggerPluginEventCmds`](#indigotriggerplugineventcmds) | 1 | 0 | 0 | 0 | 0 | 🔴 ░░░░░░░░░░ 0% |
+| [`indigo.Schedule`](#indigoschedule) | 14 | 0 | 0 | 0 | 0 | 🔴 ░░░░░░░░░░ 0% |
+| [`indigo.EventScheduleCmds`](#indigoeventschedulecmds) | 9 | 0 | 0 | 0 | 0 | 🔴 ░░░░░░░░░░ 0% |
+| [`indigo.ActionGroup`](#indigoactiongroup) | 6 | 0 | 0 | 0 | 0 | 🔴 ░░░░░░░░░░ 0% |
+| [`indigo.ActionGroupCmds`](#indigoactiongroupcmds) | 7 | 0 | 0 | 0 | 0 | 🔴 ░░░░░░░░░░ 0% |
+| [`indigo.ControlPage`](#indigocontrolpage) | 11 | 0 | 0 | 0 | 0 | 🔴 ░░░░░░░░░░ 0% |
+| [`indigo.ControlPageCmds`](#indigocontrolpagecmds) | 6 | 0 | 0 | 0 | 0 | 🔴 ░░░░░░░░░░ 0% |
+| [`indigo.BaseAction`](#indigobaseaction) | 5 | 0 | 0 | 0 | 0 | 🔴 ░░░░░░░░░░ 0% |
+| [`indigo.PluginAction`](#indigopluginaction) | 4 | 0 | 0 | 0 | 0 | 🔴 ░░░░░░░░░░ 0% |
+| [`indigo.UniversalAction`](#indigouniversalaction) | 0 | 0 | 0 | 0 | 0 | ⭐ ██████████ 100% |
+| [`indigo.DeviceAction`](#indigodeviceaction) | 0 | 0 | 0 | 0 | 0 | ⭐ ██████████ 100% |
+| [`indigo.ThermostatAction`](#indigothermostataction) | 0 | 0 | 0 | 0 | 0 | ⭐ ██████████ 100% |
+| [`indigo.SensorAction`](#indigosensoraction) | 0 | 0 | 0 | 0 | 0 | ⭐ ██████████ 100% |
+| [`indigo.SprinklerAction`](#indigosprinkleraction) | 0 | 0 | 0 | 0 | 0 | ⭐ ██████████ 100% |
+| [`indigo.SpeedControlAction`](#indigospeedcontrolaction) | 0 | 0 | 0 | 0 | 0 | ⭐ ██████████ 100% |
+| [`indigo.InsteonCmd`](#indigoinsteoncmd) | 8 | 0 | 0 | 0 | 0 | 🔴 ░░░░░░░░░░ 0% |
+| [`indigo.InsteonCmdInterface`](#indigoinsteoncmdinterface) | 13 | 0 | 0 | 0 | 0 | 🔴 ░░░░░░░░░░ 0% |
+| [`indigo.X10Cmd`](#indigox10cmd) | 10 | 0 | 0 | 0 | 0 | 🔴 ░░░░░░░░░░ 0% |
+| [`indigo.X10CmdInterface`](#indigox10cmdinterface) | 13 | 0 | 0 | 0 | 0 | 🔴 ░░░░░░░░░░ 0% |
+| [`indigo.ZWaveInterface`](#indigozwaveinterface) | 10 | 0 | 0 | 0 | 0 | 🔴 ░░░░░░░░░░ 0% |
+| [`indigo.PluginInfo`](#indigoplugininfo) | 22 | 0 | 0 | 0 | 0 | 🔴 ░░░░░░░░░░ 0% |
+| [`indigo.CallbackCompleteHandler`](#indigocallbackcompletehandler) | 4 | 0 | 0 | 0 | 0 | 🔴 ░░░░░░░░░░ 0% |
+| [`indigo.ServerInfo`](#indigoserverinfo) | 0 | 16 | 13 | 1 | 1 | 🔴 ░░░░░░░░░░ 3% |
+| [`indigo.HostInfo`](#indigohostinfo) | 4 | 0 | 0 | 0 | 0 | 🔴 ░░░░░░░░░░ 0% |
+| [`indigo.IndigoLogger`](#indigoindigologger) | 0 | 0 | 0 | 0 | 1 | ⭐ ██████████ 100% |
+| [`indigo.PluginBase`](#indigopluginbase) | 65 | 1 | 0 | 0 | 10 | 🔴 █░░░░░░░░░ 13% |
+| [`indigo.PluginBase.InterfaceError`](#indigopluginbaseinterfaceerror) | 0 | 0 | 0 | 0 | 0 | ⭐ ██████████ 100% |
+| [`indigo.PluginBase.PluginDisabled`](#indigopluginbaseplugindisabled) | 0 | 0 | 0 | 0 | 0 | ⭐ ██████████ 100% |
+| [`indigo.PluginBase.PluginNotInstalled`](#indigopluginbasepluginnotinstalled) | 0 | 0 | 0 | 0 | 0 | ⭐ ██████████ 100% |
+| [`indigo.PluginBase.InvalidAction`](#indigopluginbaseinvalidaction) | 0 | 0 | 0 | 0 | 0 | ⭐ ██████████ 100% |
+| [`indigo.PluginBase.InvalidParameter`](#indigopluginbaseinvalidparameter) | 0 | 0 | 0 | 0 | 0 | ⭐ ██████████ 100% |
+| [`indigo.PluginBase.StopThread`](#indigopluginbasestopthread) | 0 | 0 | 0 | 0 | 0 | ⭐ ██████████ 100% |
+| [`indigo.utils.JSONDateEncoder`](#indigoutilsjsondateencoder) | 1 | 0 | 0 | 0 | 0 | 🔴 ░░░░░░░░░░ 0% |
+| [`indigo.utils.ValidationError`](#indigoutilsvalidationerror) | 8 | 0 | 0 | 0 | 0 | 🔴 ░░░░░░░░░░ 0% |
+| [`indigo.utils.Size`](#indigoutilssize) | 3 | 0 | 0 | 0 | 0 | 🔴 ░░░░░░░░░░ 0% |
+| [`indigo.utils.Point`](#indigoutilspoint) | 3 | 0 | 0 | 0 | 0 | 🔴 ░░░░░░░░░░ 0% |
+| [`indigo.utils.RGBColor`](#indigoutilsrgbcolor) | 5 | 0 | 0 | 0 | 0 | 🔴 ░░░░░░░░░░ 0% |
+| [`indigo.utils.ControlPageBaseEnum`](#indigoutilscontrolpagebaseenum) | 1 | 0 | 0 | 0 | 0 | 🔴 ░░░░░░░░░░ 0% |
+| [`indigo.utils.CaptionPlacementEnum`](#indigoutilscaptionplacementenum) | 5 | 0 | 0 | 0 | 0 | 🔴 ░░░░░░░░░░ 0% |
+| [`indigo.utils.PageElementTypeEnum`](#indigoutilspageelementtypeenum) | 11 | 0 | 0 | 0 | 0 | 🔴 ░░░░░░░░░░ 0% |
+| [`indigo.utils.TextAlignmentTypeEnum`](#indigoutilstextalignmenttypeenum) | 3 | 0 | 0 | 0 | 0 | 🔴 ░░░░░░░░░░ 0% |
+| [`indigo.utils.FontTypeEnum`](#indigoutilsfonttypeenum) | 16 | 0 | 0 | 0 | 0 | 🔴 ░░░░░░░░░░ 0% |
+| [`indigo.utils.ClientActionTypeEnum`](#indigoutilsclientactiontypeenum) | 7 | 0 | 0 | 0 | 0 | 🔴 ░░░░░░░░░░ 0% |
+| [`indigo.utils.ServerActionClassEnum`](#indigoutilsserveractionclassenum) | 20 | 0 | 0 | 0 | 0 | 🔴 ░░░░░░░░░░ 0% |
+| [`indigo.utils.PageElement`](#indigoutilspageelement) | 35 | 0 | 0 | 0 | 0 | 🔴 ░░░░░░░░░░ 0% |
+| [`indigo.utils.DetailControlPage`](#indigoutilsdetailcontrolpage) | 16 | 0 | 0 | 0 | 0 | 🔴 ░░░░░░░░░░ 0% |
 
 ## `indigo`
+
+Coverage: 🟡 ███░░░░░░░ 38% (52 of 134 members implemented).
 
 | Member | Kind | Status |
 |---|---|---|
@@ -278,6 +285,8 @@ Coverage is the share of members that are implemented.
 
 ## `indigo.utils`
 
+Coverage: 🔴 ░░░░░░░░░░ 0% (0 of 32 members implemented).
+
 Not in the mock.
 
 | Member | Kind | Status |
@@ -317,6 +326,8 @@ Not in the mock.
 
 ## `indigo.kProtocol`
 
+Coverage: ⭐ ██████████ 100% (4 of 4 members implemented).
+
 Mocked by `pytest_indigo.indigo.enums.kProtocol`, found through `indigo.kProtocol`.
 
 | Member | Kind | Status |
@@ -327,6 +338,8 @@ Mocked by `pytest_indigo.indigo.enums.kProtocol`, found through `indigo.kProtoco
 | `Plugin` | attribute | Implemented |
 
 ## `indigo.kAllDeviceSel`
+
+Coverage: ⭐ ██████████ 100% (20 of 20 members implemented).
 
 Mocked by `pytest_indigo.indigo.enums.kAllDeviceSel`, found through `indigo.kAllDeviceSel`.
 
@@ -354,6 +367,8 @@ Mocked by `pytest_indigo.indigo.enums.kAllDeviceSel`, found through `indigo.kAll
 | `HouseCodeP` | attribute | Implemented |
 
 ## `indigo.kStateImageSel`
+
+Coverage: ⭐ ██████████ 100% (72 of 72 members implemented).
 
 Mocked by `pytest_indigo.indigo.enums.kStateImageSel`, found through `indigo.kStateImageSel`.
 
@@ -434,6 +449,8 @@ Mocked by `pytest_indigo.indigo.enums.kStateImageSel`, found through `indigo.kSt
 
 ## `indigo.kHvacMode`
 
+Coverage: ⭐ ██████████ 100% (7 of 7 members implemented).
+
 Mocked by `pytest_indigo.indigo.enums.kHvacMode`, found through `indigo.kHvacMode`.
 
 | Member | Kind | Status |
@@ -448,6 +465,8 @@ Mocked by `pytest_indigo.indigo.enums.kHvacMode`, found through `indigo.kHvacMod
 
 ## `indigo.kFanMode`
 
+Coverage: ⭐ ██████████ 100% (2 of 2 members implemented).
+
 Mocked by `pytest_indigo.indigo.enums.kFanMode`, found through `indigo.kFanMode`.
 
 | Member | Kind | Status |
@@ -456,6 +475,8 @@ Mocked by `pytest_indigo.indigo.enums.kFanMode`, found through `indigo.kFanMode`
 | `AlwaysOn` | attribute | Implemented |
 
 ## `indigo.kDateType`
+
+Coverage: ⭐ ██████████ 100% (5 of 5 members implemented).
 
 Mocked by `pytest_indigo.indigo.enums.kDateType`, found through `indigo.kDateType`.
 
@@ -469,6 +490,8 @@ Mocked by `pytest_indigo.indigo.enums.kDateType`, found through `indigo.kDateTyp
 
 ## `indigo.kTimeType`
 
+Coverage: ⭐ ██████████ 100% (4 of 4 members implemented).
+
 Mocked by `pytest_indigo.indigo.enums.kTimeType`, found through `indigo.kTimeType`.
 
 | Member | Kind | Status |
@@ -479,6 +502,8 @@ Mocked by `pytest_indigo.indigo.enums.kTimeType`, found through `indigo.kTimeTyp
 | `Sunset` | attribute | Implemented |
 
 ## `indigo.kDeviceSourceType`
+
+Coverage: ⭐ ██████████ 100% (4 of 4 members implemented).
 
 Mocked by `pytest_indigo.indigo.enums.kDeviceSourceType`, found through `indigo.kDeviceSourceType`.
 
@@ -491,6 +516,8 @@ Mocked by `pytest_indigo.indigo.enums.kDeviceSourceType`, found through `indigo.
 
 ## `indigo.kInterface`
 
+Coverage: ⭐ ██████████ 100% (4 of 4 members implemented).
+
 Mocked by `pytest_indigo.indigo.enums.kInterface`, found through `indigo.kInterface`.
 
 | Member | Kind | Status |
@@ -501,6 +528,8 @@ Mocked by `pytest_indigo.indigo.enums.kInterface`, found through `indigo.kInterf
 | `Plugin` | attribute | Implemented |
 
 ## `indigo.kTriggerKeyType`
+
+Coverage: ⭐ ██████████ 100% (11 of 11 members implemented).
 
 Mocked by `pytest_indigo.indigo.enums.kTriggerKeyType`, found through `indigo.kTriggerKeyType`.
 
@@ -520,6 +549,8 @@ Mocked by `pytest_indigo.indigo.enums.kTriggerKeyType`, found through `indigo.kT
 
 ## `indigo.kStateChange`
 
+Coverage: ⭐ ██████████ 100% (7 of 7 members implemented).
+
 Mocked by `pytest_indigo.indigo.enums.kStateChange`, found through `indigo.kStateChange`.
 
 | Member | Kind | Status |
@@ -533,6 +564,8 @@ Mocked by `pytest_indigo.indigo.enums.kStateChange`, found through `indigo.kStat
 | `Changes` | attribute | Implemented |
 
 ## `indigo.kVarChange`
+
+Coverage: ⭐ ██████████ 100% (7 of 7 members implemented).
 
 Mocked by `pytest_indigo.indigo.enums.kVarChange`, found through `indigo.kVarChange`.
 
@@ -548,6 +581,8 @@ Mocked by `pytest_indigo.indigo.enums.kVarChange`, found through `indigo.kVarCha
 
 ## `indigo.kLicenseStatus`
 
+Coverage: ⭐ ██████████ 100% (4 of 4 members implemented).
+
 Mocked by `pytest_indigo.indigo.enums.kLicenseStatus`, found through `indigo.kLicenseStatus`.
 
 | Member | Kind | Status |
@@ -558,6 +593,8 @@ Mocked by `pytest_indigo.indigo.enums.kLicenseStatus`, found through `indigo.kLi
 | `ExpiredSubscription` | attribute | Implemented |
 
 ## `indigo.kAcctCommResult`
+
+Coverage: ⭐ ██████████ 100% (7 of 7 members implemented).
 
 Mocked by `pytest_indigo.indigo.enums.kAcctCommResult`, found through `indigo.kAcctCommResult`.
 
@@ -572,6 +609,8 @@ Mocked by `pytest_indigo.indigo.enums.kAcctCommResult`, found through `indigo.kA
 | `LoadFailed` | attribute | Implemented |
 
 ## `indigo.kDeviceAction`
+
+Coverage: ⭐ ██████████ 100% (15 of 15 members implemented).
 
 Mocked by `pytest_indigo.indigo.enums.kDeviceAction`, found through `indigo.kDeviceAction`.
 
@@ -595,6 +634,8 @@ Mocked by `pytest_indigo.indigo.enums.kDeviceAction`, found through `indigo.kDev
 
 ## `indigo.kDimmerRelayAction`
 
+Coverage: ⭐ ██████████ 100% (10 of 10 members implemented).
+
 Mocked by `pytest_indigo.indigo.enums.kDimmerRelayAction`, found through `indigo.kDimmerRelayAction`.
 
 | Member | Kind | Status |
@@ -612,6 +653,8 @@ Mocked by `pytest_indigo.indigo.enums.kDimmerRelayAction`, found through `indigo
 
 ## `indigo.kSensorAction`
 
+Coverage: ⭐ ██████████ 100% (4 of 4 members implemented).
+
 Mocked by `pytest_indigo.indigo.enums.kSensorAction`, found through `indigo.kSensorAction`.
 
 | Member | Kind | Status |
@@ -622,6 +665,8 @@ Mocked by `pytest_indigo.indigo.enums.kSensorAction`, found through `indigo.kSen
 | `RequestStatus` | attribute | Implemented |
 
 ## `indigo.kSpeedControlAction`
+
+Coverage: ⭐ ██████████ 100% (8 of 8 members implemented).
 
 Mocked by `pytest_indigo.indigo.enums.kSpeedControlAction`, found through `indigo.kSpeedControlAction`.
 
@@ -637,6 +682,8 @@ Mocked by `pytest_indigo.indigo.enums.kSpeedControlAction`, found through `indig
 | `RequestStatus` | attribute | Implemented |
 
 ## `indigo.kSprinklerAction`
+
+Coverage: ⭐ ██████████ 100% (10 of 10 members implemented).
 
 Mocked by `pytest_indigo.indigo.enums.kSprinklerAction`, found through `indigo.kSprinklerAction`.
 
@@ -654,6 +701,8 @@ Mocked by `pytest_indigo.indigo.enums.kSprinklerAction`, found through `indigo.k
 | `RequestStatusAll` | attribute | Implemented |
 
 ## `indigo.kThermostatAction`
+
+Coverage: ⭐ ██████████ 100% (15 of 15 members implemented).
 
 Mocked by `pytest_indigo.indigo.enums.kThermostatAction`, found through `indigo.kThermostatAction`.
 
@@ -677,6 +726,8 @@ Mocked by `pytest_indigo.indigo.enums.kThermostatAction`, found through `indigo.
 
 ## `indigo.kUniversalAction`
 
+Coverage: ⭐ ██████████ 100% (4 of 4 members implemented).
+
 Mocked by `pytest_indigo.indigo.enums.kUniversalAction`, found through `indigo.kUniversalAction`.
 
 | Member | Kind | Status |
@@ -687,6 +738,8 @@ Mocked by `pytest_indigo.indigo.enums.kUniversalAction`, found through `indigo.k
 | `EnergyReset` | attribute | Implemented |
 
 ## `indigo.kInsteonCmd`
+
+Coverage: ⭐ ██████████ 100% (14 of 14 members implemented).
 
 Mocked by `pytest_indigo.indigo.enums.kInsteonCmd`, found through `indigo.kInsteonCmd`.
 
@@ -709,6 +762,8 @@ Mocked by `pytest_indigo.indigo.enums.kInsteonCmd`, found through `indigo.kInste
 
 ## `indigo.kX10Cmd`
 
+Coverage: ⭐ ██████████ 100% (13 of 13 members implemented).
+
 Mocked by `pytest_indigo.indigo.enums.kX10Cmd`, found through `indigo.kX10Cmd`.
 
 | Member | Kind | Status |
@@ -728,6 +783,8 @@ Mocked by `pytest_indigo.indigo.enums.kX10Cmd`, found through `indigo.kX10Cmd`.
 | `AnyCommand` | attribute | Implemented |
 
 ## `indigo.kX10AvButton`
+
+Coverage: ⭐ ██████████ 100% (25 of 25 members implemented).
 
 Mocked by `pytest_indigo.indigo.enums.kX10AvButton`, found through `indigo.kX10AvButton`.
 
@@ -761,6 +818,8 @@ Mocked by `pytest_indigo.indigo.enums.kX10AvButton`, found through `indigo.kX10A
 
 ## `indigo.kEmailFilter`
 
+Coverage: ⭐ ██████████ 100% (2 of 2 members implemented).
+
 Mocked by `pytest_indigo.indigo.enums.kEmailFilter`, found through `indigo.kEmailFilter`.
 
 | Member | Kind | Status |
@@ -769,6 +828,8 @@ Mocked by `pytest_indigo.indigo.enums.kEmailFilter`, found through `indigo.kEmai
 | `MatchEmailFields` | attribute | Implemented |
 
 ## `indigo.kElemTypeId`
+
+Coverage: ⭐ ██████████ 100% (7 of 7 members implemented).
 
 Mocked by `pytest_indigo.indigo.enums.kElemTypeId`, found through `indigo.kElemTypeId`.
 
@@ -784,6 +845,8 @@ Mocked by `pytest_indigo.indigo.enums.kElemTypeId`, found through `indigo.kElemT
 
 ## `indigo.kSubAtomicTypeId`
 
+Coverage: ⭐ ██████████ 100% (6 of 6 members implemented).
+
 Mocked by `pytest_indigo.indigo.enums.kSubAtomicTypeId`, found through `indigo.kSubAtomicTypeId`.
 
 | Member | Kind | Status |
@@ -796,6 +859,8 @@ Mocked by `pytest_indigo.indigo.enums.kSubAtomicTypeId`, found through `indigo.k
 | `Control` | attribute | Implemented |
 
 ## `indigo.kProgressDescType`
+
+Coverage: ⭐ ██████████ 100% (11 of 11 members implemented).
 
 Mocked by `pytest_indigo.indigo.enums.kProgressDescType`, found through `indigo.kProgressDescType`.
 
@@ -815,6 +880,8 @@ Mocked by `pytest_indigo.indigo.enums.kProgressDescType`, found through `indigo.
 
 ## `indigo.kDeprecatedTypeId`
 
+Coverage: ⭐ ██████████ 100% (2 of 2 members implemented).
+
 Mocked by `pytest_indigo.indigo.enums.kDeprecatedTypeId`, found through `indigo.kDeprecatedTypeId`.
 
 | Member | Kind | Status |
@@ -823,6 +890,8 @@ Mocked by `pytest_indigo.indigo.enums.kDeprecatedTypeId`, found through `indigo.
 | `ExecuteLinkedAppleScript` | attribute | Implemented |
 
 ## `indigo.RelayDeviceSubTypes`
+
+Coverage: 🔴 ░░░░░░░░░░ 0% (0 of 9 members implemented).
 
 Not in the mock.
 
@@ -840,6 +909,8 @@ Not in the mock.
 
 ## `indigo.DimmerDeviceSubTypes`
 
+Coverage: 🔴 ░░░░░░░░░░ 0% (0 of 10 members implemented).
+
 Not in the mock.
 
 | Member | Kind | Status |
@@ -856,6 +927,8 @@ Not in the mock.
 | `Valve` | attribute | Missing |
 
 ## `indigo.SensorDeviceSubTypes`
+
+Coverage: 🔴 ░░░░░░░░░░ 0% (0 of 19 members implemented).
 
 Not in the mock.
 
@@ -883,6 +956,8 @@ Not in the mock.
 
 ## `indigo.DeviceSubTypes`
 
+Coverage: 🔴 ░░░░░░░░░░ 0% (0 of 14 members implemented).
+
 Not in the mock.
 
 | Member | Kind | Status |
@@ -904,6 +979,8 @@ Not in the mock.
 
 ## `indigo.Dict`
 
+Coverage: ⭐ ██████████ 100% (2 of 2 members implemented).
+
 Mocked by `pytest_indigo.indigo.collections.Dict`, found through `indigo.Dict`.
 
 | Member | Kind | Status |
@@ -913,6 +990,8 @@ Mocked by `pytest_indigo.indigo.collections.Dict`, found through `indigo.Dict`.
 
 ## `indigo.List`
 
+Coverage: ⭐ ██████████ 100% (1 of 1 members implemented).
+
 Mocked by `pytest_indigo.indigo.collections.List`, found through `indigo.List`.
 
 | Member | Kind | Status |
@@ -920,6 +999,8 @@ Mocked by `pytest_indigo.indigo.collections.List`, found through `indigo.List`.
 | `to_list` | method | Implemented |
 
 ## `indigo.BaseElem`
+
+Coverage: ⭐ ██████████ 100% (8 of 8 members implemented).
 
 Mocked by `pytest_indigo.indigo.base.element.BaseElem`, found through base of `indigo.Device`.
 
@@ -936,6 +1017,8 @@ Mocked by `pytest_indigo.indigo.base.element.BaseElem`, found through base of `i
 
 ## `indigo.Folder`
 
+Coverage: ⭐ ██████████ 100% (3 of 3 members implemented).
+
 Mocked by `pytest_indigo.indigo.folder.model.Folder`, found through subclass of `indigo.BaseElem`.
 
 | Member | Kind | Status |
@@ -945,6 +1028,8 @@ Mocked by `pytest_indigo.indigo.folder.model.Folder`, found through subclass of 
 | `__iter__` | method | Implemented |
 
 ## `indigo.FolderCmds`
+
+Coverage: ⭐ ██████████ 100% (17 of 17 members implemented).
 
 Mocked by `pytest_indigo.indigo.folder.commands.FolderCmds`, found through `indigo.devices.folders`.
 
@@ -970,6 +1055,8 @@ Mocked by `pytest_indigo.indigo.folder.commands.FolderCmds`, found through `indi
 
 ## `indigo._ElemCollection`
 
+Coverage: 🔴 ░░░░░░░░░░ 6% (1 of 15 members implemented).
+
 Mocked by `pytest_indigo.indigo.base.collection._ElemCollection`, found through base of `indigo.DeviceList`.
 
 | Member | Kind | Status |
@@ -992,6 +1079,8 @@ Mocked by `pytest_indigo.indigo.base.collection._ElemCollection`, found through 
 
 ## `indigo.DeviceList`
 
+Coverage: 🔴 ░░░░░░░░░░ 0% (0 of 5 members implemented).
+
 Mocked by `pytest_indigo.indigo.device.collection.DeviceList`, found through `indigo.devices`.
 
 | Member | Kind | Status |
@@ -1003,6 +1092,8 @@ Mocked by `pytest_indigo.indigo.device.collection.DeviceList`, found through `in
 | `iterkeys` | method | Empty |
 
 ## `indigo.VariableList`
+
+Coverage: 🔴 ░░░░░░░░░░ 0% (0 of 5 members implemented).
 
 Not in the mock.
 
@@ -1016,6 +1107,8 @@ Not in the mock.
 
 ## `indigo.TriggerList`
 
+Coverage: 🔴 ░░░░░░░░░░ 0% (0 of 5 members implemented).
+
 Not in the mock.
 
 | Member | Kind | Status |
@@ -1027,6 +1120,8 @@ Not in the mock.
 | `iterkeys` | method | Missing |
 
 ## `indigo.ScheduleList`
+
+Coverage: 🔴 ░░░░░░░░░░ 0% (0 of 5 members implemented).
 
 Not in the mock.
 
@@ -1040,6 +1135,8 @@ Not in the mock.
 
 ## `indigo.ActionGroupList`
 
+Coverage: 🔴 ░░░░░░░░░░ 0% (0 of 5 members implemented).
+
 Not in the mock.
 
 | Member | Kind | Status |
@@ -1052,6 +1149,8 @@ Not in the mock.
 
 ## `indigo.ControlPageList`
 
+Coverage: 🔴 ░░░░░░░░░░ 0% (0 of 5 members implemented).
+
 Not in the mock.
 
 | Member | Kind | Status |
@@ -1063,6 +1162,8 @@ Not in the mock.
 | `iterkeys` | method | Missing |
 
 ## `indigo.Device`
+
+Coverage: 🔴 ░░░░░░░░░░ 0% (0 of 40 members implemented).
 
 Mocked by `pytest_indigo.indigo.device.models.Device`, found through `indigo.Device`.
 
@@ -1111,6 +1212,8 @@ Mocked by `pytest_indigo.indigo.device.models.Device`, found through `indigo.Dev
 
 ## `indigo.RelayDevice`
 
+Coverage: 🔴 ░░░░░░░░░░ 0% (0 of 3 members implemented).
+
 Mocked by `pytest_indigo.indigo.device.models.RelayDevice`, found through `indigo.RelayDevice`.
 
 | Member | Kind | Status |
@@ -1120,6 +1223,8 @@ Mocked by `pytest_indigo.indigo.device.models.RelayDevice`, found through `indig
 | `ledStates` | property | Empty |
 
 ## `indigo.DimmerDevice`
+
+Coverage: 🔴 ░░░░░░░░░░ 0% (0 of 16 members implemented).
 
 Mocked by `pytest_indigo.indigo.device.models.DimmerDevice`, found through `indigo.DimmerDevice`.
 
@@ -1144,6 +1249,8 @@ Mocked by `pytest_indigo.indigo.device.models.DimmerDevice`, found through `indi
 
 ## `indigo.SensorDevice`
 
+Coverage: 🔴 ░░░░░░░░░░ 0% (0 of 5 members implemented).
+
 Mocked by `pytest_indigo.indigo.device.models.SensorDevice`, found through `indigo.SensorDevice`.
 
 | Member | Kind | Status |
@@ -1156,6 +1263,8 @@ Mocked by `pytest_indigo.indigo.device.models.SensorDevice`, found through `indi
 
 ## `indigo.SpeedControlDevice`
 
+Coverage: 🔴 ░░░░░░░░░░ 0% (0 of 4 members implemented).
+
 Mocked by `pytest_indigo.indigo.device.models.SpeedControlDevice`, found through `indigo.SpeedControlDevice`.
 
 | Member | Kind | Status |
@@ -1166,6 +1275,8 @@ Mocked by `pytest_indigo.indigo.device.models.SpeedControlDevice`, found through
 | `speedIndexCount` | property | Empty |
 
 ## `indigo.ThermostatDevice`
+
+Coverage: 🔴 ░░░░░░░░░░ 0% (0 of 30 members implemented).
 
 Mocked by `pytest_indigo.indigo.device.models.ThermostatDevice`, found through `indigo.ThermostatDevice`.
 
@@ -1204,6 +1315,8 @@ Mocked by `pytest_indigo.indigo.device.models.ThermostatDevice`, found through `
 
 ## `indigo.SprinklerDevice`
 
+Coverage: 🔴 ░░░░░░░░░░ 0% (0 of 8 members implemented).
+
 Mocked by `pytest_indigo.indigo.device.models.SprinklerDevice`, found through `indigo.SprinklerDevice`.
 
 | Member | Kind | Status |
@@ -1219,6 +1332,8 @@ Mocked by `pytest_indigo.indigo.device.models.SprinklerDevice`, found through `i
 
 ## `indigo.MultiIODevice`
 
+Coverage: 🔴 ░░░░░░░░░░ 0% (0 of 8 members implemented).
+
 Mocked by `pytest_indigo.indigo.device.models.MultiIODevice`, found through `indigo.MultiIODevice`.
 
 | Member | Kind | Status |
@@ -1233,6 +1348,8 @@ Mocked by `pytest_indigo.indigo.device.models.MultiIODevice`, found through `ind
 | `binaryOutputs` | property | Empty |
 
 ## `indigo.DeviceCmds`
+
+Coverage: 🔴 ░░░░░░░░░░ 3% (1 of 29 members implemented).
 
 Mocked by `pytest_indigo.indigo.device.commands.DeviceCmds`, found through `indigo.device`.
 
@@ -1270,6 +1387,8 @@ Mocked by `pytest_indigo.indigo.device.commands.DeviceCmds`, found through `indi
 
 ## `indigo.RelayDeviceCmds`
 
+Coverage: 🔴 ░░░░░░░░░░ 0% (0 of 3 members implemented).
+
 Mocked by `pytest_indigo.indigo.device.commands.RelayDeviceCmds`, found through `indigo.relay`.
 
 | Member | Kind | Status |
@@ -1279,6 +1398,8 @@ Mocked by `pytest_indigo.indigo.device.commands.RelayDeviceCmds`, found through 
 | `setLedState` | method | Empty |
 
 ## `indigo.DimmerDeviceCmds`
+
+Coverage: 🔴 ░░░░░░░░░░ 0% (0 of 4 members implemented).
 
 Mocked by `pytest_indigo.indigo.device.commands.DimmerDeviceCmds`, found through `indigo.dimmer`.
 
@@ -1291,6 +1412,8 @@ Mocked by `pytest_indigo.indigo.device.commands.DimmerDeviceCmds`, found through
 
 ## `indigo.SensorDeviceCmds`
 
+Coverage: 🔴 ░░░░░░░░░░ 0% (0 of 1 members implemented).
+
 Mocked by `pytest_indigo.indigo.device.commands.SensorDeviceCmds`, found through `indigo.sensor`.
 
 | Member | Kind | Status |
@@ -1298,6 +1421,8 @@ Mocked by `pytest_indigo.indigo.device.commands.SensorDeviceCmds`, found through
 | `setOnState` | method | Empty |
 
 ## `indigo.SpeedControlDeviceCmds`
+
+Coverage: 🔴 ░░░░░░░░░░ 0% (0 of 4 members implemented).
 
 Mocked by `pytest_indigo.indigo.device.commands.SpeedControlDeviceCmds`, found through `indigo.speedcontrol`.
 
@@ -1309,6 +1434,8 @@ Mocked by `pytest_indigo.indigo.device.commands.SpeedControlDeviceCmds`, found t
 | `setSpeedIndex` | method | Empty |
 
 ## `indigo.ThermostatDeviceCmds`
+
+Coverage: 🔴 ░░░░░░░░░░ 0% (0 of 8 members implemented).
 
 Mocked by `pytest_indigo.indigo.device.commands.ThermostatDeviceCmds`, found through `indigo.thermostat`.
 
@@ -1325,6 +1452,8 @@ Mocked by `pytest_indigo.indigo.device.commands.ThermostatDeviceCmds`, found thr
 
 ## `indigo.SprinklerDeviceCmds`
 
+Coverage: 🔴 ░░░░░░░░░░ 0% (0 of 8 members implemented).
+
 Mocked by `pytest_indigo.indigo.device.commands.SprinklerDeviceCmds`, found through `indigo.sprinkler`.
 
 | Member | Kind | Status |
@@ -1340,6 +1469,8 @@ Mocked by `pytest_indigo.indigo.device.commands.SprinklerDeviceCmds`, found thro
 
 ## `indigo.MultiIODeviceCmds`
 
+Coverage: 🔴 ░░░░░░░░░░ 0% (0 of 1 members implemented).
+
 Mocked by `pytest_indigo.indigo.device.commands.MultiIODeviceCmds`, found through `indigo.iodevice`.
 
 | Member | Kind | Status |
@@ -1347,6 +1478,8 @@ Mocked by `pytest_indigo.indigo.device.commands.MultiIODeviceCmds`, found throug
 | `setBinaryOutput` | method | Empty |
 
 ## `indigo.Variable`
+
+Coverage: 🔴 ░░░░░░░░░░ 0% (0 of 9 members implemented).
 
 Not in the mock.
 
@@ -1364,6 +1497,8 @@ Not in the mock.
 
 ## `indigo.VariableCmds`
 
+Coverage: 🔴 ░░░░░░░░░░ 0% (0 of 7 members implemented).
+
 Not in the mock.
 
 | Member | Kind | Status |
@@ -1378,6 +1513,8 @@ Not in the mock.
 
 ## `indigo.Event`
 
+Coverage: 🔴 ░░░░░░░░░░ 0% (0 of 6 members implemented).
+
 Not in the mock.
 
 | Member | Kind | Status |
@@ -1391,6 +1528,8 @@ Not in the mock.
 
 ## `indigo.Trigger`
 
+Coverage: 🔴 ░░░░░░░░░░ 0% (0 of 4 members implemented).
+
 Not in the mock.
 
 | Member | Kind | Status |
@@ -1402,6 +1541,8 @@ Not in the mock.
 
 ## `indigo.PluginEventTrigger`
 
+Coverage: 🔴 ░░░░░░░░░░ 0% (0 of 2 members implemented).
+
 Not in the mock.
 
 | Member | Kind | Status |
@@ -1410,6 +1551,8 @@ Not in the mock.
 | `pluginTypeId` | property | Missing |
 
 ## `indigo.DeviceStateChangeTrigger`
+
+Coverage: 🔴 ░░░░░░░░░░ 0% (0 of 5 members implemented).
 
 Not in the mock.
 
@@ -1423,6 +1566,8 @@ Not in the mock.
 
 ## `indigo.VarValueChangeTrigger`
 
+Coverage: 🔴 ░░░░░░░░░░ 0% (0 of 3 members implemented).
+
 Not in the mock.
 
 | Member | Kind | Status |
@@ -1432,6 +1577,8 @@ Not in the mock.
 | `variableValue` | property | Missing |
 
 ## `indigo.EventTriggerCmds`
+
+Coverage: 🔴 ░░░░░░░░░░ 0% (0 of 8 members implemented).
 
 Not in the mock.
 
@@ -1448,6 +1595,8 @@ Not in the mock.
 
 ## `indigo.TriggerDevStateChangeCmds`
 
+Coverage: 🔴 ░░░░░░░░░░ 0% (0 of 1 members implemented).
+
 Not in the mock.
 
 | Member | Kind | Status |
@@ -1455,6 +1604,8 @@ Not in the mock.
 | `create` | method | Missing |
 
 ## `indigo.TriggerVarValChangeCmds`
+
+Coverage: 🔴 ░░░░░░░░░░ 0% (0 of 1 members implemented).
 
 Not in the mock.
 
@@ -1464,6 +1615,8 @@ Not in the mock.
 
 ## `indigo.TriggerPluginEventCmds`
 
+Coverage: 🔴 ░░░░░░░░░░ 0% (0 of 1 members implemented).
+
 Not in the mock.
 
 | Member | Kind | Status |
@@ -1471,6 +1624,8 @@ Not in the mock.
 | `create` | method | Missing |
 
 ## `indigo.Schedule`
+
+Coverage: 🔴 ░░░░░░░░░░ 0% (0 of 14 members implemented).
 
 Not in the mock.
 
@@ -1493,6 +1648,8 @@ Not in the mock.
 
 ## `indigo.EventScheduleCmds`
 
+Coverage: 🔴 ░░░░░░░░░░ 0% (0 of 9 members implemented).
+
 Not in the mock.
 
 | Member | Kind | Status |
@@ -1509,6 +1666,8 @@ Not in the mock.
 
 ## `indigo.ActionGroup`
 
+Coverage: 🔴 ░░░░░░░░░░ 0% (0 of 6 members implemented).
+
 Not in the mock.
 
 | Member | Kind | Status |
@@ -1521,6 +1680,8 @@ Not in the mock.
 | `__iter__` | method | Missing |
 
 ## `indigo.ActionGroupCmds`
+
+Coverage: 🔴 ░░░░░░░░░░ 0% (0 of 7 members implemented).
 
 Not in the mock.
 
@@ -1535,6 +1696,8 @@ Not in the mock.
 | `execute` | method | Missing |
 
 ## `indigo.ControlPage`
+
+Coverage: 🔴 ░░░░░░░░░░ 0% (0 of 11 members implemented).
 
 Not in the mock.
 
@@ -1554,6 +1717,8 @@ Not in the mock.
 
 ## `indigo.ControlPageCmds`
 
+Coverage: 🔴 ░░░░░░░░░░ 0% (0 of 6 members implemented).
+
 Not in the mock.
 
 | Member | Kind | Status |
@@ -1567,6 +1732,8 @@ Not in the mock.
 
 ## `indigo.BaseAction`
 
+Coverage: 🔴 ░░░░░░░░░░ 0% (0 of 5 members implemented).
+
 Not in the mock.
 
 | Member | Kind | Status |
@@ -1578,6 +1745,8 @@ Not in the mock.
 | `textToSpeak` | property | Missing |
 
 ## `indigo.PluginAction`
+
+Coverage: 🔴 ░░░░░░░░░░ 0% (0 of 4 members implemented).
 
 Not in the mock.
 
@@ -1626,6 +1795,8 @@ No public members.
 
 ## `indigo.InsteonCmd`
 
+Coverage: 🔴 ░░░░░░░░░░ 0% (0 of 8 members implemented).
+
 Not in the mock.
 
 | Member | Kind | Status |
@@ -1640,6 +1811,8 @@ Not in the mock.
 | `replyBytes` | property | Missing |
 
 ## `indigo.InsteonCmdInterface`
+
+Coverage: 🔴 ░░░░░░░░░░ 0% (0 of 13 members implemented).
 
 Not in the mock.
 
@@ -1661,6 +1834,8 @@ Not in the mock.
 
 ## `indigo.X10Cmd`
 
+Coverage: 🔴 ░░░░░░░░░░ 0% (0 of 10 members implemented).
+
 Not in the mock.
 
 | Member | Kind | Status |
@@ -1677,6 +1852,8 @@ Not in the mock.
 | `secCodeId` | property | Missing |
 
 ## `indigo.X10CmdInterface`
+
+Coverage: 🔴 ░░░░░░░░░░ 0% (0 of 13 members implemented).
 
 Not in the mock.
 
@@ -1698,6 +1875,8 @@ Not in the mock.
 
 ## `indigo.ZWaveInterface`
 
+Coverage: 🔴 ░░░░░░░░░░ 0% (0 of 10 members implemented).
+
 Not in the mock.
 
 | Member | Kind | Status |
@@ -1714,6 +1893,8 @@ Not in the mock.
 | `stopNetworkOptimize` | method | Missing |
 
 ## `indigo.PluginInfo`
+
+Coverage: 🔴 ░░░░░░░░░░ 0% (0 of 22 members implemented).
 
 Not in the mock.
 
@@ -1744,6 +1925,8 @@ Not in the mock.
 
 ## `indigo.CallbackCompleteHandler`
 
+Coverage: 🔴 ░░░░░░░░░░ 0% (0 of 4 members implemented).
+
 Not in the mock.
 
 | Member | Kind | Status |
@@ -1754,6 +1937,8 @@ Not in the mock.
 | `returnException` | method | Missing |
 
 ## `indigo.ServerInfo`
+
+Coverage: 🔴 ░░░░░░░░░░ 3% (1 of 31 members implemented).
 
 Mocked by `pytest_indigo.indigo.server.ServerInfo`, found through `indigo.server`.
 
@@ -1793,6 +1978,8 @@ Mocked by `pytest_indigo.indigo.server.ServerInfo`, found through `indigo.server
 
 ## `indigo.HostInfo`
 
+Coverage: 🔴 ░░░░░░░░░░ 0% (0 of 4 members implemented).
+
 Not in the mock.
 
 | Member | Kind | Status |
@@ -1804,6 +1991,8 @@ Not in the mock.
 
 ## `indigo.IndigoLogger`
 
+Coverage: ⭐ ██████████ 100% (1 of 1 members implemented).
+
 Mocked by `pytest_indigo.indigo.plugin_base.IndigoLogger`, found through `indigo.IndigoLogger`.
 
 | Member | Kind | Status |
@@ -1811,6 +2000,8 @@ Mocked by `pytest_indigo.indigo.plugin_base.IndigoLogger`, found through `indigo
 | `threaddebug` | method | Implemented |
 
 ## `indigo.PluginBase`
+
+Coverage: 🔴 █░░░░░░░░░ 13% (10 of 76 members implemented).
 
 Mocked by `pytest_indigo.indigo.plugin_base.PluginBase`, found through `indigo.PluginBase`.
 
@@ -1931,6 +2122,8 @@ No public members.
 
 ## `indigo.utils.JSONDateEncoder`
 
+Coverage: 🔴 ░░░░░░░░░░ 0% (0 of 1 members implemented).
+
 Not in the mock.
 
 | Member | Kind | Status |
@@ -1938,6 +2131,8 @@ Not in the mock.
 | `default` | method | Missing |
 
 ## `indigo.utils.ValidationError`
+
+Coverage: 🔴 ░░░░░░░░░░ 0% (0 of 8 members implemented).
 
 Not in the mock.
 
@@ -1954,6 +2149,8 @@ Not in the mock.
 
 ## `indigo.utils.Size`
 
+Coverage: 🔴 ░░░░░░░░░░ 0% (0 of 3 members implemented).
+
 Not in the mock.
 
 | Member | Kind | Status |
@@ -1964,6 +2161,8 @@ Not in the mock.
 
 ## `indigo.utils.Point`
 
+Coverage: 🔴 ░░░░░░░░░░ 0% (0 of 3 members implemented).
+
 Not in the mock.
 
 | Member | Kind | Status |
@@ -1973,6 +2172,8 @@ Not in the mock.
 | `__init__` | method | Missing |
 
 ## `indigo.utils.RGBColor`
+
+Coverage: 🔴 ░░░░░░░░░░ 0% (0 of 5 members implemented).
 
 Not in the mock.
 
@@ -1986,6 +2187,8 @@ Not in the mock.
 
 ## `indigo.utils.ControlPageBaseEnum`
 
+Coverage: 🔴 ░░░░░░░░░░ 0% (0 of 1 members implemented).
+
 Not in the mock.
 
 | Member | Kind | Status |
@@ -1993,6 +2196,8 @@ Not in the mock.
 | `__str__` | method | Missing |
 
 ## `indigo.utils.CaptionPlacementEnum`
+
+Coverage: 🔴 ░░░░░░░░░░ 0% (0 of 5 members implemented).
 
 Not in the mock.
 
@@ -2005,6 +2210,8 @@ Not in the mock.
 | `RIGHT_OF_IMAGE` | attribute | Missing |
 
 ## `indigo.utils.PageElementTypeEnum`
+
+Coverage: 🔴 ░░░░░░░░░░ 0% (0 of 11 members implemented).
 
 Not in the mock.
 
@@ -2024,6 +2231,8 @@ Not in the mock.
 
 ## `indigo.utils.TextAlignmentTypeEnum`
 
+Coverage: 🔴 ░░░░░░░░░░ 0% (0 of 3 members implemented).
+
 Not in the mock.
 
 | Member | Kind | Status |
@@ -2033,6 +2242,8 @@ Not in the mock.
 | `CENTER` | attribute | Missing |
 
 ## `indigo.utils.FontTypeEnum`
+
+Coverage: 🔴 ░░░░░░░░░░ 0% (0 of 16 members implemented).
 
 Not in the mock.
 
@@ -2057,6 +2268,8 @@ Not in the mock.
 
 ## `indigo.utils.ClientActionTypeEnum`
 
+Coverage: 🔴 ░░░░░░░░░░ 0% (0 of 7 members implemented).
+
 Not in the mock.
 
 | Member | Kind | Status |
@@ -2070,6 +2283,8 @@ Not in the mock.
 | `CONTROL_PAGE_LIST` | attribute | Missing |
 
 ## `indigo.utils.ServerActionClassEnum`
+
+Coverage: 🔴 ░░░░░░░░░░ 0% (0 of 20 members implemented).
 
 Not in the mock.
 
@@ -2097,6 +2312,8 @@ Not in the mock.
 | `IS_MULTIPLE` | attribute | Missing |
 
 ## `indigo.utils.PageElement`
+
+Coverage: 🔴 ░░░░░░░░░░ 0% (0 of 35 members implemented).
 
 Not in the mock.
 
@@ -2139,6 +2356,8 @@ Not in the mock.
 | `__init__` | method | Missing |
 
 ## `indigo.utils.DetailControlPage`
+
+Coverage: 🔴 ░░░░░░░░░░ 0% (0 of 16 members implemented).
 
 Not in the mock.
 
