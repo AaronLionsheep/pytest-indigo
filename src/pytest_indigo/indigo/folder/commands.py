@@ -4,7 +4,7 @@ from typing import Any
 from pytest_indigo.indigo.base import ElemKey
 from pytest_indigo.indigo.ids import IndigoIds
 
-from .model import Folder
+from .models import Folder
 
 
 class FolderCmds:
