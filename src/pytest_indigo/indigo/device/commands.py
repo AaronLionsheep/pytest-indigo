@@ -17,11 +17,13 @@ class DeviceCmds:
     supported_device_types: list[type]
     """List of Device subclasses this command namespace supports. Patched in by utils.py."""
 
+    @not_implemented
     def supports_device(self, indigo_object: Device) -> bool:
         """Return True if *indigo_object* is a device type supported by this command namespace.
         Patched in by utils.py.
         """
 
+    @not_implemented
     def create(
         self,
         address: str = "",
@@ -35,9 +37,11 @@ class DeviceCmds:
     ) -> Device:
         """Create a new device on the Indigo Server."""
 
+    @not_implemented
     def duplicate(self, device: ElemKey, duplicateName: str = "") -> Device:
         """Duplicate an existing device."""
 
+    @not_implemented
     def delete(self, device: ElemKey) -> None:
         """Delete a device from the Indigo Server."""
 
@@ -51,23 +55,29 @@ class DeviceCmds:
         """Return a list of device IDs in the same group as the given device."""
         return []
 
+    @not_implemented
     def groupWithDevice(self, device: ElemKey, groupWithDevice: ElemKey) -> None:
         """Add a device to the same group as another device."""
 
+    @not_implemented
     def ungroupDevice(self, device: ElemKey) -> None:
         """Remove a device from its group."""
 
+    @not_implemented
     def moveToFolder(self, device: ElemKey, value: ElemKey) -> None:
         """Move a device to a different folder."""
 
+    @not_implemented
     def displayInRemoteUI(self, device: ElemKey, value: bool) -> None:
         """Change a device's remote UI display visibility."""
 
+    @not_implemented
     def enable(
         self, device: ElemKey, value: bool, delay: int = 0, duration: int = 0
     ) -> None:
         """Enable or disable a device with optional delay and duration (in seconds)."""
 
+    @not_implemented
     def changeDeviceTypeId(self, device: ElemKey, deviceTypeId: str) -> None:
         """Change the device type ID of a device."""
 
@@ -79,17 +89,21 @@ class DeviceCmds:
     def x10ChangeModel(self, device: ElemKey, model: str) -> None:
         """Change the X10 model of a device."""
 
+    @not_implemented
     def removeDelayedActions(self, device: ElemKey) -> None:
         """Remove all pending delayed actions for the given device."""
 
+    @not_implemented
     def allOff(
         self, suppressLogging: bool = False, updateStatesOnly: bool = False
     ) -> None:
         """Send All Off command."""
 
+    @not_implemented
     def beep(self, device: ElemKey, suppressLogging: bool = False) -> None:
         """Send a beep command to the device."""
 
+    @not_implemented
     def statusRequest(
         self,
         device: ElemKey,
@@ -98,9 +112,11 @@ class DeviceCmds:
     ) -> None:
         """Request a status update from the device."""
 
+    @not_implemented
     def ping(self, device: ElemKey, suppressLogging: bool = False) -> None:
         """Send a ping to the device."""
 
+    @not_implemented
     def turnOn(
         self,
         device: ElemKey,
@@ -110,6 +126,7 @@ class DeviceCmds:
     ) -> None:
         """Turn the device on."""
 
+    @not_implemented
     def turnOff(
         self,
         device: ElemKey,
@@ -119,6 +136,7 @@ class DeviceCmds:
     ) -> None:
         """Turn the device off."""
 
+    @not_implemented
     def toggle(
         self,
         device: ElemKey,
@@ -128,6 +146,7 @@ class DeviceCmds:
     ) -> None:
         """Toggle the device on/off state."""
 
+    @not_implemented
     def lock(
         self,
         device: ElemKey,
@@ -136,6 +155,7 @@ class DeviceCmds:
     ) -> None:
         """Send a lock command to the device."""
 
+    @not_implemented
     def unlock(
         self,
         device: ElemKey,
@@ -144,6 +164,7 @@ class DeviceCmds:
     ) -> None:
         """Send an unlock command to the device."""
 
+    @not_implemented
     def open(
         self,
         device: ElemKey,
@@ -152,6 +173,7 @@ class DeviceCmds:
     ) -> None:
         """Send an open command to the device."""
 
+    @not_implemented
     def close(
         self,
         device: ElemKey,
@@ -160,9 +182,11 @@ class DeviceCmds:
     ) -> None:
         """Send a close command to the device."""
 
+    @not_implemented
     def energyResetTotal(self, device: ElemKey, suppressLogging: bool = False) -> None:
         """Reset the device's accumulated energy total."""
 
+    @not_implemented
     def energyUpdate(self, device: ElemKey, suppressLogging: bool = False) -> None:
         """Request an energy update from the device."""
 
@@ -174,16 +198,19 @@ class RelayDeviceCmds(DeviceCmds):
     Defined in CDeviceRelay_pyglue.cpp.
     """
 
+    @not_implemented
     def allLightsOff(
         self, suppressLogging: bool = False, updateStatesOnly: bool = False
     ) -> None:
         """Send All Lights Off command."""
 
+    @not_implemented
     def allLightsOn(
         self, suppressLogging: bool = False, updateStatesOnly: bool = False
     ) -> None:
         """Send All Lights On command."""
 
+    @not_implemented
     def setLedState(
         self,
         device: ElemKey,
@@ -201,6 +228,7 @@ class DimmerDeviceCmds(RelayDeviceCmds):
     Defined in CDeviceDimmer_pyglue.cpp.
     """
 
+    @not_implemented
     def brighten(
         self,
         device: ElemKey,
@@ -211,6 +239,7 @@ class DimmerDeviceCmds(RelayDeviceCmds):
     ) -> None:
         """Brighten the device by a specified amount."""
 
+    @not_implemented
     def dim(
         self,
         device: ElemKey,
@@ -221,6 +250,7 @@ class DimmerDeviceCmds(RelayDeviceCmds):
     ) -> None:
         """Dim the device by a specified amount."""
 
+    @not_implemented
     def setBrightness(
         self,
         device: ElemKey,
@@ -231,6 +261,7 @@ class DimmerDeviceCmds(RelayDeviceCmds):
     ) -> None:
         """Set the device's brightness to a specific level (0-100)."""
 
+    @not_implemented
     def setColorLevels(
         self,
         device: ElemKey,
@@ -252,6 +283,7 @@ class SensorDeviceCmds(DeviceCmds):
     Defined in CDeviceSensor_pyglue.cpp.
     """
 
+    @not_implemented
     def setOnState(
         self,
         device: ElemKey,
@@ -268,6 +300,7 @@ class SpeedControlDeviceCmds(DeviceCmds):
     Defined in CDeviceSpeedControl_pyglue.cpp.
     """
 
+    @not_implemented
     def increaseSpeedIndex(
         self,
         device: ElemKey,
@@ -277,6 +310,7 @@ class SpeedControlDeviceCmds(DeviceCmds):
     ) -> None:
         """Increase the device's speed index by delta steps."""
 
+    @not_implemented
     def decreaseSpeedIndex(
         self,
         device: ElemKey,
@@ -286,6 +320,7 @@ class SpeedControlDeviceCmds(DeviceCmds):
     ) -> None:
         """Decrease the device's speed index by delta steps."""
 
+    @not_implemented
     def setSpeedLevel(
         self,
         device: ElemKey,
@@ -295,6 +330,7 @@ class SpeedControlDeviceCmds(DeviceCmds):
     ) -> None:
         """Set the device's speed to a specific percentage (0-100)."""
 
+    @not_implemented
     def setSpeedIndex(
         self,
         device: ElemKey,
@@ -311,6 +347,7 @@ class ThermostatDeviceCmds(DeviceCmds):
     Defined in CDeviceThermostat_pyglue.cpp.
     """
 
+    @not_implemented
     def setHvacMode(
         self,
         device: ElemKey,
@@ -320,6 +357,7 @@ class ThermostatDeviceCmds(DeviceCmds):
     ) -> None:
         """Set the HVAC operating mode (one of indigo.kHvacMode.*)."""
 
+    @not_implemented
     def setFanMode(
         self,
         device: ElemKey,
@@ -329,6 +367,7 @@ class ThermostatDeviceCmds(DeviceCmds):
     ) -> None:
         """Set the fan mode (one of indigo.kFanMode.*)."""
 
+    @not_implemented
     def setCoolSetpoint(
         self,
         device: ElemKey,
@@ -338,6 +377,7 @@ class ThermostatDeviceCmds(DeviceCmds):
     ) -> None:
         """Set the cool setpoint temperature."""
 
+    @not_implemented
     def setHeatSetpoint(
         self,
         device: ElemKey,
@@ -347,6 +387,7 @@ class ThermostatDeviceCmds(DeviceCmds):
     ) -> None:
         """Set the heat setpoint temperature."""
 
+    @not_implemented
     def increaseCoolSetpoint(
         self,
         device: ElemKey,
@@ -356,6 +397,7 @@ class ThermostatDeviceCmds(DeviceCmds):
     ) -> None:
         """Increase the cool setpoint by delta degrees."""
 
+    @not_implemented
     def decreaseCoolSetpoint(
         self,
         device: ElemKey,
@@ -365,6 +407,7 @@ class ThermostatDeviceCmds(DeviceCmds):
     ) -> None:
         """Decrease the cool setpoint by delta degrees."""
 
+    @not_implemented
     def increaseHeatSetpoint(
         self,
         device: ElemKey,
@@ -374,6 +417,7 @@ class ThermostatDeviceCmds(DeviceCmds):
     ) -> None:
         """Increase the heat setpoint by delta degrees."""
 
+    @not_implemented
     def decreaseHeatSetpoint(
         self,
         device: ElemKey,
@@ -390,6 +434,7 @@ class SprinklerDeviceCmds(DeviceCmds):
     Defined in CDeviceSprinkler_pyglue.cpp.
     """
 
+    @not_implemented
     def nextZone(
         self,
         device: ElemKey,
@@ -398,6 +443,7 @@ class SprinklerDeviceCmds(DeviceCmds):
     ) -> None:
         """Advance to the next zone."""
 
+    @not_implemented
     def previousZone(
         self,
         device: ElemKey,
@@ -406,6 +452,7 @@ class SprinklerDeviceCmds(DeviceCmds):
     ) -> None:
         """Advance to the previous zone."""
 
+    @not_implemented
     def pause(
         self,
         device: ElemKey,
@@ -414,6 +461,7 @@ class SprinklerDeviceCmds(DeviceCmds):
     ) -> None:
         """Pause the current schedule."""
 
+    @not_implemented
     def resume(
         self,
         device: ElemKey,
@@ -422,6 +470,7 @@ class SprinklerDeviceCmds(DeviceCmds):
     ) -> None:
         """Resume a paused schedule."""
 
+    @not_implemented
     def run(
         self,
         device: ElemKey,
@@ -434,6 +483,7 @@ class SprinklerDeviceCmds(DeviceCmds):
         Schedule is a list of zone durations in minutes.
         """
 
+    @not_implemented
     def stop(
         self,
         device: ElemKey,
@@ -442,6 +492,7 @@ class SprinklerDeviceCmds(DeviceCmds):
     ) -> None:
         """Stop the current schedule."""
 
+    @not_implemented
     def setActiveZone(
         self,
         device: ElemKey,
@@ -453,6 +504,7 @@ class SprinklerDeviceCmds(DeviceCmds):
         Turn on a specific zone by 1-based index. Pass None or 0 to stop all zones.
         """
 
+    @not_implemented
     def turnOnZone(
         self,
         device: ElemKey,
@@ -472,6 +524,7 @@ class MultiIODeviceCmds(DeviceCmds):
     Defined in CDeviceMultiIO_pyglue.cpp.
     """
 
+    @not_implemented
     def setBinaryOutput(
         self,
         device: ElemKey,

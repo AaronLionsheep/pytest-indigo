@@ -12,11 +12,13 @@ from pytest_indigo.audit import (
     Status,
     read_stubs,
     run,
+    run_scaffold,
     run_usage,
     summarize,
 )
 from pytest_indigo.audit.layout import GROUPS, OTHER, arrange
 from pytest_indigo.audit.report import to_json, to_markdown
+from pytest_indigo.audit.scaffold import HAND_WRITTEN, Scaffold
 from pytest_indigo.audit.stubs import Kind
 from pytest_indigo.audit.usage import Api, Source, _Stubs
 from pytest_indigo.audit.usage_report import to_usage_json, to_usage_markdown
@@ -29,6 +31,22 @@ from pytest_indigo.indigo.server import ServerInfo
 @pytest.fixture(scope="module")
 def classes() -> dict[str, ClassResult]:
     return {klass.name: klass for klass in run().classes}
+
+
+# MARK: run_scaffold()
+class TestRunScaffold:
+    def test_mock_is_already_scaffolded(self):
+        plan = run_scaffold(DEFAULT_STUBS)
+
+        assert isinstance(plan, Scaffold)
+        assert plan.decorated == []
+        assert plan.added == []
+        assert plan.edits == {}
+
+    def test_hand_written_classes_are_skipped(self):
+        plan = run_scaffold()
+
+        assert f"indigo.PluginBase: {HAND_WRITTEN['indigo.PluginBase']}" in plan.skipped
 
 
 # MARK: run()

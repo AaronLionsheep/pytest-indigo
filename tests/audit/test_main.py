@@ -5,7 +5,9 @@ from pathlib import Path
 
 import pytest
 
+from pytest_indigo.audit import Scaffold, ScaffoldError
 from pytest_indigo.audit.__main__ import main
+from pytest_indigo.audit.scaffold import Edit
 
 from .conftest import WriteStubs
 
@@ -218,6 +220,134 @@ class TestUsage:
             main(["--usage"])
 
         assert exit_info.value.code == 2
+
+
+# MARK: --scaffold
+class TestScaffold:
+    @pytest.fixture()
+    def planned(self, monkeypatch, tmp_path):
+        """Replace the scaffold's plan, so that the real mock's source is never edited."""
+        calls: list[Path] = []
+        file = tmp_path / "mock.py"
+        file.write_text("one\n")
+        plan = Scaffold(
+            decorated=["indigo.A.a", "indigo.A.b"],
+            added=["indigo.A.c"],
+            skipped=["indigo.PluginBase: by hand", "indigo.x: attributes"],
+        )
+        plan.edits[file] = [Edit(1, 1, ["two"])]
+
+        def run_scaffold(stubs):
+            calls.append(stubs)
+            return plan
+
+        monkeypatch.setattr("pytest_indigo.audit.__main__.run_scaffold", run_scaffold)
+        return plan, file, calls
+
+    def test_writes_the_edits_and_reports_them(self, planned, stubs, capsys):
+        _, file, calls = planned
+
+        assert main(["--scaffold", "--stubs", str(stubs)]) == 0
+
+        assert calls == [stubs]
+        assert file.read_text() == "one\ntwo\n"
+        assert capsys.readouterr().out == (
+            "Added @not_implemented to 2 empty members.\n"
+            "Added 1 missing members.\n"
+            "\n"
+            "Changed:\n"
+            f"  {file}\n"
+            "\n"
+            "Format them with: ruff format && ruff check --fix\n"
+            "\n"
+            "Skipped:\n"
+            "  indigo.PluginBase: by hand\n"
+            "  indigo.x: attributes\n"
+        )
+
+    def test_uses_the_default_stubs(self, planned, capsys):
+        _, _, calls = planned
+
+        main(["--scaffold"])
+
+        assert calls[0].name == "indigo-stubs"
+
+    def test_nothing_changed(self, monkeypatch, stubs, capsys):
+        monkeypatch.setattr(
+            "pytest_indigo.audit.__main__.run_scaffold", lambda stubs: Scaffold()
+        )
+
+        assert main(["--scaffold", "--stubs", str(stubs)]) == 0
+
+        assert capsys.readouterr().out == (
+            "Added @not_implemented to 0 empty members.\nAdded 0 missing members.\n"
+        )
+
+    def test_nothing_changed_but_skipped(self, monkeypatch, stubs, capsys):
+        monkeypatch.setattr(
+            "pytest_indigo.audit.__main__.run_scaffold",
+            lambda stubs: Scaffold(skipped=["indigo.PluginBase: by hand"]),
+        )
+
+        assert main(["--scaffold", "--stubs", str(stubs)]) == 0
+
+        assert capsys.readouterr().out == (
+            "Added @not_implemented to 0 empty members.\n"
+            "Added 0 missing members.\n"
+            "\n"
+            "Skipped:\n"
+            "  indigo.PluginBase: by hand\n"
+        )
+
+    def test_changed_without_skipped(self, planned, stubs, capsys):
+        plan, _, _ = planned
+        plan.skipped.clear()
+
+        main(["--scaffold", "--stubs", str(stubs)])
+
+        out = capsys.readouterr().out
+        assert "Changed:" in out
+        assert "Skipped:" not in out
+
+    def test_scaffold_error(self, monkeypatch, stubs, capsys):
+        def fail(stubs):
+            raise ScaffoldError("can't import Foo into mock.py")
+
+        monkeypatch.setattr("pytest_indigo.audit.__main__.run_scaffold", fail)
+
+        assert main(["--scaffold", "--stubs", str(stubs)]) == 1
+
+        captured = capsys.readouterr()
+        assert captured.err == "error: can't import Foo into mock.py\n"
+        assert captured.out == ""
+
+    @pytest.mark.parametrize(
+        "other",
+        [["--usage", "x"], ["--json"], ["-o", "out.md"], ["--output", "out.md"]],
+    )
+    def test_can_not_be_combined(self, planned, stubs, capsys, other):
+        _, file, calls = planned
+
+        with pytest.raises(SystemExit) as exit_info:
+            main(["--scaffold", "--stubs", str(stubs), *other])
+
+        assert exit_info.value.code == 2
+        assert (
+            "--scaffold can't be combined with --usage, --json or --output"
+            in capsys.readouterr().err
+        )
+        assert calls == []
+        assert file.read_text() == "one\n"
+
+    def test_stubs_are_checked_first(self, planned, tmp_path, capsys):
+        _, _, calls = planned
+
+        with pytest.raises(SystemExit) as exit_info:
+            main(["--scaffold", "--stubs", str(tmp_path / "nope-stubs")])
+
+        assert exit_info.value.code == 2
+        assert "no Indigo stubs found" in capsys.readouterr().err
+        assert calls == []
 
 
 # MARK: python -m pytest_indigo.audit
