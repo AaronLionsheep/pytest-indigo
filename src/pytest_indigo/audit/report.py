@@ -127,7 +127,10 @@ def to_markdown(result: AuditResult, stubs: str) -> str:
         f"- {_status(Status.PARTIAL, bold=True)}: works in part, and warns with `PartiallyImplementedWarning` when used.",
         f"- {_status(Status.NOT_IMPLEMENTED, bold=True)}: raises `NotImplementedException` when used.",
         f"- {_status(Status.EMPTY, bold=True)}: the body is only a docstring, `...` or `pass`, so it returns `None` silently.",
-        f"- {_status(Status.MISSING, bold=True)}: not in the mock.",
+        (
+            f"- {_status(Status.MISSING, bold=True)}: not in the mock, or only inherited from outside it, such as "
+            "from the standard library."
+        ),
         (
             f"- {_status(Status.NOT_IN_INDIGO, bold=True)}: the stubs declare it, but Indigo doesn't define it "
             "either, so the mock leaves it out. The reason is listed under its entry."

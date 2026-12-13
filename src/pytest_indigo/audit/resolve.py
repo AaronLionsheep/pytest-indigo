@@ -17,7 +17,7 @@ from .stubs import Kind, StubClass, StubMember, StubModule
 
 class Status(StrEnum):
     MISSING = "missing"
-    """Not present on the mock."""
+    """Not present on the mock, or only inherited from outside its package, such as from ``json.JSONEncoder``."""
     EMPTY = "empty"
     """Present, but the body is only a docstring, ``...`` or ``pass``, so it returns ``None`` silently."""
     NOT_IMPLEMENTED = "not_implemented"
@@ -314,6 +314,9 @@ def _members(members, target: Any, owner: str = "") -> list[MemberResult]:
         ):
             # Only set on instances
             status = Status.IMPLEMENTED
+        elif _inherited_from_outside(target, member.name):
+            # Indigo's class defines its own, which the mock doesn't have
+            status = Status.MISSING
         else:
             value = lookup(target, member.name)
             status = classify(value)
@@ -328,6 +331,32 @@ def _members(members, target: Any, owner: str = "") -> list[MemberResult]:
         )
 
     return results
+
+
+def _inherited_from_outside(target: Any, name: str) -> bool:
+    """
+    True when ``target`` only gets ``name`` from a base class outside its own top-level package, such as
+    ``json.JSONEncoder.default`` or ``Exception.__init__``.
+
+    The stubs declare the member on Indigo's class, so Indigo's class defines its own, which behaves differently from
+    the base class's. To count a base class's member as implemented, a mock class names it in its own body, for
+    example ``keys = dict.keys``.
+    """
+    if isinstance(target, type):
+        klass = target
+    elif name in vars(target):
+        return False
+    else:
+        klass = type(target)
+
+    for base in klass.__mro__:
+        if base is not object and name in vars(base):
+            return _package(base) != _package(klass)
+    return False
+
+
+def _package(klass: type) -> str:
+    return klass.__module__.partition(".")[0]
 
 
 def _drift(stub: tuple[Param, ...] | None, value: Any) -> tuple[str, ...]:
