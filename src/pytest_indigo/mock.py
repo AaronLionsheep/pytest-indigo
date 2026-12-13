@@ -4,7 +4,26 @@ from typing import Any, Generic
 from typing_extensions import TypeVar
 
 from pytest_indigo.decorators import not_implemented
-from pytest_indigo.indigo import Dict, List
+from pytest_indigo.indigo import Dict, List, utils
+from pytest_indigo.indigo.action_group.collection import ActionGroupList
+from pytest_indigo.indigo.action_group.commands import ActionGroupCmds
+from pytest_indigo.indigo.action_group.models import ActionGroup
+from pytest_indigo.indigo.actions import (
+    BaseAction,
+    DeviceAction,
+    PluginAction,
+    SensorAction,
+    SpeedControlAction,
+    SprinklerAction,
+    ThermostatAction,
+    UniversalAction,
+)
+from pytest_indigo.indigo.base import ElemKey
+from pytest_indigo.indigo.base.element import BaseElem
+from pytest_indigo.indigo.base.event import Event
+from pytest_indigo.indigo.control_page.collection import ControlPageList
+from pytest_indigo.indigo.control_page.commands import ControlPageCmds
+from pytest_indigo.indigo.control_page.models import ControlPage
 from pytest_indigo.indigo.device.collection import DeviceList
 from pytest_indigo.indigo.device.commands import (
     DeviceCmds,
@@ -27,6 +46,10 @@ from pytest_indigo.indigo.device.models import (
     ThermostatDevice,
 )
 from pytest_indigo.indigo.enums import (
+    DeviceSubTypes,
+    DimmerDeviceSubTypes,
+    RelayDeviceSubTypes,
+    SensorDeviceSubTypes,
     kAcctCommResult,
     kAllDeviceSel,
     kDateType,
@@ -57,9 +80,38 @@ from pytest_indigo.indigo.enums import (
     kX10AvButton,
     kX10Cmd,
 )
+from pytest_indigo.indigo.folder.commands import FolderCmds
+from pytest_indigo.indigo.folder.models import Folder
 from pytest_indigo.indigo.ids import IndigoIds
+from pytest_indigo.indigo.plugin import CallbackCompleteHandler, PluginInfo
 from pytest_indigo.indigo.plugin_base import IndigoLogger, PluginBase
-from pytest_indigo.indigo.server import ServerInfo
+from pytest_indigo.indigo.protocols import (
+    InsteonCmd,
+    InsteonCmdInterface,
+    X10Cmd,
+    X10CmdInterface,
+    ZWaveInterface,
+)
+from pytest_indigo.indigo.schedule.collection import ScheduleList
+from pytest_indigo.indigo.schedule.commands import EventScheduleCmds
+from pytest_indigo.indigo.schedule.models import Schedule
+from pytest_indigo.indigo.server import HostInfo, ServerInfo
+from pytest_indigo.indigo.trigger.collection import TriggerList
+from pytest_indigo.indigo.trigger.commands import (
+    EventTriggerCmds,
+    TriggerDevStateChangeCmds,
+    TriggerPluginEventCmds,
+    TriggerVarValChangeCmds,
+)
+from pytest_indigo.indigo.trigger.models import (
+    DeviceStateChangeTrigger,
+    PluginEventTrigger,
+    Trigger,
+    VarValueChangeTrigger,
+)
+from pytest_indigo.indigo.variable.collection import VariableList
+from pytest_indigo.indigo.variable.commands import VariableCmds
+from pytest_indigo.indigo.variable.models import Variable
 
 DEFAULT_API_VERSION = "3"
 """The Indigo Server plugin API version mocked when no other version is configured."""
@@ -127,15 +179,15 @@ class IndigoMock(ModuleType, Generic[PluginT]):
     # ---- Collections ----
     devices: DeviceList
     """Dict-like collection of all Indigo devices, keyed by device ID or name."""
-    # variables: VariableList
+    variables: VariableList
     """Dict-like collection of all Indigo variables, keyed by variable ID or name."""
-    # triggers: TriggerList
+    triggers: TriggerList
     """Dict-like collection of all Indigo triggers, keyed by trigger ID or name."""
-    # schedules: ScheduleList
+    schedules: ScheduleList
     """Dict-like collection of all Indigo schedules, keyed by schedule ID or name."""
-    # actionGroups: ActionGroupList
+    actionGroups: ActionGroupList
     """Dict-like collection of all Indigo action groups, keyed by ID or name."""
-    # controlPages: ControlPageList
+    controlPages: ControlPageList
     """Dict-like collection of all Indigo control pages, keyed by ID or name."""
 
     # ---- Device command interfaces ----
@@ -157,29 +209,29 @@ class IndigoMock(ModuleType, Generic[PluginT]):
     """Multi-I/O device command interface."""
 
     # ---- Other command interfaces ----
-    # variable: VariableCmds
+    variable: VariableCmds
     """Variable command interface."""
-    # trigger: EventTriggerCmds
+    trigger: EventTriggerCmds
     """Trigger command interface."""
-    # schedule: EventScheduleCmds
+    schedule: EventScheduleCmds
     """Schedule command interface."""
-    # actionGroup: ActionGroupCmds
+    actionGroup: ActionGroupCmds
     """Action group command interface."""
-    # controlPage: ControlPageCmds
+    controlPage: ControlPageCmds
     """Control page command interface."""
 
     # ---- Protocol interfaces ----
-    # insteon: InsteonCmdInterface
+    insteon: InsteonCmdInterface
     """INSTEON protocol command interface."""
-    # x10: X10CmdInterface
+    x10: X10CmdInterface
     """X10 protocol command interface."""
-    # zwave: ZWaveInterface
+    zwave: ZWaveInterface
     """Z-Wave protocol command interface."""
 
     # ---- Server / host interfaces ----
     server: ServerInfo
     """Indigo server properties and commands."""
-    # host: HostInfo
+    host: HostInfo
     """Internal host interface (not for plugin use)."""
 
     # ---- Active plugin instance ----
@@ -192,14 +244,83 @@ class IndigoMock(ModuleType, Generic[PluginT]):
     """
 
     # ---- Debug / plugin mode constants ----
-    kPluginDebugMode_none: int
+    kPluginDebugMode_none = 0
     """Plugin debug mode: no debugging."""
-    kPluginDebugMode_debugPdb: int
+    kPluginDebugMode_debugPdb = 100
     """Plugin debug mode: use pdb debugger."""
-    kPluginDebugMode_debugPudb: int
+    kPluginDebugMode_debugPudb = 101
     """Plugin debug mode: use pudb debugger."""
-    kPluginDebugMode_debugPyCharm: int
+    kPluginDebugMode_debugPyCharm = 102
     """Plugin debug mode: use PyCharm remote debugger."""
+
+    # ---- Device sub-type constants ----
+    kRelayDeviceSubType: RelayDeviceSubTypes
+    """String sub-type constants for relay devices (indigo.kRelayDeviceSubType.*)."""
+    kDimmerDeviceSubType: DimmerDeviceSubTypes
+    """String sub-type constants for dimmer devices (indigo.kDimmerDeviceSubType.*)."""
+    kSensorDeviceSubType: SensorDeviceSubTypes
+    """String sub-type constants for sensor devices (indigo.kSensorDeviceSubType.*)."""
+    kDeviceSubType: DeviceSubTypes
+    """String sub-type constants for generic devices (indigo.kDeviceSubType.*)."""
+
+    # ---- Classes and submodules ----
+    RelayDeviceSubTypes = RelayDeviceSubTypes
+    DimmerDeviceSubTypes = DimmerDeviceSubTypes
+    SensorDeviceSubTypes = SensorDeviceSubTypes
+    DeviceSubTypes = DeviceSubTypes
+    VariableList = VariableList
+    TriggerList = TriggerList
+    ScheduleList = ScheduleList
+    ActionGroupList = ActionGroupList
+    ControlPageList = ControlPageList
+    Variable = Variable
+    VariableCmds = VariableCmds
+    Event = Event
+    Trigger = Trigger
+    PluginEventTrigger = PluginEventTrigger
+    DeviceStateChangeTrigger = DeviceStateChangeTrigger
+    VarValueChangeTrigger = VarValueChangeTrigger
+    EventTriggerCmds = EventTriggerCmds
+    TriggerDevStateChangeCmds = TriggerDevStateChangeCmds
+    TriggerVarValChangeCmds = TriggerVarValChangeCmds
+    TriggerPluginEventCmds = TriggerPluginEventCmds
+    Schedule = Schedule
+    EventScheduleCmds = EventScheduleCmds
+    ActionGroup = ActionGroup
+    ActionGroupCmds = ActionGroupCmds
+    ControlPage = ControlPage
+    ControlPageCmds = ControlPageCmds
+    BaseAction = BaseAction
+    PluginAction = PluginAction
+    UniversalAction = UniversalAction
+    DeviceAction = DeviceAction
+    ThermostatAction = ThermostatAction
+    SensorAction = SensorAction
+    SprinklerAction = SprinklerAction
+    SpeedControlAction = SpeedControlAction
+    InsteonCmd = InsteonCmd
+    InsteonCmdInterface = InsteonCmdInterface
+    X10Cmd = X10Cmd
+    X10CmdInterface = X10CmdInterface
+    ZWaveInterface = ZWaveInterface
+    PluginInfo = PluginInfo
+    CallbackCompleteHandler = CallbackCompleteHandler
+    HostInfo = HostInfo
+    ElemKey = ElemKey
+    BaseElem = BaseElem
+    Folder = Folder
+    FolderCmds = FolderCmds
+    DeviceList = DeviceList
+    DeviceCmds = DeviceCmds
+    RelayDeviceCmds = RelayDeviceCmds
+    DimmerDeviceCmds = DimmerDeviceCmds
+    SensorDeviceCmds = SensorDeviceCmds
+    SpeedControlDeviceCmds = SpeedControlDeviceCmds
+    ThermostatDeviceCmds = ThermostatDeviceCmds
+    SprinklerDeviceCmds = SprinklerDeviceCmds
+    MultiIODeviceCmds = MultiIODeviceCmds
+    ServerInfo = ServerInfo
+    utils = utils
 
     def __init__(self):
         self.reset()
@@ -214,11 +335,11 @@ class IndigoMock(ModuleType, Generic[PluginT]):
 
         # ---- Collections ----
         self.devices = DeviceList(ids=self.ids)
-        # self.variables = VariableList(ids=self.ids)
-        # self.triggers = TriggerList(ids=self.ids)
-        # self.schedules = ScheduleList(ids=self.ids)
-        # self.actionGroups = ActionGroupList(ids=self.ids)
-        # self.controlPages = ControlPageList(ids=self.ids)
+        self.variables = VariableList(ids=self.ids)
+        self.triggers = TriggerList(ids=self.ids)
+        self.schedules = ScheduleList(ids=self.ids)
+        self.actionGroups = ActionGroupList(ids=self.ids)
+        self.controlPages = ControlPageList(ids=self.ids)
 
         # ---- Device command interfaces ----
         self.device = DeviceCmds()
@@ -231,19 +352,26 @@ class IndigoMock(ModuleType, Generic[PluginT]):
         self.iodevice = MultiIODeviceCmds()
 
         # ---- Other command interfaces ----
-        # self.variable = VariableCmds()
-        # self.trigger = EventTriggerCmds()
-        # self.schedule = EventScheduleCmds()
-        # self.actionGroup = ActionGroupCmds()
-        # self.controlPage = ControlPageCmds()
+        self.variable = VariableCmds()
+        self.trigger = EventTriggerCmds()
+        self.schedule = EventScheduleCmds()
+        self.actionGroup = ActionGroupCmds()
+        self.controlPage = ControlPageCmds()
 
         # ---- Protocol interfaces ----
-        # self.insteon = InsteonCmdInterface()
-        # self.x10 = X10CmdInterface()
-        # self.zwave = ZWaveInterface()
+        self.insteon = InsteonCmdInterface()
+        self.x10 = X10CmdInterface()
+        self.zwave = ZWaveInterface()
 
         # ---- Server / host interfaces ----
         self.server = ServerInfo(api_version=api_version)
+        self.host = HostInfo()
+
+        # ---- Device sub-type constants ----
+        self.kRelayDeviceSubType = RelayDeviceSubTypes()
+        self.kDimmerDeviceSubType = DimmerDeviceSubTypes()
+        self.kSensorDeviceSubType = SensorDeviceSubTypes()
+        self.kDeviceSubType = DeviceSubTypes()
 
         # ---- Active plugin instance ----
         # Until the plugin under test is assigned, the active plugin is a bare PluginBase
