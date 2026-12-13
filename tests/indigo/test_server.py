@@ -102,6 +102,34 @@ class TestLog:
         plugin = PluginBase("com.example.pytest", "Pytest", "1.0.0", Dict())
         plugin.logger.error("something went wrong")
 
+    @pytest.mark.parametrize("indigo_api_version", ["1.8", "2.3"])
+    def test_plugin_logger_works_below_2_4(self, indigo: IndigoMock):
+        """The handler leaves level out where Indigo's log() doesn't have it, so logging doesn't raise."""
+        plugin = PluginBase("com.example.pytest", "Pytest", "1.0.0", Dict())
+        calls = []
+        indigo.server.log = lambda *args, **kwargs: calls.append(kwargs)
+
+        plugin.logger.error("something went wrong")
+
+        assert [set(call) for call in calls] == [{"message", "type"}]
+
+    @pytest.mark.parametrize("indigo_api_version", ["2.4", "3"])
+    def test_plugin_logger_passes_level_from_2_4(self, indigo: IndigoMock):
+        plugin = PluginBase("com.example.pytest", "Pytest", "1.0.0", Dict())
+        calls = []
+        indigo.server.log = lambda *args, **kwargs: calls.append(kwargs)
+
+        plugin.logger.error("something went wrong")
+
+        assert [call["level"] for call in calls] == [logging.ERROR]
+
+    @pytest.mark.parametrize("indigo_api_version", ["1.8", "2.3"])
+    def test_level_is_refused_below_2_4(self, indigo: IndigoMock):
+        with pytest.raises(ApiVersionException, match="level parameter"):
+            indigo.server.log("message", level=logging.ERROR)
+
+        assert indigo.server.log("message") is None
+
     def test_is_not_flagged_as_empty(self):
         """The audit and --scaffold treat an empty body as unimplemented, which would make log() raise again."""
         assert classify_function(ServerInfo.log) is Status.IMPLEMENTED

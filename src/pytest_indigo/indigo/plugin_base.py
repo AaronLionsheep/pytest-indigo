@@ -4,7 +4,7 @@ import logging
 import threading
 from typing import TYPE_CHECKING, Any, Tuple  # noqa: UP035
 
-from pytest_indigo.decorators import does_nothing
+from pytest_indigo.decorators import api_version_at_least, does_nothing
 from pytest_indigo.indigo.collections import Dict
 from pytest_indigo.indigo.trigger.models import PluginEventTrigger
 
@@ -48,9 +48,9 @@ class IndigoLogHandler(logging.Handler):
     def emit(self, record: logging.LogRecord) -> None:
         from pytest_indigo import indigo_mock as indigo
 
-        indigo.server.log(
-            message=self.format(record), type=self.display_name, level=record.levelno
-        )
+        # Indigo's log() only takes a level from api 2.4, so an older server gets the message without one
+        extra = {"level": record.levelno} if api_version_at_least("2.4") else {}
+        indigo.server.log(message=self.format(record), type=self.display_name, **extra)
 
 
 class PluginBase:
