@@ -4,7 +4,9 @@ from pathlib import Path
 
 from . import (
     DEFAULT_STUBS,
+    ScaffoldError,
     run,
+    run_scaffold,
     run_usage,
     to_json,
     to_markdown,
@@ -36,6 +38,14 @@ def main(argv: list[str] | None = None) -> int:
         help="scan these plugin folders for the Indigo APIs they use, instead of reporting coverage",
     )
     parser.add_argument(
+        "--scaffold",
+        action="store_true",
+        help=(
+            "edit the mock in place: add @not_implemented to empty members, and add missing members with the "
+            "stubs' signatures"
+        ),
+    )
+    parser.add_argument(
         "--json", action="store_true", help="write JSON instead of Markdown"
     )
     parser.add_argument(
@@ -48,6 +58,13 @@ def main(argv: list[str] | None = None) -> int:
 
     if not (args.stubs / "__init__.pyi").is_file():
         parser.error(f"no Indigo stubs found at {args.stubs}; pass --stubs")
+
+    if args.scaffold:
+        if args.usage or args.json or args.output:
+            parser.error(
+                "--scaffold can't be combined with --usage, --json or --output"
+            )
+        return scaffold_command(args.stubs)
 
     if args.usage:
         missing = [path for path in args.usage if not Path(path).is_dir()]
@@ -68,6 +85,27 @@ def main(argv: list[str] | None = None) -> int:
     else:
         sys.stdout.write(text)
 
+    return 0
+
+
+def scaffold_command(stubs: Path) -> int:
+    try:
+        plan = run_scaffold(stubs)
+    except ScaffoldError as error:
+        sys.stderr.write(f"error: {error}\n")
+        return 1
+
+    changed = plan.apply()
+    lines = [
+        f"Added @not_implemented to {len(plan.decorated)} empty members.",
+        f"Added {len(plan.added)} missing members.",
+    ]
+    if changed:
+        lines += ["", "Changed:", *[f"  {path}" for path in changed]]
+        lines += ["", "Format them with: ruff format && ruff check --fix"]
+    if plan.skipped:
+        lines += ["", "Skipped:", *[f"  {reason}" for reason in plan.skipped]]
+    sys.stdout.write("\n".join(lines) + "\n")
     return 0
 
 

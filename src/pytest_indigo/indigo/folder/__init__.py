@@ -1,2 +1,2 @@
 from .commands import FolderCmds as FolderCmds
-from .model import Folder as Folder
+from .models import Folder as Folder

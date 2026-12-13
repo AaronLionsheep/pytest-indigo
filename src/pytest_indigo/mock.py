@@ -1,8 +1,9 @@
 from types import ModuleType
-from typing import Generic
+from typing import Any, Generic
 
 from typing_extensions import TypeVar
 
+from pytest_indigo.decorators import not_implemented
 from pytest_indigo.indigo import Dict, List
 from pytest_indigo.indigo.device.collection import DeviceList
 from pytest_indigo.indigo.device.commands import (
@@ -249,3 +250,27 @@ class IndigoMock(ModuleType, Generic[PluginT]):
         self.activePlugin = PluginBase(  # type: ignore[assignment]
             "com.pytest-indigo.plugin", "pytest-indigo", "0.0.0", Dict()
         )
+
+    @not_implemented
+    def debugger(self) -> None:
+        """
+        Drop into the configured Python debugger (pdb, pudb, or PyCharm remote debugger)
+        based on the current debug mode. No-op if debug mode is none.
+        Defined in indigo_base.py.
+        """
+
+    @not_implemented
+    def rawServerCommand(self, name: str, args: Any = None) -> None:
+        """
+        Sends the raw named command to the server. Optional argument
+        args can be: boolean, integer, float, string, or dict.
+        Only use if directed by developer support.
+        """
+
+    @not_implemented
+    def rawServerRequest(self, name: str, args: Any = None) -> Any:
+        """
+        Sends the raw named request to the server. Optional argument
+        args can be: boolean, integer, float, string, or dict.
+        Only use if directed by developer support.
+        """

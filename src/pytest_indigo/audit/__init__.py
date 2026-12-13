@@ -8,6 +8,7 @@ from pathlib import Path
 
 from .report import summarize, to_json, to_markdown
 from .resolve import AuditResult, ClassResult, MemberResult, ModuleResult, Status, audit
+from .scaffold import Scaffold, ScaffoldError, scaffold
 from .stubs import Kind, StubClass, StubMember, StubModule, read_stubs
 from .usage import UsageResult, scan
 from .usage_report import to_usage_json, to_usage_markdown
@@ -21,6 +22,14 @@ def run(stubs: Path = DEFAULT_STUBS) -> AuditResult:
     from pytest_indigo.mock import IndigoMock
 
     return audit(read_stubs(stubs), IndigoMock())
+
+
+def run_scaffold(stubs: Path = DEFAULT_STUBS) -> Scaffold:
+    """Plan the edits that scaffold a fresh ``IndigoMock`` from the stubs at ``stubs``. Call ``apply()`` to write them."""
+    from pytest_indigo.mock import IndigoMock
+
+    mock = IndigoMock()
+    return scaffold(stubs, audit(read_stubs(stubs), mock), mock)
 
 
 def run_usage(paths: list[Path], stubs: Path = DEFAULT_STUBS) -> UsageResult:
@@ -38,6 +47,8 @@ __all__ = [
     "Kind",
     "MemberResult",
     "ModuleResult",
+    "Scaffold",
+    "ScaffoldError",
     "Status",
     "StubClass",
     "StubMember",
@@ -46,7 +57,9 @@ __all__ = [
     "audit",
     "read_stubs",
     "run",
+    "run_scaffold",
     "run_usage",
+    "scaffold",
     "scan",
     "summarize",
     "to_json",

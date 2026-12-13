@@ -23,6 +23,7 @@ class ServerInfo:
 
     # ---- Properties (read-only) ----
     @property
+    @not_implemented
     def address(self) -> str:
         """IP address of the currently connected Indigo Server."""
 
@@ -32,22 +33,27 @@ class ServerInfo:
         return self._api_version
 
     @property
+    @not_implemented
     def connectionGood(self) -> bool:
         """True if the connection to the Indigo Server is currently good."""
 
     @property
+    @not_implemented
     def licenseStatus(self) -> kLicenseStatus:
         """License status (one of indigo.kLicenseStatus.*)."""
 
     @property
+    @not_implemented
     def portNum(self) -> int:
         """Port number of the currently connected Indigo Server."""
 
     @property
+    @not_implemented
     def version(self) -> str:
         """Version string of the currently connected Indigo Server."""
 
     # ---- Commands ----
+    @not_implemented
     def broadcastToSubscribers(
         self, messageName: str, props: Dict | dict | None = None
     ) -> None:
@@ -57,18 +63,21 @@ class ServerInfo:
     def _getWSS() -> Dict:
         """Internal: return the web server settings dict. Only callable from the Web Server plugin."""
 
+    @not_implemented
     def calculateSunrise(self, date: datetime.date | None = None) -> datetime.datetime:
         """
         Return a datetime representing sunrise for the given date,
         or the next sunrise if no date is provided.
         """
 
+    @not_implemented
     def calculateSunset(self, date: datetime.date | None = None) -> datetime.datetime:
         """
         Return a datetime representing sunset for the given date,
         or the next sunset if no date is provided.
         """
 
+    @not_implemented
     def getEventLogList(
         self,
         returnAsList: bool = False,
@@ -106,6 +115,7 @@ class ServerInfo:
     def getLatitudeAndLongitude(self) -> Tuple[float, float]:  # noqa: UP006
         """Return (latitude, longitude) as a tuple of floats."""
 
+    @not_implemented
     def getPlugin(self, pluginId: str) -> PluginInfo:
         """Return a PluginInfo object for the given plugin ID."""
 
@@ -129,6 +139,7 @@ class ServerInfo:
         Pass filter="indigo.ignoreBluetooth" to exclude Bluetooth ports.
         """
 
+    @not_implemented
     def getTime(self) -> datetime.datetime:
         """Return a datetime representing the server's current time."""
 
@@ -139,6 +150,7 @@ class ServerInfo:
         Order: reflector URL > Bonjour name > localhost. No trailing slash.
         """
 
+    @not_implemented
     def log(
         self,
         message: str,
@@ -155,6 +167,7 @@ class ServerInfo:
     def removeAllDelayedActions(self) -> None:
         """Remove all currently scheduled delayed actions."""
 
+    @not_implemented
     def restartPlugin(self, message: str, isError: bool = False) -> None:
         """
         Tell the server to restart this plugin process.
@@ -181,17 +194,20 @@ class ServerInfo:
     def speak(self, text: str, waitUntilDone: bool = True) -> None:
         """Speak a text string using the built-in speech synthesizer."""
 
+    @not_implemented
     def stopPlugin(self, message: str, isError: bool = False) -> None:
         """
         Tell the server to shut down this plugin process (leaves plugin enabled
         but stopped). Can only be called from within a plugin.
         """
 
+    @not_implemented
     def subscribeToLogBroadcasts(self) -> None:
         """
         Subscribe to all server event log broadcasts. Plugin's logBroadcast()
         method will be called for each log entry.
         """
 
+    @not_implemented
     def waitUntilIdle(self) -> None:
         """Block until the server has completed event processing and command sending."""
