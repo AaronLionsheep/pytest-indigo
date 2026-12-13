@@ -22,9 +22,9 @@ Coverage is the share of members that are implemented:
 
 | Status | Members |
 |---|---:|
-| 🟢 Implemented | 596 |
+| 🟢 Implemented | 598 |
 | 🟡 Partial | 3 |
-| 🔴 Not implemented | 521 |
+| 🔴 Not implemented | 519 |
 | 🔴 Empty | 1 |
 | 🔴 Missing | 54 |
 | **Total** | **1175** |
@@ -33,7 +33,7 @@ Signature drift: 1 member's parameters differ from the stub's, listed under thei
 
 | API | Coverage | Implemented |
 |---|---|---:|
-| **Total** | 🟨⁠🟨⁠🟨⁠🟨⁠🟨⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 50% | 596 / 1175 |
+| **Total** | 🟨⁠🟨⁠🟨⁠🟨⁠🟨⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 50% | 598 / 1175 |
 | **[All elements](#all-elements)** | 🟨⁠🟨⁠🟨⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 39% | 9 / 23 |
 | [Every element](#every-element) | 🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩 100% | 8 / 8 |
 | [Every collection](#every-collection) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 6% | 1 / 15 |
@@ -93,10 +93,10 @@ Signature drift: 1 member's parameters differ from the stub's, listed under thei
 | [`indigo.<collection>.folders`](#indigocollectionfolders) | 🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩 100% | 17 / 17 |
 | [`indigo.Folder`](#indigofolder) | 🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩 100% | 4 / 4 |
 | | | |
-| **[Server](#server)** | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 8% | 5 / 60 |
-| [`indigo.server.*`](#indigoserver) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 9% | 3 / 32 |
+| **[Server](#server)** | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 11% | 7 / 60 |
+| [`indigo.server.*`](#indigoserver) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 12% | 4 / 32 |
 | [`indigo.host.*`](#indigohost) | 🟥⁠🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 20% | 1 / 5 |
-| [`indigo.PluginInfo`](#indigoplugininfo) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 4% | 1 / 23 |
+| [`indigo.PluginInfo`](#indigoplugininfo) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 8% | 2 / 23 |
 | | | |
 | **[Plugins](#plugins)** | 🟨⁠🟨⁠🟨⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 30% | 26 / 85 |
 | [`indigo.PluginBase`](#indigopluginbase) | 🟨⁠🟨⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 29% | 23 / 78 |
@@ -1072,11 +1072,11 @@ Also has the members of [Every element](#every-element).
 
 ## Server
 
-Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 8%: 5 implemented, 1 partial, 54 not implemented, 0 empty, 0 missing.
+Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 11%: 7 implemented, 1 partial, 52 not implemented, 0 empty, 0 missing.
 
 ### `indigo.server.*`
 
-Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 9%: 3 implemented, 1 partial, 28 not implemented, 0 empty, 0 missing.
+Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 12%: 4 implemented, 1 partial, 27 not implemented, 0 empty, 0 missing.
 
 Stub class `ServerInfo`, mocked by `pytest_indigo.indigo.server.ServerInfo`, found through `indigo.ServerInfo`.
 
@@ -1099,7 +1099,7 @@ Stub class `ServerInfo`, mocked by `pytest_indigo.indigo.server.ServerInfo`, fou
 | `getInstallFolderPath` | method | 🔴 Not implemented |
 | `getLogsFolderPath` | method | 🔴 Not implemented |
 | `getLatitudeAndLongitude` | method | 🔴 Not implemented |
-| `getPlugin` | method | 🔴 Not implemented |
+| `getPlugin` | method | 🟢 Implemented |
 | `getPluginList` | method | 🟡 Partial |
 | `getReflectorURL` | method | 🔴 Not implemented |
 | `getSerialPorts` | method | 🔴 Not implemented |
@@ -1133,7 +1133,7 @@ Stub class `HostInfo`, mocked by `pytest_indigo.indigo.server.HostInfo`, found t
 
 ### `indigo.PluginInfo`
 
-Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 4%: 1 implemented, 0 partial, 22 not implemented, 0 empty, 0 missing.
+Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 8%: 2 implemented, 0 partial, 21 not implemented, 0 empty, 0 missing.
 
 Returned by `indigo.server.getPlugin()` and `indigo.server.getPluginList()`.
 
@@ -1142,7 +1142,7 @@ Stub class `PluginInfo`, mocked by `pytest_indigo.indigo.plugin.PluginInfo`, fou
 | Member | Kind | Status |
 |---|---|---|
 | `indigo.PluginInfo` | class | 🟢 Implemented |
-| `pluginId` | property | 🔴 Not implemented |
+| `pluginId` | property | 🟢 Implemented |
 | `pluginDisplayName` | property | 🔴 Not implemented |
 | `pluginFolderPath` | property | 🔴 Not implemented |
 | `pluginVersion` | property | 🔴 Not implemented |

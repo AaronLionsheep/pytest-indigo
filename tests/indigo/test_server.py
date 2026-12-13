@@ -51,6 +51,23 @@ class TestGetPluginList:
             assert indigo.server.getPluginList() == []
 
 
+# MARK: getPlugin()
+class TestGetPlugin:
+    def test_returns_plugin_info(self, indigo: IndigoMock):
+        plugin = indigo.server.getPlugin("com.flyingdiver.indigoplugin.mqtt")
+
+        assert isinstance(plugin, indigo.PluginInfo)
+        assert plugin.pluginId == "com.flyingdiver.indigoplugin.mqtt"
+
+    def test_is_implemented(self):
+        """Plugins call it in __init__, so raising would break every test of the plugin"""
+        assert classify_function(ServerInfo.getPlugin) is Status.IMPLEMENTED
+
+    def test_other_members_are_not_implemented(self, indigo: IndigoMock):
+        with pytest.raises(NotImplementedException):
+            indigo.server.getPlugin("com.example.other").isEnabled()
+
+
 # MARK: log()
 class TestLog:
     @pytest.mark.parametrize(

@@ -117,9 +117,10 @@ class ServerInfo:
     def getLatitudeAndLongitude(self) -> Tuple[float, float]:  # noqa: UP006
         """Return (latitude, longitude) as a tuple of floats."""
 
-    @not_implemented
     def getPlugin(self, pluginId: str) -> PluginInfo:
         """Return a PluginInfo object for the given plugin ID."""
+        # Like Indigo, this works for any ID, even of a plugin that isn't installed
+        return PluginInfo(pluginId)
 
     @min_api_version("2.4")
     @partially_implemented("An empty list is always returned.")
