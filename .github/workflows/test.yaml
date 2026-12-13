@@ -44,6 +44,28 @@ jobs:
           include-hidden-files: true
           if-no-files-found: error
 
+  audit:
+    name: Coverage Audit
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: 3.13
+
+      - name: Install pytest-indigo
+        run: pip install -e .
+
+      # Fails if a mock member is empty or missing, or if INDIGO_COVERAGE.md or INDIGO_COVERAGE.json is out of date
+      - name: Check the mock against the stubs
+        run: python -m pytest_indigo.audit --check
+
   coverage:
     name: Coverage
     needs: unit
