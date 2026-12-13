@@ -67,6 +67,18 @@ class BaseElem:
     def _active_plugin(self) -> str:
         return self.__active_plugin_id() if self.__active_plugin_id else ""
 
+    def _owned_by_active_plugin(self) -> bool:
+        """
+        Whether the active plugin owns this element, so it may change what only the owner can.
+
+        An element that isn't in a collection yet has no active plugin to compare with, and one without an owner
+        (a device a test creates without a plugin id) has nothing to compare, so both count as owned.
+        """
+        if self.__active_plugin_id is None or not self._owner_plugin():
+            return True
+
+        return self._active_plugin() == self._owner_plugin()
+
     def _owner_plugin(self) -> str:
         """The id of the plugin that owns this element. Only devices have an owner."""
         return ""

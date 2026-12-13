@@ -12,6 +12,10 @@ _ELEMENT_PROPERTIES = ("name", "description", "remoteDisplay")
 """Properties every element has, and replaceOnServer() pushes."""
 
 
+def _read_only(name: str) -> AttributeError:
+    return AttributeError(f'the attribute "{name}" is read-only on this instance')
+
+
 class _Field(property):
     """
     A device property backed by a value in the device's ``_fields``.
@@ -31,12 +35,14 @@ class _Field(property):
         writable: bool = False,
         local: bool = False,
         min_api: str | None = None,
+        non_owner: Callable[[str], Exception] | None = None,
     ):
         super().__init__(doc=doc.strip())
         self.__doc__ = doc.strip()
         self.name = ""
         self.pushed = writable
         self.min_api = min_api
+        self.non_owner = non_owner
         self.__settable = writable or local
         self.__default = default
         self.__factory = factory
@@ -52,6 +58,9 @@ class _Field(property):
             return instance._fields[name]
 
         def set(instance: "Device", value: Any) -> None:
+            if self.non_owner and not instance._owned_by_active_plugin():
+                raise self.non_owner(name)
+
             instance._fields[name] = value
 
         accessors = []
@@ -149,14 +158,41 @@ class Device(BaseElem):
         kProtocol.Plugin,
         """Protocol used by this device (one of indigo.kProtocol.*).""",
     )
-    model = _Field("", """Model name string.""", writable=True)
-    subType = _Field(0, """Device sub-type integer.""", writable=True)
-    subModel = _Field("", """Sub-model name string.""", writable=True)
-    version = _Field("", """Device version string.""", writable=True)
+    # Checked on a real server, from a script that doesn't own the device. Whether the owning plugin can really set
+    # these is not confirmed, the mock lets it.
+    model = _Field(
+        "",
+        """Model name string.""",
+        writable=True,
+        non_owner=lambda name: TypeError("model name updating of devices is private"),
+    )
+    subType = _Field(
+        0,
+        """Device sub-type integer.""",
+        writable=True,
+        non_owner=lambda name: TypeError(
+            "sub-type name updating of devices is private"
+        ),
+    )
+    subModel = _Field(
+        "",
+        """Sub-model name string.""",
+        writable=True,
+        non_owner=lambda name: TypeError(
+            "sub-type name updating of devices is private"
+        ),
+    )
+    version = _Field(
+        "",
+        """Device version string.""",
+        writable=True,
+        non_owner=_read_only,
+    )
     address = _Field(
         "",
         """Protocol address string (e.g. INSTEON address "AA.BB.CC").""",
         writable=True,
+        non_owner=_read_only,
     )
     deviceTypeId = _Field("", """Plugin-defined device type ID string.""")
     pluginId = _Field("", """ID of the plugin that owns this device.""")
@@ -273,7 +309,11 @@ class Device(BaseElem):
 
         for target in self._targets():
             for name in pushed:
-                setattr(target, name, deepcopy(getattr(self, name)))
+                # The fields go through _fields, since the setters only let the owning plugin change them
+                if name in _ELEMENT_PROPERTIES:
+                    setattr(target, name, deepcopy(getattr(self, name)))
+                else:
+                    target._fields[name] = deepcopy(self._fields[name])
 
     def replacePluginPropsOnServer(self, newProps: dict) -> None:
         """Replace the entire pluginProps dict on the server."""
@@ -312,7 +352,13 @@ class Device(BaseElem):
         Update a single device state on the server, and on this copy of the device. The UI value is kept
         as the state ``<key>.ui``. A float rounds to *decimalPlaces*, and formats with them if there is no UI value.
         """
+        self._check_state_owner()
         self._update_state(key, value, uiValue, clearErrorState, decimalPlaces)
+
+    def _check_state_owner(self) -> None:
+        # Checked on a real server, from a script that doesn't own the device
+        if not self._owned_by_active_plugin():
+            raise TypeError("state value updating of plugin devices is private")
 
     def _update_state(
         self,
@@ -351,6 +397,8 @@ class Device(BaseElem):
         Each dict in stateList should have keys: 'key', 'value', and optionally
         'uiValue', 'decimalPlaces'.
         """
+        self._check_state_owner()
+
         for state in stateList:
             self._update_state(
                 state["key"],

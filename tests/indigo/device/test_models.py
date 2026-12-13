@@ -507,3 +507,138 @@ class TestProps:
         assert server.sharedProps == {"s": [1]}
         assert dev.sharedProps == {"s": [1]}
         assert isinstance(dev.sharedProps, Dict)
+
+
+# MARK: ownership
+class TestOwnership:
+    """Messages checked on a real server, from a script that doesn't own the device"""
+
+    @pytest.fixture(params=["local", "server"])
+    def mine(self, request, env, server, dev) -> Device:
+        return dev if request.param == "local" else server
+
+    @pytest.fixture(params=["local", "server"])
+    def theirs(self, request, env) -> Device:
+        server = env.add(pluginId=OTHER, deviceTypeId="thing")
+        return env.devices[server.id] if request.param == "local" else server
+
+    @pytest.mark.parametrize(
+        "field, value, exception, message",
+        [
+            ("model", "M", TypeError, "model name updating of devices is private"),
+            (
+                "subModel",
+                "S",
+                TypeError,
+                "sub-type name updating of devices is private",
+            ),
+            ("subType", 3, TypeError, "sub-type name updating of devices is private"),
+            (
+                "version",
+                "1.0",
+                AttributeError,
+                'the attribute "version" is read-only on this instance',
+            ),
+            (
+                "address",
+                "AA",
+                AttributeError,
+                'the attribute "address" is read-only on this instance',
+            ),
+        ],
+    )
+    def test_fields(self, mine, theirs, field, value, exception, message):
+        with pytest.raises(exception) as error:
+            setattr(theirs, field, value)
+
+        assert str(error.value) == message
+        assert getattr(theirs, field) != value
+        assert getattr(theirs._server_object(), field) != value
+
+        setattr(mine, field, value)
+
+        assert getattr(mine, field) == value
+
+    def test_other_fields_can_still_be_set(self, theirs):
+        theirs.configured = False
+        theirs.displayStateId = "x"
+
+        assert theirs.configured is False
+
+    def test_owner_pushes_the_fields(self, env, server, dev):
+        dev.model = "M"
+        dev.version = "1"
+        dev.replaceOnServer()
+
+        assert (server.model, server.version) == ("M", "1")
+
+    def test_replace_on_server_does_not_need_the_setters(self, theirs):
+        theirs._fields["model"] = "M"
+        theirs.name = "renamed"
+        theirs.replaceOnServer()
+
+        assert theirs._server_object().model == "M"
+        assert theirs._server_object().name == "renamed"
+
+    @pytest.mark.parametrize("kwargs", [{}, {"decimalPlaces": 1}, {"uiValue": "one"}])
+    def test_update_state(self, mine, theirs, kwargs):
+        with pytest.raises(TypeError) as error:
+            theirs.updateStateOnServer("a", 1.23, **kwargs)
+
+        assert str(error.value) == "state value updating of plugin devices is private"
+        assert theirs.states == {}
+        assert theirs._server_object().states == {}
+
+        mine.updateStateOnServer("a", 1.23, **kwargs)
+
+        assert mine.states["a"] in (1.23, 1.2)
+
+    def test_update_states(self, mine, theirs):
+        with pytest.raises(
+            TypeError, match="state value updating of plugin devices is private"
+        ):
+            theirs.updateStatesOnServer([{"key": "a", "value": 1}])
+
+        assert theirs._server_object().states == {}
+
+        mine.updateStatesOnServer([{"key": "a", "value": 1}])
+
+        assert mine._server_object().states == {"a": 1}
+
+    def test_non_owner_changes_nothing(self, theirs):
+        theirs._seed(errorState="bad")
+
+        with pytest.raises(TypeError):
+            theirs.updateStateOnServer("a", 1)
+
+        assert theirs._server_object().errorState == "bad"
+        assert theirs._server_object().states == {}
+
+    def test_the_mock_itself_is_not_checked(self, theirs):
+        theirs._seed(model="M", batteryLevel=5, states={"a": 1})
+        theirs.refreshFromServer()
+
+        assert (theirs.model, theirs.batteryLevel, theirs.states) == ("M", 5, {"a": 1})
+
+    def test_follows_the_active_plugin(self, env, server):
+        env.plugin_id = OTHER
+
+        with pytest.raises(TypeError):
+            env.devices[server.id].updateStateOnServer("a", 1)
+
+        env.plugin_id = ME
+        env.devices[server.id].updateStateOnServer("a", 1)
+
+    def test_unbound_device_counts_as_owned(self):
+        dev = Device.__create__(1, "dev", pluginId=ME)
+        dev.model = "M"
+        dev.updateStateOnServer("a", 1)
+
+        assert (dev.model, dev.states) == ("M", {"a": 1})
+
+    def test_device_without_a_plugin_id_counts_as_owned(self, env):
+        dev = env.devices[env.add(pluginId="").id]
+        dev.model = "M"
+        dev.updateStatesOnServer([{"key": "a", "value": 1}])
+
+        assert (dev.model, dev.states) == ("M", {"a": 1})
