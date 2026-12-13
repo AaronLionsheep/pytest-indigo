@@ -585,6 +585,23 @@ class TestMissingMembers:
         assert second.edits == {}
         assert second.added == []
 
+    def test_member_inherited_from_the_standard_library_is_added(self, project):
+        found = project(
+            "class Encoder:\n    def default(self, o: object) -> object: ...\n",
+            module_text(
+                "class Encoder(json.JSONEncoder):\n    pass",
+                exports={"Encoder": "Encoder"},
+                header=f"{HEADER}\nimport json",
+            ),
+        )
+
+        again = scaffolded(found)
+
+        assert found.plan().added == ["indigo.Encoder.default"]
+        with pytest.raises(NotImplementedException):
+            again.mock.Encoder().default(object())
+        assert again.plan().edits == {}
+
     def test_into_a_nested_runtime_class(self, project):
         found = project(
             "class Device:\n    def go(self) -> None: ...\n",

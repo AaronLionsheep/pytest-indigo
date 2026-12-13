@@ -543,7 +543,10 @@ class TestToMarkdown:
             "- 🟡 **Partial**: works in part, and warns with `PartiallyImplementedWarning` when used.",
             "- 🔴 **Not implemented**: raises `NotImplementedException` when used.",
             "- 🔴 **Empty**: the body is only a docstring, `...` or `pass`, so it returns `None` silently.",
-            "- 🔴 **Missing**: not in the mock.",
+            (
+                "- 🔴 **Missing**: not in the mock, or only inherited from outside it, such as from the "
+                "standard library."
+            ),
             (
                 "- ⚪ **Not in Indigo**: the stubs declare it, but Indigo doesn't define it either, so the mock "
                 "leaves it out. The reason is listed under its entry."

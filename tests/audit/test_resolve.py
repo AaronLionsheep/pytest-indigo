@@ -1,4 +1,5 @@
 import ast
+import json
 import sys
 import textwrap
 from types import SimpleNamespace
@@ -684,6 +685,67 @@ class TestAuditClassMembers:
         )
 
         assert statuses(classes["indigo.Thing"].members) == {"run": Status.IMPLEMENTED}
+
+    def test_member_inherited_from_the_standard_library_is_missing(self):
+        """Indigo's JSONDateEncoder.default converts datetimes; json.JSONEncoder.default raises TypeError."""
+
+        class Encoder(json.JSONEncoder):
+            def encode(self, o):
+                return super().encode(o)
+
+        classes = audit_classes(
+            """
+            class Encoder:
+                def default(self, o): ...
+                def encode(self, o): ...
+                def iterencode(self, o): ...
+            """,
+            SimpleNamespace(Encoder=Encoder),
+        )
+
+        (default, encode, iterencode) = classes["indigo.Encoder"].members
+        assert (default.status, default.drift) == (Status.MISSING, ())
+        assert encode.status is Status.IMPLEMENTED
+        assert iterencode.status is Status.MISSING
+
+    def test_member_inherited_from_a_builtin_is_missing(self):
+        class ValidationError(Exception):
+            pass
+
+        classes = audit_classes(
+            "class ValidationError:\n    def __init__(self, message): ...",
+            SimpleNamespace(ValidationError=ValidationError),
+        )
+
+        assert statuses(classes["indigo.ValidationError"].members) == {
+            "__init__": Status.MISSING
+        }
+
+    def test_base_class_member_named_in_the_class_body_is_implemented(self):
+        class Values(dict):
+            keys = dict.keys
+
+        classes = audit_classes(
+            "class Values:\n    def keys(self): ...\n    def items(self): ...",
+            SimpleNamespace(Values=Values),
+        )
+
+        assert statuses(classes["indigo.Values"].members) == {
+            "keys": Status.IMPLEMENTED,
+            "items": Status.MISSING,
+        }
+
+    def test_module_member_inherited_from_outside_is_missing(self):
+        class Mock(dict):
+            def run(self):
+                return 1
+
+        result = audit(stubs("def run(): ...\ndef keys(): ..."), Mock())
+
+        assert statuses(result.modules[0].members) == {
+            "run": Status.IMPLEMENTED,
+            "keys": Status.MISSING,
+        }
 
 
 # MARK: anchors: exports
