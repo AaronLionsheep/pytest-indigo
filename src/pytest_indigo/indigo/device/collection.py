@@ -59,6 +59,10 @@ class DeviceList(_ElemCollection):
         super().__init__(ids)
         self._active_plugin_id = active_plugin_id
 
+    def _add(self, elem: Device) -> None:
+        super()._add(elem)
+        elem._bind_active_plugin(self._active_plugin_id)
+
     def _check_filter(self, filter: str) -> None:
         if filter not in _CLASS_FILTERS and (
             filter.startswith("indigo.") or "," in filter

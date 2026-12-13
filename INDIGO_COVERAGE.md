@@ -25,9 +25,9 @@ Coverage is the share of members that are implemented, leaving out members that 
 
 | Status | Members |
 |---|---:|
-| 🟢 Implemented | 680 |
+| 🟢 Implemented | 791 |
 | 🟡 Partial | 3 |
-| 🔴 Not implemented | 472 |
+| 🔴 Not implemented | 361 |
 | 🔴 Empty | 0 |
 | 🔴 Missing | 0 |
 | ⚪ Not in Indigo | 20 |
@@ -39,12 +39,12 @@ API versions: 25 members and parameters were added by a later API version, accor
 
 | API | Coverage | Implemented |
 |---|---|---:|
-| **Total** | 🟨⁠🟨⁠🟨⁠🟨⁠🟨⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 58% | 680 / 1155 |
+| **Total** | 🟨⁠🟨⁠🟨⁠🟨⁠🟨⁠🟨⁠⬜⁠⬜⁠⬜⁠⬜ 68% | 791 / 1155 |
 | **[All elements](#all-elements)** | 🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩 100% | 23 / 23 |
 | [Every element](#every-element) | 🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩 100% | 8 / 8 |
 | [Every collection](#every-collection) | 🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩 100% | 15 / 15 |
 | | | |
-| **[Devices](#devices)** | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 12% | 25 / 194 |
+| **[Devices](#devices)** | 🟨⁠🟨⁠🟨⁠🟨⁠🟨⁠🟨⁠🟨⁠⬜⁠⬜⁠⬜ 70% | 136 / 194 |
 | [`indigo.devices`](#indigodevices) | 🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩 100% | 6 / 6 |
 | [`indigo.device.*`](#indigodevice) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 3% | 1 / 30 |
 | [`indigo.relay.*`](#indigorelay) | 🟨⁠🟨⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 25% | 1 / 4 |
@@ -54,14 +54,14 @@ API versions: 25 members and parameters were added by a later API version, accor
 | [`indigo.thermostat.*`](#indigothermostat) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 11% | 1 / 9 |
 | [`indigo.sprinkler.*`](#indigosprinkler) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 11% | 1 / 9 |
 | [`indigo.iodevice.*`](#indigoiodevice) | 🟨⁠🟨⁠🟨⁠🟨⁠🟨⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 50% | 1 / 2 |
-| [`indigo.Device`](#indigodevice-1) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 9% | 4 / 41 |
-| [`indigo.RelayDevice`](#indigorelaydevice) | 🟨⁠🟨⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 25% | 1 / 4 |
-| [`indigo.DimmerDevice`](#indigodimmerdevice) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 5% | 1 / 17 |
-| [`indigo.SensorDevice`](#indigosensordevice) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 16% | 1 / 6 |
-| [`indigo.SpeedControlDevice`](#indigospeedcontroldevice) | 🟥⁠🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 20% | 1 / 5 |
-| [`indigo.ThermostatDevice`](#indigothermostatdevice) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 3% | 1 / 31 |
-| [`indigo.SprinklerDevice`](#indigosprinklerdevice) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 11% | 1 / 9 |
-| [`indigo.MultiIODevice`](#indigomultiiodevice) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 11% | 1 / 9 |
+| [`indigo.Device`](#indigodevice-1) | 🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩 100% | 41 / 41 |
+| [`indigo.RelayDevice`](#indigorelaydevice) | 🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩 100% | 4 / 4 |
+| [`indigo.DimmerDevice`](#indigodimmerdevice) | 🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩 100% | 17 / 17 |
+| [`indigo.SensorDevice`](#indigosensordevice) | 🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩 100% | 6 / 6 |
+| [`indigo.SpeedControlDevice`](#indigospeedcontroldevice) | 🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩 100% | 5 / 5 |
+| [`indigo.ThermostatDevice`](#indigothermostatdevice) | 🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩 100% | 31 / 31 |
+| [`indigo.SprinklerDevice`](#indigosprinklerdevice) | 🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩 100% | 9 / 9 |
+| [`indigo.MultiIODevice`](#indigomultiiodevice) | 🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩 100% | 9 / 9 |
 | | | |
 | **[Variables](#variables)** | 🟨⁠🟨⁠🟨⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 33% | 8 / 24 |
 | [`indigo.variables`](#indigovariables) | 🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩 100% | 6 / 6 |
@@ -242,7 +242,7 @@ Stub class `_ElemCollection`, mocked by `pytest_indigo.indigo.base.collection._E
 
 ## Devices
 
-Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 12%: 25 implemented, 2 partial, 167 not implemented, 0 empty, 0 missing.
+Coverage: 🟨⁠🟨⁠🟨⁠🟨⁠🟨⁠🟨⁠🟨⁠⬜⁠⬜⁠⬜ 70%: 136 implemented, 2 partial, 56 not implemented, 0 empty, 0 missing.
 
 ### `indigo.devices`
 
@@ -426,7 +426,7 @@ Also has the members of [`indigo.device.*`](#indigodevice).
 
 ### `indigo.Device`
 
-Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 9%: 4 implemented, 0 partial, 37 not implemented, 0 empty, 0 missing.
+Coverage: 🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩 100%: 41 implemented, 0 partial, 0 not implemented, 0 empty, 0 missing.
 
 Stub class `Device`, mocked by `pytest_indigo.indigo.device.models.Device`, found through `indigo.Device`.
 
@@ -435,50 +435,50 @@ Also has the members of [Every element](#every-element).
 | Member | Kind | Status |
 |---|---|---|
 | `indigo.Device` | class | 🟢 Implemented |
-| `configured` | property | 🔴 Not implemented |
+| `configured` | property | 🟢 Implemented |
 | `enabled` | property | 🟢 Implemented |
-| `protocol` | property | 🔴 Not implemented |
-| `model` | property | 🔴 Not implemented |
-| `subType` | property | 🔴 Not implemented |
-| `subModel` | property | 🔴 Not implemented |
-| `version` | property | 🔴 Not implemented |
-| `address` | property | 🔴 Not implemented |
+| `protocol` | property | 🟢 Implemented |
+| `model` | property | 🟢 Implemented |
+| `subType` | property | 🟢 Implemented |
+| `subModel` | property | 🟢 Implemented |
+| `version` | property | 🟢 Implemented |
+| `address` | property | 🟢 Implemented |
 | `deviceTypeId` | property | 🟢 Implemented |
 | `pluginId` | property | 🟢 Implemented |
-| `errorState` | property | 🔴 Not implemented |
-| `displayStateId` | property | 🔴 Not implemented |
-| `displayStateValRaw` | property | 🔴 Not implemented |
-| `displayStateValUi` | property | 🔴 Not implemented |
-| `displayStateImageSel` | property | 🔴 Not implemented |
-| `states` | property | 🔴 Not implemented |
-| `buttonGroupCount` | property | 🔴 Not implemented |
-| `lastChanged` | property | 🔴 Not implemented |
-| `lastSuccessfulComm` | property | 🔴 Not implemented |
-| `batteryLevel` | property | 🔴 Not implemented |
-| `energyCurLevel` | property | 🔴 Not implemented |
-| `energyAccumTotal` | property | 🔴 Not implemented |
-| `energyAccumBaseTime` | property | 🔴 Not implemented |
-| `energyAccumTimeDelta` | property | 🔴 Not implemented |
-| `folderId` | property | 🔴 Not implemented |
-| `supportsOnState` | property | 🔴 Not implemented |
-| `supportsAllLightsOnOff` | property | 🔴 Not implemented |
-| `supportsAllOff` | property | 🔴 Not implemented |
-| `supportsStatusRequest` | property | 🔴 Not implemented |
-| `refreshFromServer` | method | 🔴 Not implemented |
-| `replaceOnServer` | method | 🔴 Not implemented |
-| `replacePluginPropsOnServer` | method | 🔴 Not implemented |
-| `replaceSharedPropsOnServer` | method | 🔴 Not implemented |
-| `setErrorStateOnServer` | method | 🔴 Not implemented |
-| `stateListOrDisplayStateIdChanged` | method | 🔴 Not implemented |
-| `updateStateOnServer` | method | 🔴 Not implemented |
-| `updateStatesOnServer` | method | 🔴 Not implemented |
-| `updateStateImageOnServer` | method | 🔴 Not implemented |
-| `updateTimeStampOnServer` | method | 🔴 Not implemented |
-| `__iter__` | method | 🔴 Not implemented |
+| `errorState` | property | 🟢 Implemented |
+| `displayStateId` | property | 🟢 Implemented |
+| `displayStateValRaw` | property | 🟢 Implemented |
+| `displayStateValUi` | property | 🟢 Implemented |
+| `displayStateImageSel` | property | 🟢 Implemented |
+| `states` | property | 🟢 Implemented |
+| `buttonGroupCount` | property | 🟢 Implemented |
+| `lastChanged` | property | 🟢 Implemented |
+| `lastSuccessfulComm` | property | 🟢 Implemented |
+| `batteryLevel` | property | 🟢 Implemented |
+| `energyCurLevel` | property | 🟢 Implemented |
+| `energyAccumTotal` | property | 🟢 Implemented |
+| `energyAccumBaseTime` | property | 🟢 Implemented |
+| `energyAccumTimeDelta` | property | 🟢 Implemented |
+| `folderId` | property | 🟢 Implemented |
+| `supportsOnState` | property | 🟢 Implemented |
+| `supportsAllLightsOnOff` | property | 🟢 Implemented |
+| `supportsAllOff` | property | 🟢 Implemented |
+| `supportsStatusRequest` | property | 🟢 Implemented |
+| `refreshFromServer` | method | 🟢 Implemented |
+| `replaceOnServer` | method | 🟢 Implemented |
+| `replacePluginPropsOnServer` | method | 🟢 Implemented |
+| `replaceSharedPropsOnServer` | method | 🟢 Implemented |
+| `setErrorStateOnServer` | method | 🟢 Implemented |
+| `stateListOrDisplayStateIdChanged` | method | 🟢 Implemented |
+| `updateStateOnServer` | method | 🟢 Implemented |
+| `updateStatesOnServer` | method | 🟢 Implemented |
+| `updateStateImageOnServer` | method | 🟢 Implemented |
+| `updateTimeStampOnServer` | method | 🟢 Implemented |
+| `__iter__` | method | 🟢 Implemented |
 
 ### `indigo.RelayDevice`
 
-Coverage: 🟨⁠🟨⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 25%: 1 implemented, 0 partial, 3 not implemented, 0 empty, 0 missing.
+Coverage: 🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩 100%: 4 implemented, 0 partial, 0 not implemented, 0 empty, 0 missing.
 
 Stub class `RelayDevice`, mocked by `pytest_indigo.indigo.device.models.RelayDevice`, found through `indigo.RelayDevice`.
 
@@ -487,13 +487,13 @@ Also has the members of [`indigo.Device`](#indigodevice-1).
 | Member | Kind | Status |
 |---|---|---|
 | `indigo.RelayDevice` | class | 🟢 Implemented |
-| `onState` | property | 🔴 Not implemented |
-| `buttonConfiguredCount` | property | 🔴 Not implemented |
-| `ledStates` | property | 🔴 Not implemented |
+| `onState` | property | 🟢 Implemented |
+| `buttonConfiguredCount` | property | 🟢 Implemented |
+| `ledStates` | property | 🟢 Implemented |
 
 ### `indigo.DimmerDevice`
 
-Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 5%: 1 implemented, 0 partial, 16 not implemented, 0 empty, 0 missing.
+Coverage: 🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩 100%: 17 implemented, 0 partial, 0 not implemented, 0 empty, 0 missing.
 
 Stub class `DimmerDevice`, mocked by `pytest_indigo.indigo.device.models.DimmerDevice`, found through `indigo.DimmerDevice`.
 
@@ -502,26 +502,26 @@ Also has the members of [`indigo.RelayDevice`](#indigorelaydevice).
 | Member | Kind | Status |
 |---|---|---|
 | `indigo.DimmerDevice` | class | 🟢 Implemented |
-| `brightness` | property | 🔴 Not implemented |
-| `defaultBrightness` | property | 🔴 Not implemented |
-| `onBrightensToDefaultToggle` | property | 🔴 Not implemented |
-| `onBrightensToLast` | property | 🔴 Not implemented |
-| `supportsColor` | property | 🔴 Not implemented |
-| `supportsRGB` | property | 🔴 Not implemented |
-| `supportsWhite` | property | 🔴 Not implemented |
-| `supportsTwoWhiteLevels` | property | 🔴 Not implemented |
-| `supportsWhiteTemperature` | property | 🔴 Not implemented |
-| `supportsRGBandWhiteSimultaneously` | property | 🔴 Not implemented |
-| `redLevel` | property | 🔴 Not implemented |
-| `greenLevel` | property | 🔴 Not implemented |
-| `blueLevel` | property | 🔴 Not implemented |
-| `whiteLevel` | property | 🔴 Not implemented |
-| `whiteLevel2` | property | 🔴 Not implemented |
-| `whiteTemperature` | property | 🔴 Not implemented |
+| `brightness` | property | 🟢 Implemented |
+| `defaultBrightness` | property | 🟢 Implemented |
+| `onBrightensToDefaultToggle` | property | 🟢 Implemented |
+| `onBrightensToLast` | property | 🟢 Implemented |
+| `supportsColor` | property | 🟢 Implemented |
+| `supportsRGB` | property | 🟢 Implemented |
+| `supportsWhite` | property | 🟢 Implemented |
+| `supportsTwoWhiteLevels` | property | 🟢 Implemented |
+| `supportsWhiteTemperature` | property | 🟢 Implemented |
+| `supportsRGBandWhiteSimultaneously` | property | 🟢 Implemented |
+| `redLevel` | property | 🟢 Implemented |
+| `greenLevel` | property | 🟢 Implemented |
+| `blueLevel` | property | 🟢 Implemented |
+| `whiteLevel` | property | 🟢 Implemented |
+| `whiteLevel2` | property | 🟢 Implemented |
+| `whiteTemperature` | property | 🟢 Implemented |
 
 ### `indigo.SensorDevice`
 
-Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 16%: 1 implemented, 0 partial, 5 not implemented, 0 empty, 0 missing.
+Coverage: 🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩 100%: 6 implemented, 0 partial, 0 not implemented, 0 empty, 0 missing.
 
 Stub class `SensorDevice`, mocked by `pytest_indigo.indigo.device.models.SensorDevice`, found through `indigo.SensorDevice`.
 
@@ -530,15 +530,15 @@ Also has the members of [`indigo.Device`](#indigodevice-1).
 | Member | Kind | Status |
 |---|---|---|
 | `indigo.SensorDevice` | class | 🟢 Implemented |
-| `onState` | property | 🔴 Not implemented |
-| `allowOnStateChange` | property | 🔴 Not implemented |
-| `sensorValue` | property | 🔴 Not implemented |
-| `allowSensorValueChange` | property | 🔴 Not implemented |
-| `supportsSensorValue` | property | 🔴 Not implemented |
+| `onState` | property | 🟢 Implemented |
+| `allowOnStateChange` | property | 🟢 Implemented |
+| `sensorValue` | property | 🟢 Implemented |
+| `allowSensorValueChange` | property | 🟢 Implemented |
+| `supportsSensorValue` | property | 🟢 Implemented |
 
 ### `indigo.SpeedControlDevice`
 
-Coverage: 🟥⁠🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 20%: 1 implemented, 0 partial, 4 not implemented, 0 empty, 0 missing.
+Coverage: 🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩 100%: 5 implemented, 0 partial, 0 not implemented, 0 empty, 0 missing.
 
 Stub class `SpeedControlDevice`, mocked by `pytest_indigo.indigo.device.models.SpeedControlDevice`, found through `indigo.SpeedControlDevice`.
 
@@ -547,14 +547,14 @@ Also has the members of [`indigo.Device`](#indigodevice-1).
 | Member | Kind | Status |
 |---|---|---|
 | `indigo.SpeedControlDevice` | class | 🟢 Implemented |
-| `onState` | property | 🔴 Not implemented |
-| `speedLevel` | property | 🔴 Not implemented |
-| `speedIndex` | property | 🔴 Not implemented |
-| `speedIndexCount` | property | 🔴 Not implemented |
+| `onState` | property | 🟢 Implemented |
+| `speedLevel` | property | 🟢 Implemented |
+| `speedIndex` | property | 🟢 Implemented |
+| `speedIndexCount` | property | 🟢 Implemented |
 
 ### `indigo.ThermostatDevice`
 
-Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 3%: 1 implemented, 0 partial, 30 not implemented, 0 empty, 0 missing.
+Coverage: 🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩 100%: 31 implemented, 0 partial, 0 not implemented, 0 empty, 0 missing.
 
 Stub class `ThermostatDevice`, mocked by `pytest_indigo.indigo.device.models.ThermostatDevice`, found through `indigo.ThermostatDevice`.
 
@@ -563,40 +563,40 @@ Also has the members of [`indigo.Device`](#indigodevice-1).
 | Member | Kind | Status |
 |---|---|---|
 | `indigo.ThermostatDevice` | class | 🟢 Implemented |
-| `hvacMode` | property | 🔴 Not implemented |
-| `fanMode` | property | 🔴 Not implemented |
-| `coolSetpoint` | property | 🔴 Not implemented |
-| `heatSetpoint` | property | 🔴 Not implemented |
-| `temperatures` | property | 🔴 Not implemented |
-| `humidities` | property | 🔴 Not implemented |
-| `coolSetpoints` | property | 🔴 Not implemented |
-| `heatSetpoints` | property | 🔴 Not implemented |
-| `hvacOperationModeIsOff` | property | 🔴 Not implemented |
-| `hvacOperationModeIsHeat` | property | 🔴 Not implemented |
-| `hvacOperationModeIsCool` | property | 🔴 Not implemented |
-| `hvacOperationModeIsHeatCool` | property | 🔴 Not implemented |
-| `hvacOperationModeIsProgramHeat` | property | 🔴 Not implemented |
-| `hvacOperationModeIsProgramCool` | property | 🔴 Not implemented |
-| `hvacOperationModeIsProgramHeatCool` | property | 🔴 Not implemented |
-| `hvacFanModeIsAuto` | property | 🔴 Not implemented |
-| `hvacFanModeIsAlwaysOn` | property | 🔴 Not implemented |
-| `fanIsOn` | property | 🔴 Not implemented |
-| `coolIsOn` | property | 🔴 Not implemented |
-| `heatIsOn` | property | 🔴 Not implemented |
-| `temperatureInputsAll` | property | 🔴 Not implemented |
-| `humidityInputsAll` | property | 🔴 Not implemented |
-| `numTemperatureInputs` | property | 🔴 Not implemented |
-| `numHumidityInputs` | property | 🔴 Not implemented |
-| `supportsHvacOperationMode` | property | 🔴 Not implemented |
-| `supportsHvacFanMode` | property | 🔴 Not implemented |
-| `supportsCoolSetpoint` | property | 🔴 Not implemented |
-| `supportsHeatSetpoint` | property | 🔴 Not implemented |
-| `supportsTemperatureReporting` | property | 🔴 Not implemented |
-| `supportsHumidityReporting` | property | 🔴 Not implemented |
+| `hvacMode` | property | 🟢 Implemented |
+| `fanMode` | property | 🟢 Implemented |
+| `coolSetpoint` | property | 🟢 Implemented |
+| `heatSetpoint` | property | 🟢 Implemented |
+| `temperatures` | property | 🟢 Implemented |
+| `humidities` | property | 🟢 Implemented |
+| `coolSetpoints` | property | 🟢 Implemented |
+| `heatSetpoints` | property | 🟢 Implemented |
+| `hvacOperationModeIsOff` | property | 🟢 Implemented |
+| `hvacOperationModeIsHeat` | property | 🟢 Implemented |
+| `hvacOperationModeIsCool` | property | 🟢 Implemented |
+| `hvacOperationModeIsHeatCool` | property | 🟢 Implemented |
+| `hvacOperationModeIsProgramHeat` | property | 🟢 Implemented |
+| `hvacOperationModeIsProgramCool` | property | 🟢 Implemented |
+| `hvacOperationModeIsProgramHeatCool` | property | 🟢 Implemented |
+| `hvacFanModeIsAuto` | property | 🟢 Implemented |
+| `hvacFanModeIsAlwaysOn` | property | 🟢 Implemented |
+| `fanIsOn` | property | 🟢 Implemented |
+| `coolIsOn` | property | 🟢 Implemented |
+| `heatIsOn` | property | 🟢 Implemented |
+| `temperatureInputsAll` | property | 🟢 Implemented |
+| `humidityInputsAll` | property | 🟢 Implemented |
+| `numTemperatureInputs` | property | 🟢 Implemented |
+| `numHumidityInputs` | property | 🟢 Implemented |
+| `supportsHvacOperationMode` | property | 🟢 Implemented |
+| `supportsHvacFanMode` | property | 🟢 Implemented |
+| `supportsCoolSetpoint` | property | 🟢 Implemented |
+| `supportsHeatSetpoint` | property | 🟢 Implemented |
+| `supportsTemperatureReporting` | property | 🟢 Implemented |
+| `supportsHumidityReporting` | property | 🟢 Implemented |
 
 ### `indigo.SprinklerDevice`
 
-Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 11%: 1 implemented, 0 partial, 8 not implemented, 0 empty, 0 missing.
+Coverage: 🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩 100%: 9 implemented, 0 partial, 0 not implemented, 0 empty, 0 missing.
 
 Stub class `SprinklerDevice`, mocked by `pytest_indigo.indigo.device.models.SprinklerDevice`, found through `indigo.SprinklerDevice`.
 
@@ -605,18 +605,18 @@ Also has the members of [`indigo.Device`](#indigodevice-1).
 | Member | Kind | Status |
 |---|---|---|
 | `indigo.SprinklerDevice` | class | 🟢 Implemented |
-| `activeZone` | property | 🔴 Not implemented |
-| `zoneCount` | property | 🔴 Not implemented |
-| `zoneEnableList` | property | 🔴 Not implemented |
-| `zoneNames` | property | 🔴 Not implemented |
-| `zoneMaxDurations` | property | 🔴 Not implemented |
-| `zoneScheduledDurations` | property | 🔴 Not implemented |
-| `pausedScheduleZone` | property | 🔴 Not implemented |
-| `pausedScheduleRemainingZoneDuration` | property | 🔴 Not implemented |
+| `activeZone` | property | 🟢 Implemented |
+| `zoneCount` | property | 🟢 Implemented |
+| `zoneEnableList` | property | 🟢 Implemented |
+| `zoneNames` | property | 🟢 Implemented |
+| `zoneMaxDurations` | property | 🟢 Implemented |
+| `zoneScheduledDurations` | property | 🟢 Implemented |
+| `pausedScheduleZone` | property | 🟢 Implemented |
+| `pausedScheduleRemainingZoneDuration` | property | 🟢 Implemented |
 
 ### `indigo.MultiIODevice`
 
-Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 11%: 1 implemented, 0 partial, 8 not implemented, 0 empty, 0 missing.
+Coverage: 🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩 100%: 9 implemented, 0 partial, 0 not implemented, 0 empty, 0 missing.
 
 Stub class `MultiIODevice`, mocked by `pytest_indigo.indigo.device.models.MultiIODevice`, found through `indigo.MultiIODevice`.
 
@@ -625,14 +625,14 @@ Also has the members of [`indigo.Device`](#indigodevice-1).
 | Member | Kind | Status |
 |---|---|---|
 | `indigo.MultiIODevice` | class | 🟢 Implemented |
-| `analogInputCount` | property | 🔴 Not implemented |
-| `binaryInputCount` | property | 🔴 Not implemented |
-| `sensorInputCount` | property | 🔴 Not implemented |
-| `binaryOutputCount` | property | 🔴 Not implemented |
-| `analogInputs` | property | 🔴 Not implemented |
-| `binaryInputs` | property | 🔴 Not implemented |
-| `sensorInputs` | property | 🔴 Not implemented |
-| `binaryOutputs` | property | 🔴 Not implemented |
+| `analogInputCount` | property | 🟢 Implemented |
+| `binaryInputCount` | property | 🟢 Implemented |
+| `sensorInputCount` | property | 🟢 Implemented |
+| `binaryOutputCount` | property | 🟢 Implemented |
+| `analogInputs` | property | 🟢 Implemented |
+| `binaryInputs` | property | 🟢 Implemented |
+| `sensorInputs` | property | 🟢 Implemented |
+| `binaryOutputs` | property | 🟢 Implemented |
 
 ## Variables
 
