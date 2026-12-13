@@ -25,6 +25,69 @@ class Status(StrEnum):
     PARTIAL = "partial"
     """Decorated with ``@partially_implemented``: warns when used."""
     IMPLEMENTED = "implemented"
+    NOT_IN_INDIGO = "not_in_indigo"
+    """Declared by the stubs, but Indigo doesn't define it either, so the mock leaves it out. See ``NOT_IN_INDIGO``."""
+
+
+NOT_IN_INDIGO = {
+    **dict.fromkeys(
+        ["indigo.PluginBase.startup", "indigo.PluginBase.shutdown"],
+        "Indigo's `PluginBase` doesn't define it: Indigo calls it only when the plugin does.",
+    ),
+    "indigo.PluginBase.runConcurrentThread": (
+        "Indigo's `PluginBase` doesn't define it: Indigo starts the thread only when the plugin defines it."
+    ),
+    "indigo.PluginBase.__getattr__": (
+        "Only in the stubs, so type checkers accept attributes a plugin sets. Indigo's `PluginBase` doesn't define it."
+    ),
+    **dict.fromkeys(
+        ["indigo.PluginBase.update", "indigo.PluginBase.executeAction"],
+        "Indigo's `PluginBase` doesn't define it.",
+    ),
+    **{
+        f"indigo.PluginBase.{name}Trigger{suffix}": (
+            f"Indigo's `PluginBase` calls it `{name}Event{suffix}`, for the plugin's Events.xml."
+        )
+        for name, suffix in [
+            ("get", "ConfigUiValues"),
+            ("validate", "ConfigUi"),
+            ("closed", "ConfigUi"),
+        ]
+    },
+    **dict.fromkeys(
+        [
+            f"indigo.PluginBase.{name}"
+            for name in [
+                "insteonCmdIncoming",
+                "insteonCmdOutgoing",
+                "x10CmdIncoming",
+                "x10CmdOutgoing",
+                "broadcastReceived",
+                "logBroadcast",
+            ]
+        ],
+        "Indigo's `PluginBase` doesn't define it: a plugin that subscribes defines it.",
+    ),
+    **dict.fromkeys(
+        [
+            "indigo.PluginBase.validateMenuActionConfigUi",
+            "indigo.PluginBase.closedMenuActionConfigUi",
+        ],
+        "Indigo's `PluginBase` doesn't define it: Indigo calls it only when the plugin does.",
+    ),
+    **dict.fromkeys(
+        [
+            "indigo.PluginBase.getDeviceGroupList",
+            "indigo.PluginBase.getDeviceList",
+            "indigo.PluginBase.menuChanged",
+        ],
+        "A name plugins give their own callbacks in their XML. Indigo's `PluginBase` doesn't define it.",
+    ),
+}
+"""
+Stub members, by full name, that Indigo's own classes don't define, with the reason. While the mock leaves one out
+too, the audit reports it as not in Indigo instead of missing.
+"""
 
 
 @dataclass(frozen=True)
@@ -36,6 +99,8 @@ class MemberResult:
     """The stub's annotation of an attribute, for example ``DeviceList``."""
     drift: tuple[str, ...] = ()
     """How a method's parameters differ from the stub's. Empty when they match, or when it can't be compared."""
+    reason: str | None = None
+    """Why a member is not in Indigo."""
 
 
 @dataclass
@@ -216,7 +281,7 @@ def audit(stub_modules: list[StubModule], mock: Any) -> AuditResult:
                     stub_class.name,
                     runtime,
                     via,
-                    _members(stub_class.members.values(), target),
+                    _members(stub_class.members.values(), target, stub_class.name),
                     bases=[
                         f"{module.name}.{base}"
                         for base in stub_class.bases
@@ -235,10 +300,11 @@ def _module_target(name: str, package: str, mock: Any) -> Any:
     return lookup(mock, name.removeprefix(f"{package}."))
 
 
-def _members(members, target: Any) -> list[MemberResult]:
+def _members(members, target: Any, owner: str = "") -> list[MemberResult]:
     results = []
     for member in members:
         drift: tuple[str, ...] = ()
+        reason = None
         if target is _MISSING:
             status = Status.MISSING
         elif (
@@ -252,8 +318,13 @@ def _members(members, target: Any) -> list[MemberResult]:
             value = lookup(target, member.name)
             status = classify(value)
             drift = _drift(member.params, value)
+        if status is Status.MISSING and f"{owner}.{member.name}" in NOT_IN_INDIGO:
+            status = Status.NOT_IN_INDIGO
+            reason = NOT_IN_INDIGO[f"{owner}.{member.name}"]
         results.append(
-            MemberResult(member.name, member.kind, status, member.annotation, drift)
+            MemberResult(
+                member.name, member.kind, status, member.annotation, drift, reason
+            )
         )
 
     return results
