@@ -14,7 +14,6 @@ def test_indigo_mock_type_parameter(indigo: IndigoMock[PluginBase]):
     assert isinstance(indigo.activePlugin, PluginBase)
 
 
-@pytest.mark.xfail(reason="indigo.devices not implemented yet")
 def test_fixture_returns_clean_indigo(indigo: IndigoMock):
     # ids should start at 1
     assert indigo.ids.peek() == 1
