@@ -19,7 +19,7 @@ class TestRefreshFromServer:
     def test_refresh_name(self, folder: FolderCmds):
         f = folder.create("pytest")
 
-        folder._FolderCmds__folders[f.id].name = "UPDATED"
+        folder._elements[f.id].name = "UPDATED"
         f.refreshFromServer()
 
         assert f.name == "UPDATED"
@@ -27,7 +27,7 @@ class TestRefreshFromServer:
     def test_refresh_description(self, folder: FolderCmds):
         f = folder.create("pytest")
 
-        folder._FolderCmds__folders[f.id].description = "UPDATED"
+        folder._elements[f.id].description = "UPDATED"
         f.refreshFromServer()
 
         assert f.description == "UPDATED"
@@ -48,21 +48,21 @@ class TestReplaceOnServer:
         f.name = "UPDATED"
         f.replaceOnServer()
 
-        assert folder._FolderCmds__folders[f.id].name == "UPDATED"
+        assert folder._elements[f.id].name == "UPDATED"
 
     def test_replace_description(self, folder: FolderCmds):
         f = folder.create("pytest")
         f.description = "UPDATED"
         f.replaceOnServer()
 
-        assert folder._FolderCmds__folders[f.id].description == "UPDATED"
+        assert folder._elements[f.id].description == "UPDATED"
 
     def test_replace_remote_display(self, folder: FolderCmds):
         f = folder.create("pytest")
         f.remoteDisplay = False
         f.replaceOnServer()
 
-        assert folder._FolderCmds__folders[f.id].remoteDisplay is False
+        assert folder._elements[f.id].remoteDisplay is False
 
 
 # MARK: __iter__()

@@ -334,7 +334,9 @@ class IndigoMock(ModuleType, Generic[PluginT]):
         self.ids = IndigoIds()
 
         # ---- Collections ----
-        self.devices = DeviceList(ids=self.ids)
+        self.devices = DeviceList(
+            ids=self.ids, active_plugin_id=lambda: self.activePlugin.pluginId
+        )
         self.variables = VariableList(ids=self.ids)
         self.triggers = TriggerList(ids=self.ids)
         self.schedules = ScheduleList(ids=self.ids)

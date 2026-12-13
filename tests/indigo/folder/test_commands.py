@@ -68,9 +68,9 @@ class TestDunderGetitem:
         f_id = folder[f.id]
         f_folder = folder[f]
 
-        assert f_name is not folder._FolderCmds__folders[f.id]
-        assert f_id is not folder._FolderCmds__folders[f.id]
-        assert f_folder is not folder._FolderCmds__folders[f.id]
+        assert f_name is not folder._elements[f.id]
+        assert f_id is not folder._elements[f.id]
+        assert f_folder is not folder._elements[f.id]
 
 
 # MARK: __contains__()
@@ -100,7 +100,14 @@ class TestDunderContains:
 
 
 # MARK: __iter__()
-class TestDunderIter: ...
+class TestDunderIter:
+    def test_yields_copies(self, folder: FolderCmds):
+        f = folder.create("pytest")
+
+        for item in folder:
+            item.name = "UPDATED"
+
+        assert folder._elements[f.id].name == "pytest"
 
 
 # MARK: __len__()
@@ -150,9 +157,9 @@ class TestGet:
         f_id = folder.get(f.id)
         f_folder = folder.get(f)
 
-        assert f_name is not folder._FolderCmds__folders[f.id]
-        assert f_id is not folder._FolderCmds__folders[f.id]
-        assert f_folder is not folder._FolderCmds__folders[f.id]
+        assert f_name is not folder._elements[f.id]
+        assert f_id is not folder._elements[f.id]
+        assert f_folder is not folder._elements[f.id]
 
 
 # MARK: keys()
@@ -327,7 +334,7 @@ class TestCreate:
         expected_id = ids.peek()
         folder.create("pytest")
 
-        assert folder._FolderCmds__folders.keys() == {expected_id}
+        assert folder._elements.keys() == {expected_id}
 
     def test_returns_a_folder(self, folder: FolderCmds, ids: IndigoIds):
         expected_id = ids.peek()
@@ -340,17 +347,17 @@ class TestCreate:
     def test_returns_copy(self, folder: FolderCmds):
         f = folder.create("pytest")
 
-        assert folder._FolderCmds__folders[f.id] is not f
+        assert folder._elements[f.id] is not f
 
     def test_has_ref_to_server_object(self, folder: FolderCmds):
         f = folder.create("pytest")
 
-        assert folder._FolderCmds__folders[f.id] is f._BaseElem__server_ref
+        assert folder._elements[f.id] is f._BaseElem__server_ref
 
     def test_server_ref_has_no_server_ref(self, folder: FolderCmds):
         f = folder.create("pytest")
 
-        assert folder._FolderCmds__folders[f.id]._BaseElem__server_ref is None
+        assert folder._elements[f.id]._BaseElem__server_ref is None
 
     def test_raises_value_error_on_duplicate_name(self, folder: FolderCmds):
         folder.create("pytest")
@@ -385,7 +392,7 @@ class TestDuplicate:
         f1 = folder.create("pytest")
         f2 = folder.duplicate("pytest", "duplicate")
 
-        assert folder._FolderCmds__folders.keys() == {f1.id, f2.id}
+        assert folder._elements.keys() == {f1.id, f2.id}
 
     def test_returns_a_folder(self, folder: FolderCmds, ids: IndigoIds):
         folder.create("pytest")
@@ -400,7 +407,7 @@ class TestDuplicate:
         folder.create("pytest")
         duplicate = folder.duplicate("pytest", "duplicate")
 
-        assert folder._FolderCmds__folders[duplicate.id] is not duplicate
+        assert folder._elements[duplicate.id] is not duplicate
 
     def test_raises_value_error_on_duplicate_name(self, folder: FolderCmds):
         folder.create("pytest")

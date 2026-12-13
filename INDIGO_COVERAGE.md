@@ -25,9 +25,9 @@ Coverage is the share of members that are implemented, leaving out members that 
 
 | Status | Members |
 |---|---:|
-| 🟢 Implemented | 633 |
+| 🟢 Implemented | 680 |
 | 🟡 Partial | 3 |
-| 🔴 Not implemented | 519 |
+| 🔴 Not implemented | 472 |
 | 🔴 Empty | 0 |
 | 🔴 Missing | 0 |
 | ⚪ Not in Indigo | 20 |
@@ -39,13 +39,13 @@ API versions: 25 members and parameters were added by a later API version, accor
 
 | API | Coverage | Implemented |
 |---|---|---:|
-| **Total** | 🟨⁠🟨⁠🟨⁠🟨⁠🟨⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 54% | 633 / 1155 |
-| **[All elements](#all-elements)** | 🟨⁠🟨⁠🟨⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 39% | 9 / 23 |
+| **Total** | 🟨⁠🟨⁠🟨⁠🟨⁠🟨⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 58% | 680 / 1155 |
+| **[All elements](#all-elements)** | 🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩 100% | 23 / 23 |
 | [Every element](#every-element) | 🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩 100% | 8 / 8 |
-| [Every collection](#every-collection) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 6% | 1 / 15 |
+| [Every collection](#every-collection) | 🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩 100% | 15 / 15 |
 | | | |
-| **[Devices](#devices)** | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 8% | 17 / 194 |
-| [`indigo.devices`](#indigodevices) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 16% | 1 / 6 |
+| **[Devices](#devices)** | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 12% | 25 / 194 |
+| [`indigo.devices`](#indigodevices) | 🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩 100% | 6 / 6 |
 | [`indigo.device.*`](#indigodevice) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 3% | 1 / 30 |
 | [`indigo.relay.*`](#indigorelay) | 🟨⁠🟨⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 25% | 1 / 4 |
 | [`indigo.dimmer.*`](#indigodimmer) | 🟥⁠🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 20% | 1 / 5 |
@@ -54,7 +54,7 @@ API versions: 25 members and parameters were added by a later API version, accor
 | [`indigo.thermostat.*`](#indigothermostat) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 11% | 1 / 9 |
 | [`indigo.sprinkler.*`](#indigosprinkler) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 11% | 1 / 9 |
 | [`indigo.iodevice.*`](#indigoiodevice) | 🟨⁠🟨⁠🟨⁠🟨⁠🟨⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 50% | 1 / 2 |
-| [`indigo.Device`](#indigodevice-1) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 2% | 1 / 41 |
+| [`indigo.Device`](#indigodevice-1) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 9% | 4 / 41 |
 | [`indigo.RelayDevice`](#indigorelaydevice) | 🟨⁠🟨⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 25% | 1 / 4 |
 | [`indigo.DimmerDevice`](#indigodimmerdevice) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 5% | 1 / 17 |
 | [`indigo.SensorDevice`](#indigosensordevice) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 16% | 1 / 6 |
@@ -63,13 +63,13 @@ API versions: 25 members and parameters were added by a later API version, accor
 | [`indigo.SprinklerDevice`](#indigosprinklerdevice) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 11% | 1 / 9 |
 | [`indigo.MultiIODevice`](#indigomultiiodevice) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 11% | 1 / 9 |
 | | | |
-| **[Variables](#variables)** | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 12% | 3 / 24 |
-| [`indigo.variables`](#indigovariables) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 16% | 1 / 6 |
+| **[Variables](#variables)** | 🟨⁠🟨⁠🟨⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 33% | 8 / 24 |
+| [`indigo.variables`](#indigovariables) | 🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩 100% | 6 / 6 |
 | [`indigo.variable.*`](#indigovariable) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 12% | 1 / 8 |
 | [`indigo.Variable`](#indigovariable-1) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 10% | 1 / 10 |
 | | | |
-| **[Triggers](#triggers)** | 🟥⁠🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 21% | 10 / 46 |
-| [`indigo.triggers`](#indigotriggers) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 16% | 1 / 6 |
+| **[Triggers](#triggers)** | 🟨⁠🟨⁠🟨⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 32% | 15 / 46 |
+| [`indigo.triggers`](#indigotriggers) | 🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩 100% | 6 / 6 |
 | [`indigo.trigger.*`](#indigotrigger) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 11% | 1 / 9 |
 | [`TriggerDevStateChangeCmds`](#triggerdevstatechangecmds) | 🟨⁠🟨⁠🟨⁠🟨⁠🟨⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 50% | 1 / 2 |
 | [`TriggerVarValChangeCmds`](#triggervarvalchangecmds) | 🟨⁠🟨⁠🟨⁠🟨⁠🟨⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 50% | 1 / 2 |
@@ -80,18 +80,18 @@ API versions: 25 members and parameters were added by a later API version, accor
 | [`indigo.VarValueChangeTrigger`](#indigovarvaluechangetrigger) | 🟨⁠🟨⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 25% | 1 / 4 |
 | [`indigo.PluginEventTrigger`](#indigoplugineventtrigger) | 🟨⁠🟨⁠🟨⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 33% | 1 / 3 |
 | | | |
-| **[Schedules](#schedules)** | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 9% | 3 / 31 |
-| [`indigo.schedules`](#indigoschedules) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 16% | 1 / 6 |
+| **[Schedules](#schedules)** | 🟨⁠🟨⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 25% | 8 / 31 |
+| [`indigo.schedules`](#indigoschedules) | 🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩 100% | 6 / 6 |
 | [`indigo.schedule.*`](#indigoschedule) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 10% | 1 / 10 |
 | [`indigo.Schedule`](#indigoschedule-1) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 6% | 1 / 15 |
 | | | |
-| **[Action groups](#action-groups)** | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 14% | 3 / 21 |
-| [`indigo.actionGroups`](#indigoactiongroups) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 16% | 1 / 6 |
+| **[Action groups](#action-groups)** | 🟨⁠🟨⁠🟨⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 38% | 8 / 21 |
+| [`indigo.actionGroups`](#indigoactiongroups) | 🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩 100% | 6 / 6 |
 | [`indigo.actionGroup.*`](#indigoactiongroup) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 12% | 1 / 8 |
 | [`indigo.ActionGroup`](#indigoactiongroup-1) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 14% | 1 / 7 |
 | | | |
-| **[Control pages](#control-pages)** | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 12% | 3 / 25 |
-| [`indigo.controlPages`](#indigocontrolpages) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 16% | 1 / 6 |
+| **[Control pages](#control-pages)** | 🟨⁠🟨⁠🟨⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 32% | 8 / 25 |
+| [`indigo.controlPages`](#indigocontrolpages) | 🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩 100% | 6 / 6 |
 | [`indigo.controlPage.*`](#indigocontrolpage) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 14% | 1 / 7 |
 | [`indigo.ControlPage`](#indigocontrolpage-1) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 8% | 1 / 12 |
 | | | |
@@ -188,7 +188,7 @@ API versions: 25 members and parameters were added by a later API version, accor
 
 ## All elements
 
-Coverage: 🟨⁠🟨⁠🟨⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 39%: 9 implemented, 0 partial, 14 not implemented, 0 empty, 0 missing.
+Coverage: 🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩 100%: 23 implemented, 0 partial, 0 not implemented, 0 empty, 0 missing.
 
 ### Every element
 
@@ -216,7 +216,7 @@ Added by an API version:
 
 ### Every collection
 
-Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 6%: 1 implemented, 0 partial, 14 not implemented, 0 empty, 0 missing.
+Coverage: 🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩 100%: 15 implemented, 0 partial, 0 not implemented, 0 empty, 0 missing.
 
 Members of `indigo.devices`, `indigo.variables`, `indigo.triggers`, `indigo.schedules`, `indigo.actionGroups` and `indigo.controlPages`.
 
@@ -225,28 +225,28 @@ Stub class `_ElemCollection`, mocked by `pytest_indigo.indigo.base.collection._E
 | Member | Kind | Status |
 |---|---|---|
 | `folders` | attribute | 🟢 Implemented |
-| `__getitem__` | method | 🔴 Not implemented |
-| `__contains__` | method | 🔴 Not implemented |
-| `__iter__` | method | 🔴 Not implemented |
-| `__len__` | method | 🔴 Not implemented |
-| `get` | method | 🔴 Not implemented |
-| `keys` | method | 🔴 Not implemented |
-| `has_key` | method | 🔴 Not implemented |
-| `iter` | method | 🔴 Not implemented |
-| `itervalues` | method | 🔴 Not implemented |
-| `iterkeys` | method | 🔴 Not implemented |
-| `len` | method | 🔴 Not implemented |
-| `getName` | method | 🔴 Not implemented |
-| `getId` | method | 🔴 Not implemented |
-| `subscribeToChanges` | method | 🔴 Not implemented |
+| `__getitem__` | method | 🟢 Implemented |
+| `__contains__` | method | 🟢 Implemented |
+| `__iter__` | method | 🟢 Implemented |
+| `__len__` | method | 🟢 Implemented |
+| `get` | method | 🟢 Implemented |
+| `keys` | method | 🟢 Implemented |
+| `has_key` | method | 🟢 Implemented |
+| `iter` | method | 🟢 Implemented |
+| `itervalues` | method | 🟢 Implemented |
+| `iterkeys` | method | 🟢 Implemented |
+| `len` | method | 🟢 Implemented |
+| `getName` | method | 🟢 Implemented |
+| `getId` | method | 🟢 Implemented |
+| `subscribeToChanges` | method | 🟢 Implemented |
 
 ## Devices
 
-Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 8%: 17 implemented, 2 partial, 175 not implemented, 0 empty, 0 missing.
+Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 12%: 25 implemented, 2 partial, 167 not implemented, 0 empty, 0 missing.
 
 ### `indigo.devices`
 
-Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 16%: 1 implemented, 0 partial, 5 not implemented, 0 empty, 0 missing.
+Coverage: 🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩 100%: 6 implemented, 0 partial, 0 not implemented, 0 empty, 0 missing.
 
 Stub class `DeviceList`, mocked by `pytest_indigo.indigo.device.collection.DeviceList`, found through `indigo.DeviceList`.
 
@@ -255,11 +255,11 @@ Also has the members of [Every collection](#every-collection).
 | Member | Kind | Status |
 |---|---|---|
 | `indigo.devices` | attribute | 🟢 Implemented |
-| `__getitem__` | method | 🔴 Not implemented |
-| `__iter__` | method | 🔴 Not implemented |
-| `iter` | method | 🔴 Not implemented |
-| `itervalues` | method | 🔴 Not implemented |
-| `iterkeys` | method | 🔴 Not implemented |
+| `__getitem__` | method | 🟢 Implemented |
+| `__iter__` | method | 🟢 Implemented |
+| `iter` | method | 🟢 Implemented |
+| `itervalues` | method | 🟢 Implemented |
+| `iterkeys` | method | 🟢 Implemented |
 
 ### `indigo.device.*`
 
@@ -426,7 +426,7 @@ Also has the members of [`indigo.device.*`](#indigodevice).
 
 ### `indigo.Device`
 
-Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 2%: 1 implemented, 0 partial, 40 not implemented, 0 empty, 0 missing.
+Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 9%: 4 implemented, 0 partial, 37 not implemented, 0 empty, 0 missing.
 
 Stub class `Device`, mocked by `pytest_indigo.indigo.device.models.Device`, found through `indigo.Device`.
 
@@ -436,15 +436,15 @@ Also has the members of [Every element](#every-element).
 |---|---|---|
 | `indigo.Device` | class | 🟢 Implemented |
 | `configured` | property | 🔴 Not implemented |
-| `enabled` | property | 🔴 Not implemented |
+| `enabled` | property | 🟢 Implemented |
 | `protocol` | property | 🔴 Not implemented |
 | `model` | property | 🔴 Not implemented |
 | `subType` | property | 🔴 Not implemented |
 | `subModel` | property | 🔴 Not implemented |
 | `version` | property | 🔴 Not implemented |
 | `address` | property | 🔴 Not implemented |
-| `deviceTypeId` | property | 🔴 Not implemented |
-| `pluginId` | property | 🔴 Not implemented |
+| `deviceTypeId` | property | 🟢 Implemented |
+| `pluginId` | property | 🟢 Implemented |
 | `errorState` | property | 🔴 Not implemented |
 | `displayStateId` | property | 🔴 Not implemented |
 | `displayStateValRaw` | property | 🔴 Not implemented |
@@ -636,11 +636,11 @@ Also has the members of [`indigo.Device`](#indigodevice-1).
 
 ## Variables
 
-Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 12%: 3 implemented, 0 partial, 21 not implemented, 0 empty, 0 missing.
+Coverage: 🟨⁠🟨⁠🟨⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 33%: 8 implemented, 0 partial, 16 not implemented, 0 empty, 0 missing.
 
 ### `indigo.variables`
 
-Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 16%: 1 implemented, 0 partial, 5 not implemented, 0 empty, 0 missing.
+Coverage: 🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩 100%: 6 implemented, 0 partial, 0 not implemented, 0 empty, 0 missing.
 
 Stub class `VariableList`, mocked by `pytest_indigo.indigo.variable.collection.VariableList`, found through `indigo.VariableList`.
 
@@ -649,11 +649,11 @@ Also has the members of [Every collection](#every-collection).
 | Member | Kind | Status |
 |---|---|---|
 | `indigo.variables` | attribute | 🟢 Implemented |
-| `__getitem__` | method | 🔴 Not implemented |
-| `__iter__` | method | 🔴 Not implemented |
-| `iter` | method | 🔴 Not implemented |
-| `itervalues` | method | 🔴 Not implemented |
-| `iterkeys` | method | 🔴 Not implemented |
+| `__getitem__` | method | 🟢 Implemented |
+| `__iter__` | method | 🟢 Implemented |
+| `iter` | method | 🟢 Implemented |
+| `itervalues` | method | 🟢 Implemented |
+| `iterkeys` | method | 🟢 Implemented |
 
 ### `indigo.variable.*`
 
@@ -699,11 +699,11 @@ Added by an API version:
 
 ## Triggers
 
-Coverage: 🟥⁠🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 21%: 10 implemented, 0 partial, 36 not implemented, 0 empty, 0 missing.
+Coverage: 🟨⁠🟨⁠🟨⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 32%: 15 implemented, 0 partial, 31 not implemented, 0 empty, 0 missing.
 
 ### `indigo.triggers`
 
-Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 16%: 1 implemented, 0 partial, 5 not implemented, 0 empty, 0 missing.
+Coverage: 🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩 100%: 6 implemented, 0 partial, 0 not implemented, 0 empty, 0 missing.
 
 Stub class `TriggerList`, mocked by `pytest_indigo.indigo.trigger.collection.TriggerList`, found through `indigo.TriggerList`.
 
@@ -712,11 +712,11 @@ Also has the members of [Every collection](#every-collection).
 | Member | Kind | Status |
 |---|---|---|
 | `indigo.triggers` | attribute | 🟢 Implemented |
-| `__getitem__` | method | 🔴 Not implemented |
-| `__iter__` | method | 🔴 Not implemented |
-| `iter` | method | 🔴 Not implemented |
-| `itervalues` | method | 🔴 Not implemented |
-| `iterkeys` | method | 🔴 Not implemented |
+| `__getitem__` | method | 🟢 Implemented |
+| `__iter__` | method | 🟢 Implemented |
+| `iter` | method | 🟢 Implemented |
+| `itervalues` | method | 🟢 Implemented |
+| `iterkeys` | method | 🟢 Implemented |
 
 ### `indigo.trigger.*`
 
@@ -873,11 +873,11 @@ Also has the members of [`indigo.Trigger`](#indigotrigger-1).
 
 ## Schedules
 
-Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 9%: 3 implemented, 0 partial, 28 not implemented, 0 empty, 0 missing.
+Coverage: 🟨⁠🟨⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 25%: 8 implemented, 0 partial, 23 not implemented, 0 empty, 0 missing.
 
 ### `indigo.schedules`
 
-Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 16%: 1 implemented, 0 partial, 5 not implemented, 0 empty, 0 missing.
+Coverage: 🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩 100%: 6 implemented, 0 partial, 0 not implemented, 0 empty, 0 missing.
 
 Stub class `ScheduleList`, mocked by `pytest_indigo.indigo.schedule.collection.ScheduleList`, found through `indigo.ScheduleList`.
 
@@ -886,11 +886,11 @@ Also has the members of [Every collection](#every-collection).
 | Member | Kind | Status |
 |---|---|---|
 | `indigo.schedules` | attribute | 🟢 Implemented |
-| `__getitem__` | method | 🔴 Not implemented |
-| `__iter__` | method | 🔴 Not implemented |
-| `iter` | method | 🔴 Not implemented |
-| `itervalues` | method | 🔴 Not implemented |
-| `iterkeys` | method | 🔴 Not implemented |
+| `__getitem__` | method | 🟢 Implemented |
+| `__iter__` | method | 🟢 Implemented |
+| `iter` | method | 🟢 Implemented |
+| `itervalues` | method | 🟢 Implemented |
+| `iterkeys` | method | 🟢 Implemented |
 
 ### `indigo.schedule.*`
 
@@ -944,11 +944,11 @@ Added by an API version:
 
 ## Action groups
 
-Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 14%: 3 implemented, 0 partial, 18 not implemented, 0 empty, 0 missing.
+Coverage: 🟨⁠🟨⁠🟨⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 38%: 8 implemented, 0 partial, 13 not implemented, 0 empty, 0 missing.
 
 ### `indigo.actionGroups`
 
-Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 16%: 1 implemented, 0 partial, 5 not implemented, 0 empty, 0 missing.
+Coverage: 🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩 100%: 6 implemented, 0 partial, 0 not implemented, 0 empty, 0 missing.
 
 Stub class `ActionGroupList`, mocked by `pytest_indigo.indigo.action_group.collection.ActionGroupList`, found through `indigo.ActionGroupList`.
 
@@ -957,11 +957,11 @@ Also has the members of [Every collection](#every-collection).
 | Member | Kind | Status |
 |---|---|---|
 | `indigo.actionGroups` | attribute | 🟢 Implemented |
-| `__getitem__` | method | 🔴 Not implemented |
-| `__iter__` | method | 🔴 Not implemented |
-| `iter` | method | 🔴 Not implemented |
-| `itervalues` | method | 🔴 Not implemented |
-| `iterkeys` | method | 🔴 Not implemented |
+| `__getitem__` | method | 🟢 Implemented |
+| `__iter__` | method | 🟢 Implemented |
+| `iter` | method | 🟢 Implemented |
+| `itervalues` | method | 🟢 Implemented |
+| `iterkeys` | method | 🟢 Implemented |
 
 ### `indigo.actionGroup.*`
 
@@ -1008,11 +1008,11 @@ Added by an API version:
 
 ## Control pages
 
-Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 12%: 3 implemented, 0 partial, 22 not implemented, 0 empty, 0 missing.
+Coverage: 🟨⁠🟨⁠🟨⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 32%: 8 implemented, 0 partial, 17 not implemented, 0 empty, 0 missing.
 
 ### `indigo.controlPages`
 
-Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 16%: 1 implemented, 0 partial, 5 not implemented, 0 empty, 0 missing.
+Coverage: 🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩 100%: 6 implemented, 0 partial, 0 not implemented, 0 empty, 0 missing.
 
 Stub class `ControlPageList`, mocked by `pytest_indigo.indigo.control_page.collection.ControlPageList`, found through `indigo.ControlPageList`.
 
@@ -1021,11 +1021,11 @@ Also has the members of [Every collection](#every-collection).
 | Member | Kind | Status |
 |---|---|---|
 | `indigo.controlPages` | attribute | 🟢 Implemented |
-| `__getitem__` | method | 🔴 Not implemented |
-| `__iter__` | method | 🔴 Not implemented |
-| `iter` | method | 🔴 Not implemented |
-| `itervalues` | method | 🔴 Not implemented |
-| `iterkeys` | method | 🔴 Not implemented |
+| `__getitem__` | method | 🟢 Implemented |
+| `__iter__` | method | 🟢 Implemented |
+| `iter` | method | 🟢 Implemented |
+| `itervalues` | method | 🟢 Implemented |
+| `iterkeys` | method | 🟢 Implemented |
 
 ### `indigo.controlPage.*`
 

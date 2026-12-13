@@ -1,6 +1,6 @@
 import datetime
 from collections.abc import Iterator
-from typing import Any
+from typing import Any, Self
 
 from pytest_indigo.decorators import not_implemented
 from pytest_indigo.indigo.base.element import BaseElem
@@ -16,22 +16,28 @@ class Device(BaseElem):
     Properties defined in CDeviceBase_pyglue.cpp.
     """
 
-    """
-    @classmethod
-    def __create__(cls, id: int, name: str, server_ref: Self | None = None):
-        instance = cls.__create__(id, name, server_ref)
+    __enabled: bool
+    __device_type_id: str
+    __plugin_id: str
 
-        # Fake our __init__ and initialize the instance
-        instance.__id = id
-        instance.__name = name
-        instance.__description = ""
-        instance.__remote_display = True
-        instance.__global_props = Dict()
-        instance.__shared_props = Dict()
-        instance.__server_ref = server_ref
+    @classmethod
+    def __create__(
+        cls,
+        id: int,
+        name: str,
+        server_ref: Self | None = None,
+        *,
+        pluginId: str = "",
+        deviceTypeId: str = "",
+        enabled: bool = True,
+    ):
+        instance = super().__create__(id, name, server_ref)
+
+        instance.__plugin_id = pluginId
+        instance.__device_type_id = deviceTypeId
+        instance.__enabled = enabled
 
         return instance
-    """
 
     # ---- Configuration / identity ----
     @property
@@ -46,9 +52,9 @@ class Device(BaseElem):
         then call replaceOnServer() to persist."""
 
     @property
-    @not_implemented
     def enabled(self) -> bool:
         """True if the device is enabled for Indigo processing."""
+        return self.__enabled
 
     @property
     @not_implemented
@@ -81,14 +87,14 @@ class Device(BaseElem):
         """Protocol address string (e.g. INSTEON address "AA.BB.CC")."""
 
     @property
-    @not_implemented
     def deviceTypeId(self) -> str:
         """Plugin-defined device type ID string."""
+        return self.__device_type_id
 
     @property
-    @not_implemented
     def pluginId(self) -> str:
         """ID of the plugin that owns this device."""
+        return self.__plugin_id
 
     # ---- State / display ----
     @property
