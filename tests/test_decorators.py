@@ -1,11 +1,14 @@
 import pytest
 
 from pytest_indigo import IndigoMock
+from pytest_indigo.audit.resolve import Status, classify_function
 from pytest_indigo.decorators import (
     IMPLEMENTED,
+    MIN_API_ATTRIBUTE,
     NOT_IMPLEMENTED,
     PARTIAL,
     STATUS_ATTRIBUTE,
+    api_version_at_least,
     does_nothing,
     min_api_version,
     not_implemented,
@@ -228,3 +231,290 @@ class TestMinApiVersion:
             pass
 
         assert not hasattr(func, STATUS_ATTRIBUTE)
+
+    def test_sets_min_api_attribute(self):
+        @min_api_version("2.4")
+        def func():
+            pass
+
+        assert getattr(func, MIN_API_ATTRIBUTE) == {"function": "2.4", "params": {}}
+
+
+# MARK: api_version_at_least()
+class TestApiVersionAtLeast:
+    @pytest.mark.parametrize(
+        ("indigo_api_version", "version", "expected"),
+        [
+            ("3.6", "3.7", False),
+            ("3.7", "3.7", True),
+            ("3.8", "3.7", True),
+            ("3", "3.0.1", False),
+            ("4", "3.7", True),
+        ],
+    )
+    def test_compares(self, indigo: IndigoMock, version, expected):
+        assert api_version_at_least(version) is expected
+
+
+# MARK: min_api_version(params=)
+class TestMinApiVersionParams:
+    @staticmethod
+    def make():
+        calls = []
+
+        @min_api_version("3.7", params=["event_data"])
+        def execute(elem, event_data=None, other=None):
+            calls.append((elem, event_data, other))
+            return "ok"
+
+        return execute, calls
+
+    @pytest.mark.parametrize("indigo_api_version", ["3.6", "3.7", "3.8"])
+    def test_function_available_on_every_version(self, indigo: IndigoMock):
+        execute, calls = self.make()
+
+        assert execute(1) == "ok"
+        assert execute(1, other=2) == "ok"
+        assert calls == [(1, None, None), (1, None, 2)]
+
+    @pytest.mark.parametrize("indigo_api_version", ["3.7", "3.8", "4"])
+    @pytest.mark.parametrize("by_keyword", [True, False])
+    def test_param_allowed_from_its_version(self, indigo: IndigoMock, by_keyword):
+        execute, calls = self.make()
+
+        assert (
+            execute(1, event_data={"a": 1}) if by_keyword else execute(1, {"a": 1})
+        ) == "ok"
+        assert calls == [(1, {"a": 1}, None)]
+
+    @pytest.mark.parametrize("indigo_api_version", ["2.4", "3.6"])
+    @pytest.mark.parametrize("call", ["keyword", "positional", "default-value"])
+    def test_param_refused_on_older_version(
+        self, indigo: IndigoMock, indigo_api_version, call
+    ):
+        execute, calls = self.make()
+
+        with pytest.raises(
+            ApiVersionException,
+            match=(
+                rf"^The plugin is using api version {indigo_api_version}, but the "
+                r"event_data parameter of tests\.test_decorators\.execute "
+                r"is only present in 3\.7 and newer!$"
+            ),
+        ):
+            if call == "keyword":
+                execute(1, event_data={})
+            elif call == "positional":
+                execute(1, {})
+            else:
+                execute(1, event_data=None)
+
+        assert calls == []
+
+    @pytest.mark.parametrize("indigo_api_version", ["3.6"])
+    def test_bad_call_raises_the_usual_type_error(self, indigo: IndigoMock):
+        execute, _ = self.make()
+
+        with pytest.raises(TypeError, match="unexpected keyword argument"):
+            execute(1, nope=2)
+
+    def test_unknown_parameter(self):
+        with pytest.raises(ValueError, match=r"has no parameter named 'nope'"):
+
+            @min_api_version("3.7", params=["nope"])
+            def func(a): ...
+
+    def test_variadic_parameter(self):
+        with pytest.raises(ValueError, match=r"has no parameter named 'kwargs'"):
+
+            @min_api_version("3.7", params=["kwargs"])
+            def func(**kwargs): ...
+
+    def test_sets_min_api_attribute(self):
+        execute, _ = self.make()
+
+        assert getattr(execute, MIN_API_ATTRIBUTE) == {
+            "function": None,
+            "params": {"event_data": "3.7"},
+        }
+
+    def test_stacked_for_parameters_from_different_versions(self, indigo: IndigoMock):
+        @min_api_version("3.7", params=["b"])
+        @min_api_version("3.2", params=["a"])
+        def func(x, a=None, b=None):
+            return (x, a, b)
+
+        assert getattr(func, MIN_API_ATTRIBUTE) == {
+            "function": None,
+            "params": {"a": "3.2", "b": "3.7"},
+        }
+
+        indigo.server._api_version = "3.1"
+        for kwargs in ({"a": 1}, {"b": 1}):
+            with pytest.raises(ApiVersionException):
+                func(0, **kwargs)
+
+        indigo.server._api_version = "3.2"
+        assert func(0, a=1) == (0, 1, None)
+        with pytest.raises(ApiVersionException, match="b parameter"):
+            func(0, a=1, b=2)
+
+        indigo.server._api_version = "3.7"
+        assert func(0, a=1, b=2) == (0, 1, 2)
+
+    def test_stacked_layers_do_not_share_metadata(self):
+        @min_api_version("3.2", params=["a"])
+        def inner(x, a=None, b=None): ...
+
+        outer = min_api_version("3.7", params=["b"])(inner)
+
+        assert getattr(inner, MIN_API_ATTRIBUTE)["params"] == {"a": "3.2"}
+        assert getattr(outer, MIN_API_ATTRIBUTE)["params"] == {"a": "3.2", "b": "3.7"}
+
+    def test_combined_with_whole_function_gate(self, indigo: IndigoMock):
+        @min_api_version("3.7", params=["b"])
+        @min_api_version("3.0")
+        def func(a, b=None):
+            return (a, b)
+
+        assert getattr(func, MIN_API_ATTRIBUTE) == {
+            "function": "3.0",
+            "params": {"b": "3.7"},
+        }
+
+        indigo.server._api_version = "2.9"
+        with pytest.raises(ApiVersionException, match="only present in 3.0"):
+            func(1)
+
+        indigo.server._api_version = "3.0"
+        assert func(1) == (1, None)
+        with pytest.raises(ApiVersionException, match="b parameter"):
+            func(1, b=2)
+
+    def test_params_are_copied(self, indigo: IndigoMock):
+        names = ["b"]
+
+        @min_api_version("3.7", params=names)
+        def func(a, b=None): ...
+
+        names.clear()
+        indigo.server._api_version = "3.6"
+        with pytest.raises(ApiVersionException):
+            func(1, b=2)
+
+    @pytest.mark.parametrize("order", ["status-inside", "status-outside"])
+    @pytest.mark.parametrize(
+        ("status", "expected"),
+        [
+            (not_implemented, Status.NOT_IMPLEMENTED),
+            (partially_implemented(), Status.PARTIAL),
+            (does_nothing, Status.IMPLEMENTED),
+        ],
+    )
+    def test_status_survives_in_either_order(self, order, status, expected):
+        def func(a, b=None): ...
+
+        if order == "status-inside":
+            func = min_api_version("3.7", params=["b"])(status(func))
+        else:
+            func = status(min_api_version("3.7", params=["b"])(func))
+
+        assert classify_function(func) == expected
+        assert getattr(func, MIN_API_ATTRIBUTE)["params"] == {"b": "3.7"}
+
+    def test_status_survives_every_stacked_layer(self):
+        @min_api_version("3.7", params=["b"])
+        @min_api_version("3.2", params=["a"])
+        @not_implemented
+        def func(a=None, b=None): ...
+
+        assert classify_function(func) == Status.NOT_IMPLEMENTED
+
+    def test_empty_function_is_still_empty(self):
+        @min_api_version("3.7", params=["b"])
+        def func(a, b=None): ...
+
+        assert classify_function(func) == Status.EMPTY
+
+
+# MARK: min_api_version() on properties
+class TestMinApiVersionProperty:
+    @pytest.mark.parametrize(
+        ("indigo_api_version", "allowed"), [("3.6", False), ("3.7", True)]
+    )
+    def test_under_property(self, indigo: IndigoMock, allowed):
+        class Thing:
+            @property
+            @min_api_version("3.7")
+            def new(self):
+                return 5
+
+        if allowed:
+            assert Thing().new == 5
+        else:
+            with pytest.raises(ApiVersionException, match="only present in 3.7"):
+                _ = Thing().new
+
+    def test_under_property_sets_attribute_on_fget(self):
+        class Thing:
+            @property
+            @min_api_version("3.7")
+            def new(self):
+                return 5
+
+        assert getattr(Thing.new.fget, MIN_API_ATTRIBUTE) == {
+            "function": "3.7",
+            "params": {},
+        }
+
+    @pytest.mark.parametrize(
+        ("indigo_api_version", "allowed"), [("3.6", False), ("3.7", True)]
+    )
+    def test_on_property_object(self, indigo: IndigoMock, allowed):
+        class Both:
+            _value = 1
+
+            def _get(self):
+                return self._value
+
+            def _set(self, value):
+                self._value = value
+
+            def _del(self):
+                self._value = None
+
+            new = min_api_version("3.7")(property(_get, _set, _del, "Docstring."))
+
+        thing = Both()
+        assert Both.new.__doc__ == "Docstring."
+        assert isinstance(Both.new, property)
+        assert getattr(Both.new.fget, MIN_API_ATTRIBUTE)["function"] == "3.7"
+
+        if allowed:
+            thing.new = 2
+            assert thing.new == 2
+            del thing.new
+            assert thing._value is None
+        else:
+            with pytest.raises(ApiVersionException):
+                _ = thing.new
+            with pytest.raises(ApiVersionException):
+                thing.new = 2
+            with pytest.raises(ApiVersionException):
+                del thing.new
+
+    def test_on_read_only_property_object(self, indigo: IndigoMock):
+        class Thing:
+            new = min_api_version("3.7")(property(lambda self: 1))
+
+        assert Thing.new.fset is None
+        assert Thing.new.fdel is None
+
+    def test_status_visible_through_property_object(self):
+        class Thing:
+            @min_api_version("3.7")
+            @property
+            @not_implemented
+            def new(self): ...
+
+        assert classify_function(Thing.new.fget) == Status.NOT_IMPLEMENTED
