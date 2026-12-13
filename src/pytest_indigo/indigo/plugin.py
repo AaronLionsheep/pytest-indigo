@@ -13,10 +13,13 @@ class PluginInfo:
     Defined in CPlugin_pyglue.cpp.
     """
 
+    def __init__(self, pluginId: str = "") -> None:
+        self._plugin_id = pluginId
+
     @property
-    @not_implemented
     def pluginId(self) -> str:
         """Unique plugin ID string."""
+        return self._plugin_id
 
     @property
     @not_implemented
