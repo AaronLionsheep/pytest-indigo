@@ -4,11 +4,11 @@
     "total": 1205,
     "missing": 0,
     "empty": 0,
-    "not_implemented": 519,
+    "not_implemented": 472,
     "partial": 3,
-    "implemented": 663,
+    "implemented": 710,
     "not_in_indigo": 20,
-    "coverage": 0.5595,
+    "coverage": 0.5992,
     "drift": 1,
     "versions": {
       "mapped": 30,
@@ -3647,85 +3647,85 @@
         {
           "name": "__getitem__",
           "kind": "method",
-          "status": "not_implemented",
+          "status": "implemented",
           "drift": []
         },
         {
           "name": "__contains__",
           "kind": "method",
-          "status": "not_implemented",
+          "status": "implemented",
           "drift": []
         },
         {
           "name": "__iter__",
           "kind": "method",
-          "status": "not_implemented",
+          "status": "implemented",
           "drift": []
         },
         {
           "name": "__len__",
           "kind": "method",
-          "status": "not_implemented",
+          "status": "implemented",
           "drift": []
         },
         {
           "name": "get",
           "kind": "method",
-          "status": "not_implemented",
+          "status": "implemented",
           "drift": []
         },
         {
           "name": "keys",
           "kind": "method",
-          "status": "not_implemented",
+          "status": "implemented",
           "drift": []
         },
         {
           "name": "has_key",
           "kind": "method",
-          "status": "not_implemented",
+          "status": "implemented",
           "drift": []
         },
         {
           "name": "iter",
           "kind": "method",
-          "status": "not_implemented",
+          "status": "implemented",
           "drift": []
         },
         {
           "name": "itervalues",
           "kind": "method",
-          "status": "not_implemented",
+          "status": "implemented",
           "drift": []
         },
         {
           "name": "iterkeys",
           "kind": "method",
-          "status": "not_implemented",
+          "status": "implemented",
           "drift": []
         },
         {
           "name": "len",
           "kind": "method",
-          "status": "not_implemented",
+          "status": "implemented",
           "drift": []
         },
         {
           "name": "getName",
           "kind": "method",
-          "status": "not_implemented",
+          "status": "implemented",
           "drift": []
         },
         {
           "name": "getId",
           "kind": "method",
-          "status": "not_implemented",
+          "status": "implemented",
           "drift": []
         },
         {
           "name": "subscribeToChanges",
           "kind": "method",
-          "status": "not_implemented",
+          "status": "implemented",
           "drift": []
         }
       ]
@@ -3738,31 +3738,31 @@
         {
           "name": "__getitem__",
           "kind": "method",
-          "status": "not_implemented",
+          "status": "implemented",
           "drift": []
         },
         {
           "name": "__iter__",
           "kind": "method",
-          "status": "not_implemented",
+          "status": "implemented",
           "drift": []
         },
         {
           "name": "iter",
           "kind": "method",
-          "status": "not_implemented",
+          "status": "implemented",
           "drift": []
         },
         {
           "name": "itervalues",
           "kind": "method",
-          "status": "not_implemented",
+          "status": "implemented",
           "drift": []
         },
         {
           "name": "iterkeys",
           "kind": "method",
-          "status": "not_implemented",
+          "status": "implemented",
           "drift": []
         }
       ]
@@ -3775,31 +3775,31 @@
         {
           "name": "__getitem__",
           "kind": "method",
-          "status": "not_implemented",
+          "status": "implemented",
           "drift": []
         },
         {
           "name": "__iter__",
           "kind": "method",
-          "status": "not_implemented",
+          "status": "implemented",
           "drift": []
         },
         {
           "name": "iter",
           "kind": "method",
-          "status": "not_implemented",
+          "status": "implemented",
           "drift": []
         },
         {
           "name": "itervalues",
           "kind": "method",
-          "status": "not_implemented",
+          "status": "implemented",
           "drift": []
         },
         {
           "name": "iterkeys",
           "kind": "method",
-          "status": "not_implemented",
+          "status": "implemented",
           "drift": []
         }
       ]
@@ -3812,31 +3812,31 @@
         {
           "name": "__getitem__",
           "kind": "method",
-          "status": "not_implemented",
+          "status": "implemented",
           "drift": []
         },
         {
           "name": "__iter__",
           "kind": "method",
-          "status": "not_implemented",
+          "status": "implemented",
           "drift": []
         },
         {
           "name": "iter",
           "kind": "method",
-          "status": "not_implemented",
+          "status": "implemented",
           "drift": []
         },
         {
           "name": "itervalues",
           "kind": "method",
-          "status": "not_implemented",
+          "status": "implemented",
           "drift": []
         },
         {
           "name": "iterkeys",
           "kind": "method",
-          "status": "not_implemented",
+          "status": "implemented",
           "drift": []
         }
       ]
@@ -3849,31 +3849,31 @@
         {
           "name": "__getitem__",
           "kind": "method",
-          "status": "not_implemented",
+          "status": "implemented",
           "drift": []
         },
         {
           "name": "__iter__",
           "kind": "method",
-          "status": "not_implemented",
+          "status": "implemented",
           "drift": []
         },
         {
           "name": "iter",
           "kind": "method",
-          "status": "not_implemented",
+          "status": "implemented",
           "drift": []
         },
         {
           "name": "itervalues",
           "kind": "method",
-          "status": "not_implemented",
+          "status": "implemented",
           "drift": []
         },
         {
           "name": "iterkeys",
           "kind": "method",
-          "status": "not_implemented",
+          "status": "implemented",
           "drift": []
         }
       ]
@@ -3886,31 +3886,31 @@
         {
           "name": "__getitem__",
           "kind": "method",
-          "status": "not_implemented",
+          "status": "implemented",
           "drift": []
         },
         {
           "name": "__iter__",
           "kind": "method",
-          "status": "not_implemented",
+          "status": "implemented",
           "drift": []
         },
         {
           "name": "iter",
           "kind": "method",
-          "status": "not_implemented",
+          "status": "implemented",
           "drift": []
         },
         {
           "name": "itervalues",
           "kind": "method",
-          "status": "not_implemented",
+          "status": "implemented",
           "drift": []
         },
         {
           "name": "iterkeys",
           "kind": "method",
-          "status": "not_implemented",
+          "status": "implemented",
           "drift": []
         }
       ]
@@ -3923,31 +3923,31 @@
         {
           "name": "__getitem__",
           "kind": "method",
-          "status": "not_implemented",
+          "status": "implemented",
           "drift": []
         },
         {
           "name": "__iter__",
           "kind": "method",
-          "status": "not_implemented",
+          "status": "implemented",
           "drift": []
         },
         {
           "name": "iter",
           "kind": "method",
-          "status": "not_implemented",
+          "status": "implemented",
           "drift": []
         },
         {
           "name": "itervalues",
           "kind": "method",
-          "status": "not_implemented",
+          "status": "implemented",
           "drift": []
         },
         {
           "name": "iterkeys",
           "kind": "method",
-          "status": "not_implemented",
+          "status": "implemented",
           "drift": []
         }
       ]
@@ -3966,7 +3966,7 @@
         {
           "name": "enabled",
           "kind": "property",
-          "status": "not_implemented",
+          "status": "implemented",
           "drift": []
         },
         {
@@ -4008,13 +4008,13 @@
         {
           "name": "deviceTypeId",
           "kind": "property",
-          "status": "not_implemented",
+          "status": "implemented",
           "drift": []
         },
         {
           "name": "pluginId",
           "kind": "property",
-          "status": "not_implemented",
+          "status": "implemented",
           "drift": []
         },
         {

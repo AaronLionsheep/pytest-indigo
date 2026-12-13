@@ -38,8 +38,8 @@ class DeviceList(_ElemCollection):
 
     - ``""``: every device
     - ``"self"``: devices owned by the active plugin
-    - ``"self.enabled"``: enabled devices owned by the active plugin
     - ``"self.<deviceTypeId>"``: devices of that type owned by the active plugin
+      (``enabled`` is not a keyword, it is a device type ID like any other)
     - ``"<pluginId>"``: devices owned by that plugin
     - ``"<pluginId>.<deviceTypeId>"``: devices of that type owned by that plugin
     - ``"indigo.relay"``, ``"indigo.dimmer"``, ``"indigo.sensor"``,
@@ -47,9 +47,10 @@ class DeviceList(_ElemCollection):
       or ``"indigo.iodevice"``: devices of that class (``indigo.relay`` does not
       include dimmers)
 
-    Any other filter raises NotImplementedException. Since ``enabled`` is
-    reserved by ``"self.enabled"``, a device type with that ID can't be
-    filtered on.
+    Any other filter raises NotImplementedException. The class filters and the
+    ``<pluginId>`` filter were checked on a real Indigo server: ``indigo.relay``
+    and ``indigo.dimmer`` don't overlap, and ``<pluginId>.enabled`` matches
+    nothing unless a device type is called ``enabled``.
     """
 
     _element_type = Device
@@ -75,9 +76,6 @@ class DeviceList(_ElemCollection):
 
         if filter == "self":
             return elem.pluginId == self._active_plugin_id()
-
-        if filter == "self.enabled":
-            return elem.pluginId == self._active_plugin_id() and elem.enabled
 
         if filter.startswith("self."):
             filter = f"{self._active_plugin_id()}.{filter.removeprefix('self.')}"

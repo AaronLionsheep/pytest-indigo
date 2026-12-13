@@ -117,6 +117,7 @@ class TestFilters:
             "sprinkler": add(devices, "f", SprinklerDevice),
             "io": add(devices, "g", MultiIODevice),
             "plain": add(devices, "h"),
+            "enabled_type": add(devices, "i", pluginId=ME, deviceTypeId="enabled"),
         }
 
     def ids_for(self, devices, filter):
@@ -142,10 +143,12 @@ class TestFilters:
                     "sprinkler",
                     "io",
                     "plain",
+                    "enabled_type",
                 ],
             ),
-            ("self", ["mine_relay", "mine_off"]),
-            ("self.enabled", ["mine_relay"]),
+            ("self", ["mine_relay", "mine_off", "enabled_type"]),
+            # "enabled" is a device type ID, not a keyword
+            ("self.enabled", ["enabled_type"]),
             ("self.r", ["mine_relay"]),
             ("self.d", ["mine_off"]),
             ("self.nope", []),
