@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.4.1](https://github.com/AaronLionsheep/pytest-indigo/compare/0.4.0...0.4.1) (2026-12-13)
+
+
+### Bug Fixes
+
+* stop indigo.server.log and getPlugin raising NotImplementedException ([#72](https://github.com/AaronLionsheep/pytest-indigo/issues/72)) ([8b47ef8](https://github.com/AaronLionsheep/pytest-indigo/commit/8b47ef84c4084670f4393aa96968573d2838795e))
+
 ## [0.4.0](https://github.com/AaronLionsheep/pytest-indigo/compare/0.3.0...0.4.0) (2026-12-13)
 
 
