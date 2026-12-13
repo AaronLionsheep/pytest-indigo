@@ -229,7 +229,9 @@ class TestCheck:
     def implemented(self, write_stubs: WriteStubs) -> Path:
         return write_stubs("class Device:\n    name: str\n")
 
-    def test_passes(self, implemented, capsys):
+    def test_passes(self, implemented, capsys, monkeypatch):
+        # The shipped version map names members of the real stubs
+        monkeypatch.setattr("pytest_indigo.audit.load", dict)
         assert main(["--update", "--stubs", str(implemented)]) == 0
         capsys.readouterr()
 

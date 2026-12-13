@@ -13,6 +13,8 @@ Every member of the stubs has one status:
 - 🔴 **Missing**: not in the mock, or only inherited from outside it, such as from the standard library.
 - ⚪ **Not in Indigo**: the stubs declare it, but Indigo doesn't define it either, so the mock leaves it out. The reason is listed under its entry.
 
+A member or parameter that a later API version added lists that version under its entry, from `api_versions.toml`, and says whether the mock enforces it: with `@min_api_version`, it raises `ApiVersionException` on an older API version.
+
 Coverage is the share of members that are implemented, leaving out members that aren't in Indigo:
 
 - 🟩 Mostly covered: 80% or more
@@ -32,6 +34,8 @@ Coverage is the share of members that are implemented, leaving out members that 
 | **Total** | **1175** |
 
 Signature drift: 1 member's parameters differ from the stub's, listed under their entries.
+
+API versions: 25 members and parameters were added by a later API version, according to `api_versions.toml`. The mock enforces 24 of them, and can't enforce 1. They are listed under their entries.
 
 | API | Coverage | Implemented |
 |---|---|---:|
@@ -205,6 +209,11 @@ Stub class `BaseElem`, mocked by `pytest_indigo.indigo.base.element.BaseElem`, f
 | `pluginProps` | property | 🟢 Implemented |
 | `sharedProps` | property | 🟢 Implemented |
 
+Added by an API version:
+
+- `ownerProps`: added in 1.20, enforced.
+- `sharedProps`: added in 2.3, enforced.
+
 ### Every collection
 
 Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 6%: 1 implemented, 0 partial, 14 not implemented, 0 empty, 0 missing.
@@ -290,6 +299,13 @@ Stub class `DeviceCmds`, mocked by `pytest_indigo.indigo.device.commands.DeviceC
 | `close` | method | 🔴 Not implemented |
 | `energyResetTotal` | method | 🔴 Not implemented |
 | `energyUpdate` | method | 🔴 Not implemented |
+
+Added by an API version:
+
+- `getGroupList`: added in 1.14, enforced.
+- `groupWithDevice`: added in 2.5, enforced.
+- `ungroupDevice`: added in 2.5, enforced.
+- `ping`: added in 1.16, enforced.
 
 ### `indigo.relay.*`
 
@@ -390,6 +406,10 @@ Also has the members of [`indigo.device.*`](#indigodevice).
 | `stop` | method | 🔴 Not implemented |
 | `setActiveZone` | method | 🔴 Not implemented |
 | `turnOnZone` | method | 🔴 Not implemented |
+
+Added by an API version:
+
+- `setActiveZone`: added in 1.12, enforced.
 
 ### `indigo.iodevice.*`
 
@@ -673,6 +693,10 @@ Also has the members of [Every element](#every-element).
 | `getValue` | method | 🔴 Not implemented |
 | `__iter__` | method | 🔴 Not implemented |
 
+Added by an API version:
+
+- `replaceSharedPropsOnServer`: added in 2.3, enforced.
+
 ## Triggers
 
 Coverage: 🟥⁠🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 21%: 10 implemented, 0 partial, 36 not implemented, 0 empty, 0 missing.
@@ -777,6 +801,10 @@ Also has the members of [Every element](#every-element).
 | `suppressLogging` | property | 🔴 Not implemented |
 | `__iter__` | method | 🔴 Not implemented |
 
+Added by an API version:
+
+- `__iter__`: added in 3.6, enforced.
+
 ### `indigo.Trigger`
 
 Coverage: 🟥⁠🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 20%: 1 implemented, 0 partial, 4 not implemented, 0 empty, 0 missing.
@@ -792,6 +820,10 @@ Also has the members of [`indigo.Event`](#indigoevent).
 | `replaceOnServer` | method | 🔴 Not implemented |
 | `replacePluginPropsOnServer` | method | 🔴 Not implemented |
 | `replaceSharedPropsOnServer` | method | 🔴 Not implemented |
+
+Added by an API version:
+
+- `replaceSharedPropsOnServer`: added in 2.3, enforced.
 
 ### `indigo.DeviceStateChangeTrigger`
 
@@ -905,6 +937,11 @@ Also has the members of [`indigo.Event`](#indigoevent).
 | `replaceSharedPropsOnServer` | method | 🔴 Not implemented |
 | `__iter__` | method | 🔴 Not implemented |
 
+Added by an API version:
+
+- `replaceSharedPropsOnServer`: added in 2.3, enforced.
+- `__iter__`: added in 3.6, enforced.
+
 ## Action groups
 
 Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 14%: 3 implemented, 0 partial, 18 not implemented, 0 empty, 0 missing.
@@ -943,6 +980,10 @@ Stub class `ActionGroupCmds`, mocked by `pytest_indigo.indigo.action_group.comma
 | `displayInRemoteUI` | method | 🔴 Not implemented |
 | `execute` | method | 🔴 Not implemented |
 
+Added by an API version:
+
+- `execute` parameter `event_data`: added in 3.7, enforced.
+
 ### `indigo.ActionGroup`
 
 Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 14%: 1 implemented, 0 partial, 6 not implemented, 0 empty, 0 missing.
@@ -960,6 +1001,10 @@ Also has the members of [Every element](#every-element).
 | `replacePluginPropsOnServer` | method | 🔴 Not implemented |
 | `replaceSharedPropsOnServer` | method | 🔴 Not implemented |
 | `__iter__` | method | 🔴 Not implemented |
+
+Added by an API version:
+
+- `replaceSharedPropsOnServer`: added in 2.3, enforced.
 
 ## Control pages
 
@@ -1020,6 +1065,10 @@ Also has the members of [Every element](#every-element).
 | `replacePluginPropsOnServer` | method | 🔴 Not implemented |
 | `replaceSharedPropsOnServer` | method | 🔴 Not implemented |
 | `__iter__` | method | 🔴 Not implemented |
+
+Added by an API version:
+
+- `replaceSharedPropsOnServer`: added in 2.3, enforced.
 
 ## Folders
 
@@ -1117,6 +1166,17 @@ Stub class `ServerInfo`, mocked by `pytest_indigo.indigo.server.ServerInfo`, fou
 | `subscribeToLogBroadcasts` | method | 🔴 Not implemented |
 | `waitUntilIdle` | method | 🔴 Not implemented |
 
+Added by an API version:
+
+- `apiVersion`: added in 1.7, enforced.
+- `licenseStatus`: added in 2.5, enforced.
+- `getInstallFolderPath`: added in 1.10, enforced.
+- `getPluginList`: added in 2.4, enforced.
+- `getReflectorURL`: added in 2.5, enforced.
+- `getWebServerURL`: added in 2.6, enforced.
+- `log` parameter `level`: added in 2.4, enforced.
+- `waitUntilIdle`: added in 1.12, enforced.
+
 ### `indigo.host.*`
 
 Coverage: 🟥⁠🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 20%: 1 implemented, 0 partial, 4 not implemented, 0 empty, 0 missing.
@@ -1166,6 +1226,10 @@ Stub class `PluginInfo`, mocked by `pytest_indigo.indigo.plugin.PluginInfo`, fou
 | `restart` | method | 🔴 Not implemented |
 | `restartAndDebug` | method | 🔴 Not implemented |
 | `executeAction` | method | 🔴 Not implemented |
+
+Added by an API version:
+
+- `isInstalled`: added in 2.4, enforced.
 
 ## Plugins
 
@@ -1658,6 +1722,10 @@ Stub class `kStateImageSel`, mocked by `pytest_indigo.indigo.enums.kStateImageSe
 | `AvStopped` | attribute | 🟢 Implemented |
 | `AvPaused` | attribute | 🟢 Implemented |
 | `AvPlaying` | attribute | 🟢 Implemented |
+
+Added by an API version:
+
+- `NoImage`: added in 3.0, not enforced: An enum value: a decorator can't gate reading it.
 
 ### `indigo.kHvacMode`
 

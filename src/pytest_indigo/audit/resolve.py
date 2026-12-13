@@ -9,7 +9,8 @@ from functools import cache
 from pathlib import Path
 from typing import Any
 
-from pytest_indigo.decorators import STATUS_ATTRIBUTE
+from pytest_indigo.api_versions import ApiVersion
+from pytest_indigo.decorators import MIN_API_ATTRIBUTE, STATUS_ATTRIBUTE
 
 from .signatures import Param, compare, runtime_params
 from .stubs import Kind, StubClass, StubMember, StubModule
@@ -90,6 +91,30 @@ too, the audit reports it as not in Indigo instead of missing.
 """
 
 
+NOT_ENFORCEABLE = {
+    "indigo.kDimmerRelayAction": "An enum class: a decorator can't gate its use.",
+    "indigo.kStateImageSel.NoImage": "An enum value: a decorator can't gate reading it.",
+}
+"""
+Members of the version map, by full name, that the mock can't gate, with the reason. The check doesn't fail on them
+while the map lists them, and the report says they aren't enforced.
+"""
+
+
+@dataclass(frozen=True)
+class Gate:
+    """The api version that added a member or one of its parameters, in the version map and in the mock."""
+
+    param: str | None
+    """The parameter's name, or ``None`` for the member itself."""
+    added: str | None
+    """The version in the version map, or ``None`` when the mock gates something the map doesn't list."""
+    enforced: str | None
+    """The version the mock enforces, or ``None`` when the mock doesn't gate it."""
+    reason: str | None = None
+    """Why the mock can't enforce it, when it can't."""
+
+
 @dataclass(frozen=True)
 class MemberResult:
     name: str
@@ -101,6 +126,8 @@ class MemberResult:
     """How a method's parameters differ from the stub's. Empty when they match, or when it can't be compared."""
     reason: str | None = None
     """Why a member is not in Indigo."""
+    gates: tuple[Gate, ...] = ()
+    """The member's and its parameters' api versions, in the version map and in the mock. Empty when neither has any."""
 
 
 @dataclass
@@ -127,6 +154,8 @@ class ClassResult:
 class AuditResult:
     modules: list[ModuleResult]
     classes: list[ClassResult]
+    unknown_versions: list[str] = field(default_factory=list)
+    """Keys of the version map that name no member or parameter of the stubs."""
 
     def members(self) -> list[MemberResult]:
         """Every member of every module and class."""
@@ -254,8 +283,14 @@ def _is_placeholder(statement: ast.stmt) -> bool:
     )
 
 
-def audit(stub_modules: list[StubModule], mock: Any) -> AuditResult:
-    """Resolve the stubs against ``mock``, an ``IndigoMock``."""
+def audit(
+    stub_modules: list[StubModule],
+    mock: Any,
+    versions: dict[str, ApiVersion] | None = None,
+) -> AuditResult:
+    """Resolve the stubs against ``mock``, an ``IndigoMock``, with the api versions of the map ``versions``."""
+    versions = versions or {}
+    claimed: set[str] = set()
     targets = {
         module.name: _module_target(module.name, stub_modules[0].name, mock)
         for module in stub_modules
@@ -266,7 +301,13 @@ def audit(stub_modules: list[StubModule], mock: Any) -> AuditResult:
         ModuleResult(
             module.name,
             present=targets[module.name] is not _MISSING,
-            members=_members(module.members.values(), targets[module.name]),
+            members=_members(
+                module.members.values(),
+                targets[module.name],
+                module.name,
+                versions,
+                claimed,
+            ),
         )
         for module in stub_modules
     ]
@@ -281,7 +322,13 @@ def audit(stub_modules: list[StubModule], mock: Any) -> AuditResult:
                     stub_class.name,
                     runtime,
                     via,
-                    _members(stub_class.members.values(), target, stub_class.name),
+                    _members(
+                        stub_class.members.values(),
+                        target,
+                        stub_class.name,
+                        versions,
+                        claimed,
+                    ),
                     bases=[
                         f"{module.name}.{base}"
                         for base in stub_class.bases
@@ -290,7 +337,7 @@ def audit(stub_modules: list[StubModule], mock: Any) -> AuditResult:
                 )
             )
 
-    return AuditResult(modules, classes)
+    return AuditResult(modules, classes, sorted(set(versions) - claimed))
 
 
 def _module_target(name: str, package: str, mock: Any) -> Any:
@@ -300,11 +347,18 @@ def _module_target(name: str, package: str, mock: Any) -> Any:
     return lookup(mock, name.removeprefix(f"{package}."))
 
 
-def _members(members, target: Any, owner: str = "") -> list[MemberResult]:
+def _members(
+    members,
+    target: Any,
+    owner: str,
+    versions: dict[str, ApiVersion],
+    claimed: set[str],
+) -> list[MemberResult]:
     results = []
     for member in members:
         drift: tuple[str, ...] = ()
         reason = None
+        enforced: dict = {"function": None, "params": {}}
         if target is _MISSING:
             status = Status.MISSING
         elif (
@@ -321,16 +375,77 @@ def _members(members, target: Any, owner: str = "") -> list[MemberResult]:
             value = lookup(target, member.name)
             status = classify(value)
             drift = _drift(member.params, value)
+            enforced = _enforced(value)
         if status is Status.MISSING and f"{owner}.{member.name}" in NOT_IN_INDIGO:
             status = Status.NOT_IN_INDIGO
             reason = NOT_IN_INDIGO[f"{owner}.{member.name}"]
+        gates = _gates(member, f"{owner}.{member.name}", versions, claimed, enforced)
         results.append(
             MemberResult(
-                member.name, member.kind, status, member.annotation, drift, reason
+                member.name,
+                member.kind,
+                status,
+                member.annotation,
+                drift,
+                reason,
+                gates,
             )
         )
 
     return results
+
+
+def _enforced(value: Any) -> dict:
+    """The versions the mock enforces for a member, as set by ``@min_api_version``, or none."""
+    if isinstance(value, property):
+        value = value.fget
+    elif isinstance(value, staticmethod | classmethod):
+        value = value.__func__
+
+    # A subclass would otherwise get its base class's gate
+    gates = (
+        vars(value).get(MIN_API_ATTRIBUTE)
+        if isinstance(value, type)
+        else getattr(value, MIN_API_ATTRIBUTE, None)
+    )
+    return gates or {"function": None, "params": {}}
+
+
+def _gates(
+    member: StubMember,
+    name: str,
+    versions: dict[str, ApiVersion],
+    claimed: set[str],
+    enforced: dict,
+) -> tuple[Gate, ...]:
+    """
+    The member's gates: its own, then one per parameter that the map or the mock gates.
+
+    The map's keys for the member are its name, or its name and a parameter of the stub's method. They are added to
+    ``claimed``, so the audit can report the keys that nothing claims.
+    """
+    gates = []
+
+    def add(param: str | None, key: str, enforced_in: str | None) -> None:
+        entry = versions.get(key)
+        if entry is None and enforced_in is None:
+            return
+        claimed.add(key)
+        gates.append(
+            Gate(
+                param,
+                entry and entry.added,
+                enforced_in,
+                NOT_ENFORCEABLE.get(key) if entry and not enforced_in else None,
+            )
+        )
+
+    add(None, name, enforced["function"])
+    stub_params = {param.name for param in member.params or ()}
+    for param in sorted(stub_params | set(enforced["params"])):
+        add(param, f"{name}.{param}", enforced["params"].get(param))
+
+    return tuple(gates)
 
 
 def _inherited_from_outside(target: Any, name: str) -> bool:

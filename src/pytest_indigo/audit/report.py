@@ -6,7 +6,7 @@ from collections import Counter
 from math import floor
 
 from .layout import EntryResult, GroupResult, arrange
-from .resolve import AuditResult, ClassResult, MemberResult, Status
+from .resolve import AuditResult, ClassResult, Gate, MemberResult, Status
 
 COMMAND = "python -m pytest_indigo.audit"
 
@@ -64,6 +64,12 @@ def summarize(members: list[MemberResult]) -> dict:
         round(counts[Status.IMPLEMENTED] / counted, 4) if counted else 1.0
     )
     summary["drift"] = sum(1 for member in members if member.drift)
+    gates = [gate for member in members for gate in member.gates]
+    summary["versions"] = {
+        "mapped": sum(1 for gate in gates if gate.added),
+        "enforced": sum(1 for gate in gates if gate.added and gate.enforced),
+        "not_enforceable": sum(1 for gate in gates if gate.reason),
+    }
     return summary
 
 
@@ -81,6 +87,7 @@ def to_json(result: AuditResult, stubs: str) -> str:
                 "status": m.status.value,
                 "drift": list(m.drift),
                 **({"reason": m.reason} if m.reason else {}),
+                **_gates_json(m),
             }
             for m in items
         ]
@@ -107,6 +114,26 @@ def to_json(result: AuditResult, stubs: str) -> str:
         ],
     }
     return json.dumps(data, indent=2) + "\n"
+
+
+def _gates_json(member: MemberResult) -> dict:
+    """The member's api versions: ``added`` and ``enforced`` for the member, and ``params`` for its parameters."""
+    result: dict = {}
+    for gate in member.gates:
+        fields = {
+            name: value
+            for name, value in [
+                ("added", gate.added),
+                ("enforced", gate.enforced),
+                ("not_enforceable", gate.reason),
+            ]
+            if value
+        }
+        if gate.param is None:
+            result.update(fields)
+        else:
+            result.setdefault("params", {})[gate.param] = fields
+    return result
 
 
 def to_markdown(result: AuditResult, stubs: str) -> str:
@@ -136,6 +163,12 @@ def to_markdown(result: AuditResult, stubs: str) -> str:
             "either, so the mock leaves it out. The reason is listed under its entry."
         ),
         "",
+        (
+            "A member or parameter that a later API version added lists that version under its entry, from "
+            "`api_versions.toml`, and says whether the mock enforces it: with `@min_api_version`, it raises "
+            "`ApiVersionException` on an older API version."
+        ),
+        "",
         "Coverage is the share of members that are implemented, leaving out members that aren't in Indigo:",
         "",
         *[
@@ -149,6 +182,7 @@ def to_markdown(result: AuditResult, stubs: str) -> str:
         "",
         _drift_sentence(total["drift"]),
         "",
+        *_versions_sentence(total["versions"]),
         "| API | Coverage | Implemented |",
         "|---|---|---:|",
         _summary_row("**Total**", total),
@@ -183,6 +217,7 @@ def to_markdown(result: AuditResult, stubs: str) -> str:
             ]
             lines += _member_table(entry.members)
             lines += _drift_list(entry.members)
+            lines += _version_list(entry.members)
             lines += _reason_list(entry.members)
 
     # Sections end with a blank line when they have no note, so drop the repeats
@@ -321,6 +356,42 @@ def _drift_list(members: list[MemberResult]) -> list[str]:
     lines = ["", "Parameters that differ from the stub's:", ""]
     lines += [f"- `{m.name}`: {'; '.join(m.drift)}." for m in drifted]
     return lines
+
+
+def _versions_sentence(versions: dict) -> list[str]:
+    if not versions["mapped"]:
+        return []
+    sentence = (
+        "API versions: "
+        f"{versions['mapped']} members and parameters were added by a later API version, "
+        f"according to `api_versions.toml`. The mock enforces {versions['enforced']} of them"
+    )
+    if versions["not_enforceable"]:
+        sentence += f", and can't enforce {versions['not_enforceable']}"
+    return [f"{sentence}. They are listed under their entries.", ""]
+
+
+def _version_list(members: list[MemberResult]) -> list[str]:
+    """The api version that added each gated member and parameter, below an entry's member table."""
+    lines = []
+    for member in members:
+        for gate in member.gates:
+            name = f"`{member.name}`" + (
+                f" parameter `{gate.param}`" if gate.param else ""
+            )
+            lines.append(f"- {name}: {_gate_text(gate)}")
+    return ["", "Added by an API version:", "", *lines] if lines else []
+
+
+def _gate_text(gate: Gate) -> str:
+    if gate.added is None:
+        return f"the mock enforces {gate.enforced}, but `api_versions.toml` doesn't list it."
+    text = f"added in {gate.added}"
+    if gate.enforced == gate.added:
+        return f"{text}, enforced."
+    if gate.enforced:
+        return f"{text}, but the mock enforces {gate.enforced}."
+    return f"{text}, not enforced" + (f": {gate.reason}" if gate.reason else ".")
 
 
 def _reason_list(members: list[MemberResult]) -> list[str]:

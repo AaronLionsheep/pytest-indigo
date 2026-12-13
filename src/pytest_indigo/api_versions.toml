@@ -1,0 +1,145 @@
+# The Indigo plugin API version that added each member and parameter the mock gates, keyed by the coverage audit's
+# member names ("indigo.ServerInfo.waitUntilIdle") with an optional parameter ("indigo.ActionGroupCmds.execute.event_data").
+#
+# added   the version that added it (required)
+# source  the release notes page it came from, or text saying it was checked against a real server (required)
+# changed the version that changed it, when that matters (optional)
+# note    anything the source leaves unclear, such as an entry inferred from a general statement (optional)
+#
+# Release notes: https://www.indigodomo.com/indigo/api_release_notes/<version>
+# Changes that only affect behaviour, such as Python versions or values Indigo passes to a plugin, are left out.
+
+["indigo.ServerInfo.apiVersion"]
+added = "1.7"
+source = "https://www.indigodomo.com/indigo/api_release_notes/1.7"
+note = "indigo.server.apiVersion"
+
+["indigo.ServerInfo.getInstallFolderPath"]
+added = "1.10"
+source = "https://www.indigodomo.com/indigo/api_release_notes/1.10"
+
+["indigo.kDimmerRelayAction"]
+added = "1.11"
+source = "https://www.indigodomo.com/indigo/api_release_notes/1.11"
+note = "kDeviceAction renamed to kDimmerRelayAction; old name kept for compatibility"
+
+["indigo.ServerInfo.waitUntilIdle"]
+added = "1.12"
+source = "https://www.indigodomo.com/indigo/api_release_notes/1.12"
+
+["indigo.SprinklerDeviceCmds.setActiveZone"]
+added = "1.12"
+source = "https://www.indigodomo.com/indigo/api_release_notes/1.12"
+note = "1-based; replaces deprecated turnOnZone"
+
+["indigo.DeviceCmds.getGroupList"]
+added = "1.14"
+source = "https://www.indigodomo.com/indigo/api_release_notes/1.14"
+
+["indigo.DeviceCmds.ping"]
+added = "1.16"
+source = "https://www.indigodomo.com/indigo/api_release_notes/1.16"
+
+["indigo.BaseElem.ownerProps"]
+added = "1.20"
+source = "https://www.indigodomo.com/indigo/api_release_notes/1.20"
+note = "page says it is added to the base Device class only; the stub puts it on BaseElem (gate with caution)"
+
+["indigo.ActionGroup.replaceSharedPropsOnServer"]
+added = "2.3"
+source = "https://www.indigodomo.com/indigo/api_release_notes/2.3"
+note = "inferred from 'main object instances'"
+
+["indigo.BaseElem.sharedProps"]
+added = "2.3"
+source = "https://www.indigodomo.com/indigo/api_release_notes/2.3"
+note = "page: main object instances such as devices, triggers, variables"
+
+["indigo.ControlPage.replaceSharedPropsOnServer"]
+added = "2.3"
+source = "https://www.indigodomo.com/indigo/api_release_notes/2.3"
+note = "inferred from 'main object instances'"
+
+["indigo.Schedule.replaceSharedPropsOnServer"]
+added = "2.3"
+source = "https://www.indigodomo.com/indigo/api_release_notes/2.3"
+note = "inferred from 'main object instances'"
+
+["indigo.Trigger.replaceSharedPropsOnServer"]
+added = "2.3"
+source = "https://www.indigodomo.com/indigo/api_release_notes/2.3"
+note = "inferred from 'main object instances such as devices, triggers, and variables'"
+
+["indigo.Variable.replaceSharedPropsOnServer"]
+added = "2.3"
+source = "https://www.indigodomo.com/indigo/api_release_notes/2.3"
+
+["indigo.PluginInfo.isInstalled"]
+added = "2.4"
+source = "https://www.indigodomo.com/indigo/api_release_notes/2.4"
+note = "plugin.isInstalled()"
+
+["indigo.ServerInfo.getPluginList"]
+added = "2.4"
+source = "https://www.indigodomo.com/indigo/api_release_notes/2.4"
+
+["indigo.ServerInfo.log.level"]
+added = "2.4"
+source = "https://www.indigodomo.com/indigo/api_release_notes/2.4"
+note = "optional level argument"
+
+["indigo.DeviceCmds.groupWithDevice"]
+added = "2.5"
+source = "https://www.indigodomo.com/indigo/api_release_notes/2.5"
+
+["indigo.DeviceCmds.ungroupDevice"]
+added = "2.5"
+source = "https://www.indigodomo.com/indigo/api_release_notes/2.5"
+
+["indigo.ServerInfo.getReflectorURL"]
+added = "2.5"
+source = "https://www.indigodomo.com/indigo/api_release_notes/2.5"
+
+["indigo.ServerInfo.licenseStatus"]
+added = "2.5"
+source = "https://www.indigodomo.com/indigo/api_release_notes/2.5"
+
+["indigo.ServerInfo.getWebServerURL"]
+added = "2.6"
+source = "https://www.indigodomo.com/indigo/api_release_notes/2.6"
+
+["indigo.utils.JSONDateEncoder"]
+added = "2.6"
+source = "https://www.indigodomo.com/indigo/api_release_notes/2.6"
+
+["indigo.utils.IndigoJSONEncoder"]
+added = "2.6"
+source = "https://www.indigodomo.com/indigo/api_release_notes/2.6"
+note = "an alias of JSONDateEncoder; the page names JSONDateEncoder only, so the alias is inferred"
+
+["indigo.utils.return_static_file"]
+added = "2.6"
+source = "https://www.indigodomo.com/indigo/api_release_notes/2.6"
+
+["indigo.utils.validate_email_address"]
+added = "2.6"
+source = "https://www.indigodomo.com/indigo/api_release_notes/2.6"
+
+["indigo.kStateImageSel.NoImage"]
+added = "3.0"
+source = "https://www.indigodomo.com/indigo/api_release_notes/3.0"
+note = "renamed from None; the plugin API is Python 3 from 3.0"
+
+["indigo.Event.__iter__"]
+added = "3.6"
+source = "https://www.indigodomo.com/indigo/api_release_notes/3.6"
+note = "dict(trigger); the 3.7 page repeats it, see Q2"
+
+["indigo.Schedule.__iter__"]
+added = "3.6"
+source = "https://www.indigodomo.com/indigo/api_release_notes/3.6"
+note = "dict(schedule); the 3.7 page repeats it, see Q2"
+
+["indigo.ActionGroupCmds.execute.event_data"]
+added = "3.7"
+source = "https://www.indigodomo.com/indigo/api_release_notes/3.7"

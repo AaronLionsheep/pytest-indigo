@@ -518,3 +518,48 @@ class TestMinApiVersionProperty:
             def new(self): ...
 
         assert classify_function(Thing.new.fget) == Status.NOT_IMPLEMENTED
+
+
+# MARK: min_api_version() on classes
+class TestMinApiVersionClass:
+    @staticmethod
+    def make():
+        @min_api_version("2.6")
+        class Encoder(dict):
+            def __init__(self, value=0):
+                super().__init__()
+                self.value = value
+
+        return Encoder
+
+    @pytest.mark.parametrize("indigo_api_version", ["2.5"])
+    def test_refused_on_older_version(self, indigo: IndigoMock):
+        Encoder = self.make()
+
+        with pytest.raises(
+            ApiVersionException,
+            match=r"^The plugin is using api version 2\.5, but tests\.test_decorators\.Encoder "
+            r"is only present in 2\.6 and newer!$",
+        ):
+            Encoder()
+
+    @pytest.mark.parametrize("indigo_api_version", ["2.6", "3"])
+    def test_allowed_from_its_version(self, indigo: IndigoMock):
+        assert self.make()(value=4).value == 4
+
+    @pytest.mark.parametrize("indigo_api_version", ["2.5"])
+    def test_subclass_is_gated_too(self, indigo: IndigoMock):
+        class Sub(self.make()): ...
+
+        with pytest.raises(ApiVersionException):
+            Sub()
+
+    def test_returns_the_class_and_sets_attribute_on_it(self):
+        Encoder = self.make()
+
+        assert isinstance(Encoder, type)
+        assert vars(Encoder)[MIN_API_ATTRIBUTE] == {"function": "2.6", "params": {}}
+
+    def test_params_are_refused(self):
+        with pytest.raises(ValueError, match="is a class, which can't gate"):
+            min_api_version("2.6", params=["a"])(type("Thing", (), {}))

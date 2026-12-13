@@ -69,7 +69,7 @@ Network calls, subprocesses and file swaps are outside pytest-indigo's scope; or
 - **Respect API versions.** Some APIs, and some parameters of existing APIs, only exist from a certain Indigo plugin API version onward. Anything new is gated with `@min_api_version`, so a plugin that supports older servers is tested against what those servers actually offer. See [API versions](#api-versions).
 
 ## API versions
-The mock reports `indigo.server.apiVersion` from the `indigo_api_version` mark, fixture or ini option, and `@min_api_version("2.4")` raises `ApiVersionException` when a whole function is newer than that. Today it is used once, on `ServerInfo.getPlugin`. As the API fills in, three gaps need closing.
+The mock reports `indigo.server.apiVersion` from the `indigo_api_version` mark, fixture or ini option, and `@min_api_version("2.4")` raises `ApiVersionException` when a whole function is newer than that. Today it is used on `ServerInfo.getPluginList`, which the 2.4 release notes confirm, and on the other members listed in `src/pytest_indigo/api_versions.toml`. As the API fills in, three gaps need closing.
 
 ### Gating parameters, not just functions
 Newer API versions sometimes add a parameter to an existing function. For example, API 3.7 added `event_data` to `indigo.actionGroup.execute`, which passes data about the triggering event through to the action group's actions. A plugin running on an older server can call `execute`, but not with `event_data`.
@@ -108,12 +108,12 @@ Entries from the 3.x release notes, as a starting point:
 | 3.1 | 2022.1.2 | `allowUserCreation` attribute on `Device` in `Devices.xml` (default true) |
 | 3.2 | 2022.2.0 | `indigo.server.getReflectorStatus()` |
 | 3.4 | 2023.2.0 | `startup()` can return values that shut the plugin down; packages installed from `requirements.txt` |
-| 3.6 / 3.7 | 2024.2.0 / 2025.1.0 | `dict(trigger)` and `dict(schedule)` via iterators on `indigo.Trigger` / `indigo.Schedule` (the notes list this in both versions) |
+| 3.6 | 2024.2.0 | `dict(trigger)` and `dict(schedule)` via iterators on `indigo.Trigger` / `indigo.Schedule` (3.7's notes list this again) |
 | 3.7 | 2025.1.0 | `event_data` parameter on `indigo.actionGroup.execute`; `event_data` passed to plugin action callbacks |
 | 3.8 | 2025.2.0 | Python 3.13 |
 | 3.9 | 2026.1.0 | Tags (`indigo.server.tags`, `create_tag`, `update_tag`, `delete_tag`, `add_tag` / `remove_tag` on element commands, `subscribeToTagChanges`); `<collection>.folders.subscribeToChanges()` |
 
-The 2.x and 1.x release notes still need reading. The existing `@min_api_version("2.4")` on `ServerInfo.getPlugin` is not confirmed by any page read so far.
+The 1.x, 2.x and 3.x release notes were read for #58, and the results are in `src/pytest_indigo/api_versions.toml`. The `@min_api_version("2.4")` on `ServerInfo.getPluginList` is confirmed by the 2.4 notes.
 
 The long-term fix is upstream: ask the Indigo team, who publish the stubs, to write the version into each stub docstring, for example `Added in API 3.7`, so the map can be generated from the stubs.
 
@@ -151,7 +151,7 @@ This works, but each plugin has to know about it and maintain the list. pytest-i
 - An `indigo_api_version` mark takes precedence over the fixture, so a marked test would run once per version, all at the marked version. Instead, a test that has the mark runs only once, at its marked version, and isn't parametrized.
 - A test that parametrizes `indigo_api_version` itself keeps its own versions.
 
-The matrix only catches problems when the mock enforces versions. Today only `ServerInfo.getPlugin` is gated, so this is most useful after `params=` gating, `api_versions.toml` and version-aware `event_data` dispatch land.
+The matrix only catches problems when the mock enforces versions. Today only the members in `api_versions.toml` are gated, so this is most useful after `params=` gating, `api_versions.toml` and version-aware `event_data` dispatch land.
 
 ## Phase 0: Coverage audit
 An earlier attempt used mypy's stubtest (`indigo_coverage.sh`). It was fragile, for two reasons:

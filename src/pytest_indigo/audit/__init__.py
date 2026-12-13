@@ -6,8 +6,18 @@ Run ``python -m pytest_indigo.audit --help`` for the command line.
 
 from pathlib import Path
 
+from pytest_indigo.api_versions import load
+
 from .report import summarize, to_json, to_markdown
-from .resolve import AuditResult, ClassResult, MemberResult, ModuleResult, Status, audit
+from .resolve import (
+    AuditResult,
+    ClassResult,
+    Gate,
+    MemberResult,
+    ModuleResult,
+    Status,
+    audit,
+)
 from .scaffold import Scaffold, ScaffoldError, scaffold
 from .stubs import Kind, StubClass, StubMember, StubModule, read_stubs
 from .usage import UsageResult, scan
@@ -21,7 +31,7 @@ def run(stubs: Path = DEFAULT_STUBS) -> AuditResult:
     """Audit a fresh ``IndigoMock`` against the stubs at ``stubs``."""
     from pytest_indigo.mock import IndigoMock
 
-    return audit(read_stubs(stubs), IndigoMock())
+    return audit(read_stubs(stubs), IndigoMock(), load())
 
 
 def run_scaffold(stubs: Path = DEFAULT_STUBS) -> Scaffold:
@@ -44,6 +54,7 @@ __all__ = [
     "DEFAULT_STUBS",
     "AuditResult",
     "ClassResult",
+    "Gate",
     "Kind",
     "MemberResult",
     "ModuleResult",

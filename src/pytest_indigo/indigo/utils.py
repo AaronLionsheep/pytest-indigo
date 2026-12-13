@@ -5,11 +5,12 @@ import pathlib
 from enum import Enum
 from typing import Any, Final
 
-from pytest_indigo.decorators import not_implemented
+from pytest_indigo.decorators import min_api_version, not_implemented
 from pytest_indigo.indigo.collections import Dict
 from pytest_indigo.indigo.control_page.models import ControlPage
 
 
+@min_api_version("2.6")
 class JSONDateEncoder(json.JSONEncoder):
     """JSON encoder that converts datetime/date to ISO strings and NaN to None.
     Also converts Indigo constant objects to their full specifier string
@@ -529,6 +530,7 @@ def reverse_bool_str_value(val: str) -> str:
     """Return the opposite boolean string value (e.g. 'on' → 'off', 'yes' → 'no')."""
 
 
+@min_api_version("2.6")
 @not_implemented
 def validate_email_address(address: str) -> bool:
     """Return True if *address* looks like a valid email address."""
@@ -561,6 +563,7 @@ def get_image_path_with_resolver(
     """Return the best matching image URL path using multi-step resolution heuristics."""
 
 
+@min_api_version("2.6")
 @not_implemented
 def return_static_file(
     file_path: str | list,

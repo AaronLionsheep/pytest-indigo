@@ -2,7 +2,11 @@ from __future__ import annotations
 
 from typing import Any, Tuple  # noqa: UP035
 
-from pytest_indigo.decorators import not_implemented, partially_implemented
+from pytest_indigo.decorators import (
+    min_api_version,
+    not_implemented,
+    partially_implemented,
+)
 from pytest_indigo.indigo.base import ElemKey
 from pytest_indigo.indigo.collections import Dict, List
 from pytest_indigo.indigo.enums import kFanMode, kHvacMode
@@ -49,15 +53,18 @@ class DeviceCmds:
         """Return all element dependencies for the given device(s)."""
         return []
 
+    @min_api_version("1.14")
     @partially_implemented("An empty list is always returned.")
     def getGroupList(self, device: ElemKey) -> list[int]:
         """Return a list of device IDs in the same group as the given device."""
         return []
 
+    @min_api_version("2.5")
     @not_implemented
     def groupWithDevice(self, device: ElemKey, groupWithDevice: ElemKey) -> None:
         """Add a device to the same group as another device."""
 
+    @min_api_version("2.5")
     @not_implemented
     def ungroupDevice(self, device: ElemKey) -> None:
         """Remove a device from its group."""
@@ -111,6 +118,7 @@ class DeviceCmds:
     ) -> None:
         """Request a status update from the device."""
 
+    @min_api_version("1.16")
     @not_implemented
     def ping(self, device: ElemKey, suppressLogging: bool = False) -> None:
         """Send a ping to the device."""
@@ -496,6 +504,7 @@ class SprinklerDeviceCmds(DeviceCmds):
     ) -> None:
         """Stop the current schedule."""
 
+    @min_api_version("1.12")
     @not_implemented
     def setActiveZone(
         self,
