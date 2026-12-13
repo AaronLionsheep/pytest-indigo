@@ -16,8 +16,11 @@ from pytest_indigo.audit.report import (
     _anchors,
     _drift_list,
     _drift_sentence,
+    _gate_text,
     _reason_list,
     _title,
+    _version_list,
+    _versions_sentence,
     coverage,
     summarize,
     to_json,
@@ -25,6 +28,7 @@ from pytest_indigo.audit.report import (
 from pytest_indigo.audit.resolve import (
     AuditResult,
     ClassResult,
+    Gate,
     MemberResult,
     ModuleResult,
     Status,
@@ -106,6 +110,7 @@ class TestSummarize:
             "not_in_indigo": 0,
             "coverage": 0.3333,
             "drift": 0,
+            "versions": {"mapped": 0, "enforced": 0, "not_enforceable": 0},
         }
 
     def test_members_not_in_indigo_dont_count_towards_coverage(self):
@@ -869,3 +874,105 @@ class TestToMarkdown:
             "indigodebugger",
             "indigounplaced",
         ]
+
+
+# MARK: api versions
+class TestGatesJson:
+    def test_only_set_fields_are_written(self, result):
+        plain = json.loads(to_json(result, stubs="indigo-stubs/"))["modules"][0][
+            "members"
+        ][0]
+        assert not {"added", "enforced", "params", "not_enforceable"} & set(plain)
+
+    def test_member_and_parameter_gates(self, result):
+        result.modules[0].members[0] = replace(
+            result.modules[0].members[0],
+            gates=(
+                Gate(None, "3.7", "3.6"),
+                Gate("event_data", "3.7", "3.7"),
+                Gate("other", None, "3.2"),
+                Gate("nope", "1.0", None, "Because."),
+            ),
+        )
+
+        data = json.loads(to_json(result, stubs="indigo-stubs/"))
+        first = data["modules"][0]["members"][0]
+
+        assert first["added"] == "3.7"
+        assert first["enforced"] == "3.6"
+        assert first["params"] == {
+            "event_data": {"added": "3.7", "enforced": "3.7"},
+            "other": {"enforced": "3.2"},
+            "nope": {"added": "1.0", "not_enforceable": "Because."},
+        }
+        assert data["summary"]["versions"] == {
+            "mapped": 3,
+            "enforced": 2,
+            "not_enforceable": 1,
+        }
+
+
+class TestVersionsSentence:
+    def test_nothing_gated(self):
+        assert (
+            _versions_sentence({"mapped": 0, "enforced": 0, "not_enforceable": 0}) == []
+        )
+
+    def test_all_enforced(self):
+        assert _versions_sentence(
+            {"mapped": 4, "enforced": 4, "not_enforceable": 0}
+        ) == [
+            (
+                "API versions: 4 members and parameters were added by a later API version, according to "
+                "`api_versions.toml`. The mock enforces 4 of them. They are listed under their entries."
+            ),
+            "",
+        ]
+
+    def test_some_not_enforceable(self):
+        sentence = _versions_sentence(
+            {"mapped": 4, "enforced": 3, "not_enforceable": 1}
+        )
+
+        assert "The mock enforces 3 of them, and can't enforce 1." in sentence[0]
+
+
+class TestVersionList:
+    def test_none(self):
+        assert _version_list([member("a")]) == []
+
+    def test_lists_members_and_parameters(self):
+        members = [
+            replace(member("a"), gates=(Gate(None, "1.2", "1.2"),)),
+            member("b"),
+            replace(member("c"), gates=(Gate("p", "3.7", "3.7"),)),
+        ]
+
+        assert _version_list(members) == [
+            "",
+            "Added by an API version:",
+            "",
+            "- `a`: added in 1.2, enforced.",
+            "- `c` parameter `p`: added in 3.7, enforced.",
+        ]
+
+
+class TestGateText:
+    @pytest.mark.parametrize(
+        ("gate", "text"),
+        [
+            (Gate(None, "3.7", "3.7"), "added in 3.7, enforced."),
+            (Gate(None, "3.7", "3.6"), "added in 3.7, but the mock enforces 3.6."),
+            (Gate(None, "3.7", None), "added in 3.7, not enforced."),
+            (
+                Gate(None, "3.7", None, "An enum."),
+                "added in 3.7, not enforced: An enum.",
+            ),
+            (
+                Gate(None, None, "3.7"),
+                "the mock enforces 3.7, but `api_versions.toml` doesn't list it.",
+            ),
+        ],
+    )
+    def test_text(self, gate, text):
+        assert _gate_text(gate) == text

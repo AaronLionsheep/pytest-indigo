@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from pytest_indigo.decorators import not_implemented
+from pytest_indigo.decorators import min_api_version, not_implemented
 from pytest_indigo.indigo.action_group.models import ActionGroup
 from pytest_indigo.indigo.base import ElemKey
 from pytest_indigo.indigo.collections import Dict, List
@@ -40,6 +40,7 @@ class ActionGroupCmds:
     def displayInRemoteUI(self, elem: ElemKey, value: bool) -> None:
         """Change an action group's remote UI display visibility."""
 
+    @min_api_version("3.7", params=["event_data"])
     @not_implemented
     def execute(self, elem: ElemKey, event_data: Dict | dict | None = None) -> None:
         """

@@ -31,6 +31,7 @@ class ServerInfo:
         """IP address of the currently connected Indigo Server."""
 
     @property
+    @min_api_version("1.7")
     def apiVersion(self) -> str:
         """Currently connected Indigo Server plugin API version string (e.g. "3.8")."""
         return self._api_version
@@ -41,6 +42,7 @@ class ServerInfo:
         """True if the connection to the Indigo Server is currently good."""
 
     @property
+    @min_api_version("2.5")
     @not_implemented
     def licenseStatus(self) -> kLicenseStatus:
         """License status (one of indigo.kLicenseStatus.*)."""
@@ -104,6 +106,7 @@ class ServerInfo:
     def getDeprecatedElems(self, includeWarnings: bool = False) -> Any:
         """Return the server's list of deprecated elements."""
 
+    @min_api_version("1.10")
     @not_implemented
     def getInstallFolderPath(self) -> str:
         """Return the POSIX path to the current Indigo installation folder."""
@@ -129,6 +132,7 @@ class ServerInfo:
         """Return a list of all enabled plugin instances."""
         return []
 
+    @min_api_version("2.5")
     @not_implemented
     def getReflectorURL(self) -> str | None:
         """
@@ -147,6 +151,7 @@ class ServerInfo:
     def getTime(self) -> datetime.datetime:
         """Return a datetime representing the server's current time."""
 
+    @min_api_version("2.6")
     @not_implemented
     def getWebServerURL(self) -> str:
         """
@@ -156,6 +161,7 @@ class ServerInfo:
 
     # pytest-indigo has no event log yet, so the entry is dropped. The plugin's logger calls this for every message, so
     # it must never raise.
+    @min_api_version("2.4", params=["level"])
     @does_nothing
     def log(
         self,
@@ -214,6 +220,7 @@ class ServerInfo:
         method will be called for each log entry.
         """
 
+    @min_api_version("1.12")
     @not_implemented
     def waitUntilIdle(self) -> None:
         """Block until the server has completed event processing and command sending."""

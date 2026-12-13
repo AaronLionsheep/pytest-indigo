@@ -3,7 +3,7 @@ from __future__ import annotations
 from collections.abc import Iterator
 from typing import Any
 
-from pytest_indigo.decorators import not_implemented
+from pytest_indigo.decorators import min_api_version, not_implemented
 from pytest_indigo.indigo.base.element import BaseElem
 
 
@@ -67,6 +67,7 @@ class ControlPage(BaseElem):
     def replacePluginPropsOnServer(self, newProps: dict) -> None:
         """Replace the entire pluginProps dict on the server."""
 
+    @min_api_version("2.3")
     @not_implemented
     def replaceSharedPropsOnServer(self, newProps: dict) -> None:
         """Replace the shared props dict on the server."""

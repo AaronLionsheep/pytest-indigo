@@ -6,11 +6,14 @@ from types import SimpleNamespace
 
 import pytest
 
+from pytest_indigo.api_versions import ApiVersion
 from pytest_indigo.audit import resolve, run
 from pytest_indigo.audit.resolve import (
     _MISSING,
+    NOT_ENFORCEABLE,
     NOT_IN_INDIGO,
     AuditResult,
+    Gate,
     MemberResult,
     Status,
     _assigned_to_self,
@@ -1472,3 +1475,213 @@ class TestAssignedToSelf:
         )
 
         assert statuses(classes["indigo.Thing"].members) == {"plain": Status.MISSING}
+
+
+# MARK: api versions
+def version_map(**added: str) -> dict[str, ApiVersion]:
+    """A version map from ``{"indigo_Device_name": "3.7"}``-style entries: underscores stand for dots."""
+    return {
+        key.replace("_", "."): ApiVersion(key.replace("_", "."), version, "test")
+        for key, version in added.items()
+    }
+
+
+def gates_of(result: AuditResult) -> dict[str, tuple[Gate, ...]]:
+    return {
+        f"{owner.name}.{member.name}": member.gates
+        for owner in [*result.modules, *result.classes]
+        for member in owner.members
+        if member.gates
+    }
+
+
+class TestVersions:
+    def test_no_map_and_no_gate_means_no_gates(self):
+        result = audit(stubs("def f(): ..."), SimpleNamespace(f=returns_value))
+
+        assert gates_of(result) == {}
+        assert result.unknown_versions == []
+
+    def test_enforced_member(self):
+        @min_api_version("3.7")
+        def f():
+            return 1
+
+        result = audit(
+            stubs("def f(): ..."), SimpleNamespace(f=f), version_map(indigo_f="3.7")
+        )
+
+        assert gates_of(result) == {"indigo.f": (Gate(None, "3.7", "3.7"),)}
+        assert result.unknown_versions == []
+
+    def test_member_the_mock_does_not_gate(self):
+        result = audit(
+            stubs("def f(): ..."),
+            SimpleNamespace(f=returns_value),
+            version_map(indigo_f="3.7"),
+        )
+
+        assert gates_of(result) == {"indigo.f": (Gate(None, "3.7", None),)}
+
+    def test_member_missing_from_the_mock(self):
+        result = audit(
+            stubs("def f(): ..."), SimpleNamespace(), version_map(indigo_f="3.7")
+        )
+
+        assert gates_of(result) == {"indigo.f": (Gate(None, "3.7", None),)}
+
+    def test_gate_with_a_different_version(self):
+        @min_api_version("3.6")
+        def f():
+            return 1
+
+        result = audit(
+            stubs("def f(): ..."), SimpleNamespace(f=f), version_map(indigo_f="3.7")
+        )
+
+        assert gates_of(result) == {"indigo.f": (Gate(None, "3.7", "3.6"),)}
+
+    def test_gate_the_map_does_not_list(self):
+        @min_api_version("3.6")
+        def f():
+            return 1
+
+        result = audit(stubs("def f(): ..."), SimpleNamespace(f=f))
+
+        assert gates_of(result) == {"indigo.f": (Gate(None, None, "3.6"),)}
+
+    def test_parameter(self):
+        @min_api_version("3.7", params=["b"])
+        def f(a, b=None):
+            return 1
+
+        result = audit(
+            stubs("def f(a, b=None): ..."),
+            SimpleNamespace(f=f),
+            version_map(indigo_f_b="3.7"),
+        )
+
+        assert gates_of(result) == {"indigo.f": (Gate("b", "3.7", "3.7"),)}
+        assert result.unknown_versions == []
+
+    def test_parameters_are_listed_in_name_order_after_the_member(self):
+        @min_api_version("3.7", params=["b"])
+        @min_api_version("3.2", params=["a"])
+        @min_api_version("3.0")
+        def f(a=None, b=None):
+            return 1
+
+        result = audit(
+            stubs("def f(a=None, b=None): ..."),
+            SimpleNamespace(f=f),
+            version_map(indigo_f_a="3.2", indigo_f="3.0"),
+        )
+
+        assert gates_of(result)["indigo.f"] == (
+            Gate(None, "3.0", "3.0"),
+            Gate("a", "3.2", "3.2"),
+            Gate("b", None, "3.7"),
+        )
+
+    def test_parameter_the_stub_does_not_have_is_unknown(self):
+        result = audit(
+            stubs("def f(a): ..."),
+            SimpleNamespace(f=returns_value),
+            version_map(indigo_f_nope="3.7", indigo_g="1.0", indigo_f_a="2.0"),
+        )
+
+        assert result.unknown_versions == ["indigo.f.nope", "indigo.g"]
+        assert gates_of(result) == {"indigo.f": (Gate("a", "2.0", None),)}
+
+    def test_class_member_and_a_member_with_the_same_prefix(self):
+        class Device:
+            @min_api_version("2.0")
+            def go(self): ...
+
+        result = audit(
+            stubs("class Device:\n    def go(self): ..."),
+            SimpleNamespace(Device=Device),
+            version_map(indigo_Device_go="2.0"),
+        )
+
+        assert gates_of(result) == {"indigo.Device.go": (Gate(None, "2.0", "2.0"),)}
+        assert result.unknown_versions == []
+
+    def test_property_staticmethod_and_classmethod(self):
+        class Device:
+            @property
+            @min_api_version("1.0")
+            def prop(self):
+                return 1
+
+            @staticmethod
+            @min_api_version("1.1")
+            def static():
+                return 1
+
+            @classmethod
+            @min_api_version("1.2")
+            def klass(cls):
+                return 1
+
+        result = audit(
+            stubs(
+                "class Device:\n    @property\n    def prop(self): ...\n"
+                "    @staticmethod\n    def static(): ...\n"
+                "    @classmethod\n    def klass(cls): ..."
+            ),
+            SimpleNamespace(Device=Device),
+            version_map(
+                indigo_Device_prop="1.0",
+                indigo_Device_static="1.1",
+                indigo_Device_klass="1.2",
+            ),
+        )
+
+        assert gates_of(result) == {
+            "indigo.Device.prop": (Gate(None, "1.0", "1.0"),),
+            "indigo.Device.static": (Gate(None, "1.1", "1.1"),),
+            "indigo.Device.klass": (Gate(None, "1.2", "1.2"),),
+        }
+
+    def test_gated_class_and_its_subclass(self):
+        @min_api_version("2.6")
+        class Encoder: ...
+
+        class Sub(Encoder): ...
+
+        result = audit(
+            stubs("class Encoder: ...\nclass Sub: ..."),
+            SimpleNamespace(Encoder=Encoder, Sub=Sub),
+            version_map(indigo_Encoder="2.6"),
+        )
+
+        # The subclass isn't a member of the module's stub, but a gate on a module member is read from the class itself
+        assert gates_of(result) == {"indigo.Encoder": (Gate(None, "2.6", "2.6"),)}
+
+    def test_member_a_decorator_cannot_gate(self):
+        name = "indigo.kStateImageSel.NoImage"
+        assert name in NOT_ENFORCEABLE
+
+        result = audit(
+            stubs("class kStateImageSel:\n    NoImage: int"),
+            SimpleNamespace(kStateImageSel=SimpleNamespace(NoImage=1)),
+            version_map(indigo_kStateImageSel_NoImage="3.0"),
+        )
+
+        assert gates_of(result) == {
+            name: (Gate(None, "3.0", None, NOT_ENFORCEABLE[name]),)
+        }
+
+    def test_enforced_member_has_no_reason_even_if_listed(self):
+        @min_api_version("1.11")
+        def f():
+            return 1
+
+        result = audit(
+            stubs("def f(): ..."),
+            SimpleNamespace(f=f),
+            {"indigo.f": ApiVersion("indigo.f", "1.11", "x")},
+        )
+
+        assert gates_of(result)["indigo.f"][0].reason is None

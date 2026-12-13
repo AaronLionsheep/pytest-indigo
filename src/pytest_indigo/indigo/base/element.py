@@ -1,6 +1,8 @@
 from copy import deepcopy
 from typing import Self
 
+from pytest_indigo.decorators import min_api_version
+
 from ..collections import Dict
 
 
@@ -84,6 +86,7 @@ class BaseElem:
         return self.__global_props
 
     @property
+    @min_api_version("1.20")
     def ownerProps(self) -> Dict:
         """
         Dict of props owned by the plugin that owns this element
@@ -101,6 +104,7 @@ class BaseElem:
         return Dict()
 
     @property
+    @min_api_version("2.3")
     def sharedProps(self) -> Dict:
         """
         Dict of shared props visible to all plugins. Read-only; use

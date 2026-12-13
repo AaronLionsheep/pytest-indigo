@@ -9,7 +9,12 @@
     "implemented": 663,
     "not_in_indigo": 20,
     "coverage": 0.5595,
-    "drift": 1
+    "drift": 1,
+    "versions": {
+      "mapped": 30,
+      "enforced": 28,
+      "not_enforceable": 2
+    }
   },
   "modules": [
     {
@@ -122,7 +127,9 @@
           "name": "kDimmerRelayAction",
           "kind": "class",
           "status": "implemented",
-          "drift": []
+          "drift": [],
+          "added": "1.11",
+          "not_enforceable": "An enum class: a decorator can't gate its use."
         },
         {
           "name": "kSensorAction",
@@ -830,13 +837,17 @@
           "name": "JSONDateEncoder",
           "kind": "class",
           "status": "implemented",
-          "drift": []
+          "drift": [],
+          "added": "2.6",
+          "enforced": "2.6"
         },
         {
           "name": "IndigoJSONEncoder",
           "kind": "attribute",
           "status": "implemented",
-          "drift": []
+          "drift": [],
+          "added": "2.6",
+          "enforced": "2.6"
         },
         {
           "name": "BOOL_MAP_TRUE",
@@ -878,7 +889,9 @@
           "name": "validate_email_address",
           "kind": "method",
           "status": "not_implemented",
-          "drift": []
+          "drift": [],
+          "added": "2.6",
+          "enforced": "2.6"
         },
         {
           "name": "Size",
@@ -980,7 +993,9 @@
           "name": "return_static_file",
           "kind": "method",
           "status": "not_implemented",
-          "drift": []
+          "drift": [],
+          "added": "2.6",
+          "enforced": "2.6"
         },
         {
           "name": "CAPTION_BUFFER_SPACE",
@@ -1195,7 +1210,9 @@
           "name": "NoImage",
           "kind": "attribute",
           "status": "implemented",
-          "drift": []
+          "drift": [],
+          "added": "3.0",
+          "not_enforceable": "An enum value: a decorator can't gate reading it."
         },
         {
           "name": "Error",
@@ -3460,7 +3477,9 @@
           "name": "ownerProps",
           "kind": "property",
           "status": "implemented",
-          "drift": []
+          "drift": [],
+          "added": "1.20",
+          "enforced": "1.20"
         },
         {
           "name": "pluginProps",
@@ -3472,7 +3491,9 @@
           "name": "sharedProps",
           "kind": "property",
           "status": "implemented",
-          "drift": []
+          "drift": [],
+          "added": "2.3",
+          "enforced": "2.3"
         }
       ]
     },
@@ -4716,19 +4737,25 @@
           "name": "getGroupList",
           "kind": "method",
           "status": "partial",
-          "drift": []
+          "drift": [],
+          "added": "1.14",
+          "enforced": "1.14"
         },
         {
           "name": "groupWithDevice",
           "kind": "method",
           "status": "not_implemented",
-          "drift": []
+          "drift": [],
+          "added": "2.5",
+          "enforced": "2.5"
         },
         {
           "name": "ungroupDevice",
           "kind": "method",
           "status": "not_implemented",
-          "drift": []
+          "drift": [],
+          "added": "2.5",
+          "enforced": "2.5"
         },
         {
           "name": "moveToFolder",
@@ -4794,7 +4821,9 @@
           "name": "ping",
           "kind": "method",
           "status": "not_implemented",
-          "drift": []
+          "drift": [],
+          "added": "1.16",
+          "enforced": "1.16"
         },
         {
           "name": "turnOn",
@@ -5052,7 +5081,9 @@
           "name": "setActiveZone",
           "kind": "method",
           "status": "not_implemented",
-          "drift": []
+          "drift": [],
+          "added": "1.12",
+          "enforced": "1.12"
         },
         {
           "name": "turnOnZone",
@@ -5120,7 +5151,9 @@
           "name": "replaceSharedPropsOnServer",
           "kind": "method",
           "status": "not_implemented",
-          "drift": []
+          "drift": [],
+          "added": "2.3",
+          "enforced": "2.3"
         },
         {
           "name": "getValue",
@@ -5224,7 +5257,9 @@
           "name": "__iter__",
           "kind": "method",
           "status": "not_implemented",
-          "drift": []
+          "drift": [],
+          "added": "3.6",
+          "enforced": "3.6"
         }
       ]
     },
@@ -5255,7 +5290,9 @@
           "name": "replaceSharedPropsOnServer",
           "kind": "method",
           "status": "not_implemented",
-          "drift": []
+          "drift": [],
+          "added": "2.3",
+          "enforced": "2.3"
         }
       ]
     },
@@ -5515,13 +5552,17 @@
           "name": "replaceSharedPropsOnServer",
           "kind": "method",
           "status": "not_implemented",
-          "drift": []
+          "drift": [],
+          "added": "2.3",
+          "enforced": "2.3"
         },
         {
           "name": "__iter__",
           "kind": "method",
           "status": "not_implemented",
-          "drift": []
+          "drift": [],
+          "added": "3.6",
+          "enforced": "3.6"
         }
       ]
     },
@@ -5619,7 +5660,9 @@
           "name": "replaceSharedPropsOnServer",
           "kind": "method",
           "status": "not_implemented",
-          "drift": []
+          "drift": [],
+          "added": "2.3",
+          "enforced": "2.3"
         },
         {
           "name": "__iter__",
@@ -5674,7 +5717,13 @@
           "name": "execute",
           "kind": "method",
           "status": "not_implemented",
-          "drift": []
+          "drift": [],
+          "params": {
+            "event_data": {
+              "added": "3.7",
+              "enforced": "3.7"
+            }
+          }
         }
       ]
     },
@@ -5741,7 +5790,9 @@
           "name": "replaceSharedPropsOnServer",
           "kind": "method",
           "status": "not_implemented",
-          "drift": []
+          "drift": [],
+          "added": "2.3",
+          "enforced": "2.3"
         },
         {
           "name": "__iter__",
@@ -6362,7 +6413,9 @@
           "name": "isInstalled",
           "kind": "method",
           "status": "not_implemented",
-          "drift": []
+          "drift": [],
+          "added": "2.4",
+          "enforced": "2.4"
         },
         {
           "name": "isEnabled",
@@ -6442,7 +6495,9 @@
           "name": "apiVersion",
           "kind": "property",
           "status": "implemented",
-          "drift": []
+          "drift": [],
+          "added": "1.7",
+          "enforced": "1.7"
         },
         {
           "name": "connectionGood",
@@ -6454,7 +6509,9 @@
           "name": "licenseStatus",
           "kind": "property",
           "status": "not_implemented",
-          "drift": []
+          "drift": [],
+          "added": "2.5",
+          "enforced": "2.5"
         },
         {
           "name": "portNum",
@@ -6514,7 +6571,9 @@
           "name": "getInstallFolderPath",
           "kind": "method",
           "status": "not_implemented",
-          "drift": []
+          "drift": [],
+          "added": "1.10",
+          "enforced": "1.10"
         },
         {
           "name": "getLogsFolderPath",
@@ -6538,13 +6597,17 @@
           "name": "getPluginList",
           "kind": "method",
           "status": "partial",
-          "drift": []
+          "drift": [],
+          "added": "2.4",
+          "enforced": "2.4"
         },
         {
           "name": "getReflectorURL",
           "kind": "method",
           "status": "not_implemented",
-          "drift": []
+          "drift": [],
+          "added": "2.5",
+          "enforced": "2.5"
         },
         {
           "name": "getSerialPorts",
@@ -6562,13 +6625,21 @@
           "name": "getWebServerURL",
           "kind": "method",
           "status": "not_implemented",
-          "drift": []
+          "drift": [],
+          "added": "2.6",
+          "enforced": "2.6"
         },
         {
           "name": "log",
           "kind": "method",
           "status": "implemented",
-          "drift": []
+          "drift": [],
+          "params": {
+            "level": {
+              "added": "2.4",
+              "enforced": "2.4"
+            }
+          }
         },
         {
           "name": "removeAllDelayedActions",
@@ -6616,7 +6687,9 @@
           "name": "waitUntilIdle",
           "kind": "method",
           "status": "not_implemented",
-          "drift": []
+          "drift": [],
+          "added": "1.12",
+          "enforced": "1.12"
         }
       ]
     },

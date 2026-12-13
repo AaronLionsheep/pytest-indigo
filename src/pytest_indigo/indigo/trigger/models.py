@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from pytest_indigo.decorators import not_implemented
+from pytest_indigo.decorators import min_api_version, not_implemented
 from pytest_indigo.indigo.base.event import Event
 from pytest_indigo.indigo.enums import kStateChange, kVarChange
 
@@ -25,6 +25,7 @@ class Trigger(Event):
     def replacePluginPropsOnServer(self, newProps: dict) -> None:
         """Replace the entire pluginProps dict on the server."""
 
+    @min_api_version("2.3")
     @not_implemented
     def replaceSharedPropsOnServer(self, newProps: dict) -> None:
         """Replace the shared props dict on the server."""

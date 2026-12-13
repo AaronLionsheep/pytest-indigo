@@ -12,6 +12,9 @@ dependencies = [
 [project.entry-points.pytest11]
 pytest_indigo = "pytest_indigo"
 
+[tool.setuptools.package-data]
+pytest_indigo = ["api_versions.toml"]
+
 [tool.pytest]
 addopts = [
     "-v",

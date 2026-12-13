@@ -1,3 +1,4 @@
+from dataclasses import replace
 from pathlib import Path
 
 import pytest
@@ -9,11 +10,13 @@ from pytest_indigo.audit.check import (
     gaps,
     reports,
     update,
+    version_problems,
 )
 from pytest_indigo.audit.report import to_json, to_markdown
 from pytest_indigo.audit.resolve import (
     AuditResult,
     ClassResult,
+    Gate,
     MemberResult,
     ModuleResult,
     Status,
@@ -166,3 +169,94 @@ class TestUpdate:
 
         assert update(passing, stubs) == [stubs.parent / "INDIGO_COVERAGE.md"]
         assert update(passing, stubs) == []
+
+
+# MARK: version_problems()
+def gated(*gates: Gate, unknown: list[str] | None = None) -> AuditResult:
+    """A class member with ``gates``, and a module member with the first gate."""
+    return AuditResult(
+        modules=[
+            ModuleResult(
+                "indigo.utils",
+                present=True,
+                members=[
+                    replace(member("run", Status.IMPLEMENTED), gates=gates[:1]),
+                ],
+            )
+        ],
+        classes=[
+            ClassResult(
+                "indigo.Device",
+                runtime=object,
+                via="indigo.Device",
+                members=[replace(member("go", Status.IMPLEMENTED), gates=gates)],
+            )
+        ],
+        unknown_versions=unknown or [],
+    )
+
+
+class TestVersionProblems:
+    def test_none(self):
+        assert version_problems(result(Status.IMPLEMENTED)) == []
+
+    def test_enforced_gates_pass(self):
+        assert (
+            version_problems(
+                gated(Gate(None, "3.7", "3.7"), Gate("event_data", "3.8", "3.8"))
+            )
+            == []
+        )
+
+    def test_not_enforceable_passes(self):
+        assert version_problems(gated(Gate(None, "3.0", None, "An enum."))) == []
+
+    def test_map_entry_the_mock_does_not_enforce(self):
+        assert version_problems(gated(Gate(None, "3.7", None))) == [
+            "Added by a later API version, but the mock doesn't enforce it. Add `@min_api_version`:",
+            "  indigo.utils.run: added in 3.7",
+            "  indigo.Device.go: added in 3.7",
+        ]
+
+    def test_parameter_the_mock_does_not_enforce(self):
+        assert "  indigo.Device.go.event_data: added in 3.7" in version_problems(
+            gated(Gate("event_data", "3.7", None))
+        )
+
+    def test_gate_with_a_different_version(self):
+        assert version_problems(gated(Gate(None, "3.7", "3.6"))) == [
+            "The mock enforces a different API version than `api_versions.toml`:",
+            "  indigo.utils.run: the mock enforces 3.6, the map says 3.7",
+            "  indigo.Device.go: the mock enforces 3.6, the map says 3.7",
+        ]
+
+    def test_gate_the_map_does_not_list(self):
+        lines = version_problems(gated(Gate("level", None, "2.4")))
+
+        assert lines[0] == (
+            "The mock enforces an API version that `api_versions.toml` doesn't list. Add it, with its source:"
+        )
+        assert "  indigo.Device.go.level: the mock enforces 2.4" in lines
+
+    def test_map_key_the_stubs_do_not_have(self):
+        assert version_problems(
+            gated(unknown=["indigo.Nope.x", "indigo.Device.go.nope"])
+        ) == [
+            "`api_versions.toml` names members or parameters that the stubs don't have:",
+            "  indigo.Nope.x",
+            "  indigo.Device.go.nope",
+        ]
+
+    def test_every_problem_is_reported(self):
+        lines = version_problems(
+            gated(Gate(None, "3.7", None), Gate("a", "1.0", "2.0"), unknown=["x"])
+        )
+
+        assert sum(line.endswith(":") for line in lines) == 3
+
+    def test_check_includes_them(self, stubs):
+        update(passing_result := gated(Gate(None, "3.7", None)), stubs)
+
+        problems = check(passing_result, stubs)
+
+        assert problems[0].startswith("Added by a later API version")

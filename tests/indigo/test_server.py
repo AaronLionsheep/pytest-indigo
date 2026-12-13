@@ -34,6 +34,21 @@ class TestApiVersion:
         assert indigo.server.apiVersion == "3"
 
 
+class TestApiVersionGate:
+    @pytest.mark.parametrize("indigo_api_version", ["1.6"])
+    def test_refused_before_1_7_without_recursing(self, indigo: IndigoMock):
+        """The gate reads the stored version, because reading apiVersion would run the gate again."""
+        with pytest.raises(
+            ApiVersionException,
+            match=r"using api version 1\.6, but indigo\.server\.apiVersion is only present in 1\.7",
+        ):
+            indigo.server.apiVersion  # noqa: B018
+
+    @pytest.mark.parametrize("indigo_api_version", ["1.7"])
+    def test_allowed_from_1_7(self, indigo: IndigoMock):
+        assert indigo.server.apiVersion == "1.7"
+
+
 # MARK: getPluginList()
 class TestGetPluginList:
     @pytest.mark.parametrize("indigo_api_version", ["1.8", "2.3"])

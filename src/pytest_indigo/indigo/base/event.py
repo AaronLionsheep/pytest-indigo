@@ -3,7 +3,7 @@ from __future__ import annotations
 from collections.abc import Iterator
 from typing import Any
 
-from pytest_indigo.decorators import not_implemented
+from pytest_indigo.decorators import min_api_version, not_implemented
 from pytest_indigo.indigo.base.element import BaseElem
 
 
@@ -61,6 +61,7 @@ class Event(BaseElem):
     def suppressLogging(self, value: bool) -> None:
         """Not implemented by pytest-indigo."""
 
+    @min_api_version("3.6")
     @not_implemented
     def __iter__(self) -> Iterator[tuple[str, Any]]:
         """Yields (key, value) pairs so dict(trigger/schedule) works. Patched in by utils.py."""

@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from pytest_indigo.decorators import not_implemented
+from pytest_indigo.decorators import min_api_version, not_implemented
 from pytest_indigo.indigo.collections import Dict
 
 
@@ -96,6 +96,7 @@ class PluginInfo:
     def latestVersion(self) -> str:
         """Latest version string available in the Plugin Store."""
 
+    @min_api_version("2.4")
     @not_implemented
     def isInstalled(self) -> bool:
         """Return True if the plugin is installed."""

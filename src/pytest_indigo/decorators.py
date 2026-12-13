@@ -64,11 +64,19 @@ def not_implemented(f):
 
 def api_version_at_least(version: str) -> bool:
     """True when the plugin's api version (``indigo.server.apiVersion``) is ``version`` or newer."""
+    return Version.parse(
+        _plugin_api_version(), optional_minor_and_patch=True
+    ) >= Version.parse(version, optional_minor_and_patch=True)
+
+
+def _plugin_api_version() -> str:
+    """
+    The api version the mock reports. Read from the server's stored value, because ``apiVersion`` is itself gated by
+    ``@min_api_version``, which would call this again.
+    """
     from pytest_indigo import indigo_mock as indigo
 
-    return Version.parse(
-        indigo.server.apiVersion, optional_minor_and_patch=True
-    ) >= Version.parse(version, optional_minor_and_patch=True)
+    return indigo.server._api_version
 
 
 def min_api_version(version: str, params: list[str] | None = None):
@@ -80,13 +88,28 @@ def min_api_version(version: str, params: list[str] | None = None):
     ``ApiVersionException``. The decorator can be stacked, for parameters added in different versions.
 
     It also works on properties, either under ``@property`` or on the property object itself, where it gates each
-    accessor.
+    accessor, and on classes, where it gates creating an instance. A class can't gate parameters.
 
     The versions are recorded in ``__pytest_indigo_min_api__``, as
     ``{"function": "2.4" or None, "params": {"name": "3.7"}}``, for the coverage audit.
     """
     if params is not None:
         params = list(params)
+
+    def _gate_class(klass):
+        """Gate creating an instance, by wrapping ``__init__``. The versions are set on the class itself."""
+        original = klass.__init__
+
+        # A function named after the class, so the error names the class and not, say, json.encoder.JSONEncoder
+        @wraps(original)
+        def init(self, *args, **kwargs):
+            original(self, *args, **kwargs)
+
+        init.__name__ = klass.__name__
+        init.__module__ = klass.__module__
+        klass.__init__ = min_api_version(version)(init)
+        setattr(klass, MIN_API_ATTRIBUTE, {"function": version, "params": {}})
+        return klass
 
     def _decorator(f):
         if isinstance(f, property):
@@ -99,6 +122,11 @@ def min_api_version(version: str, params: list[str] | None = None):
             )
 
         name = f"{f.__module__.removeprefix('pytest_indigo.')}.{f.__name__}"
+        if isinstance(f, type):
+            if params is not None:
+                raise ValueError(f"{name} is a class, which can't gate parameters")
+            return _gate_class(f)
+
         signature = inspect.signature(f) if params else None
         for param in params or []:
             if param not in signature.parameters or signature.parameters[
@@ -111,12 +139,10 @@ def min_api_version(version: str, params: list[str] | None = None):
 
         @wraps(f)
         def wrapper(*args, **kwargs):
-            from pytest_indigo import indigo_mock as indigo
-
             if params is None:
                 if not api_version_at_least(version):
                     raise ApiVersionException(
-                        f"The plugin is using api version {indigo.server.apiVersion}, "
+                        f"The plugin is using api version {_plugin_api_version()}, "
                         f"but {name} is only present in {version} and newer!"
                     )
             elif not api_version_at_least(version):
@@ -129,7 +155,7 @@ def min_api_version(version: str, params: list[str] | None = None):
                 for param in params:
                     if param in passed:
                         raise ApiVersionException(
-                            f"The plugin is using api version {indigo.server.apiVersion}, "
+                            f"The plugin is using api version {_plugin_api_version()}, "
                             f"but the {param} parameter of {name} "
                             f"is only present in {version} and newer!"
                         )
