@@ -96,3 +96,14 @@ def test_copy_from_server_preserves_server_ref():
     assert copy1 is not copy2
     assert copy1._BaseElem__server_ref is element
     assert copy2._BaseElem__server_ref is element
+
+
+def test_props_are_scoped_by_active_plugin():
+    element = get_element()
+    element._bind_active_plugin(lambda: "com.me")
+    element._set_plugin_props("com.me", {"a": 1})
+    element._set_plugin_props("com.other", {"b": 2})
+
+    assert element.pluginProps == {"a": 1}
+    assert element.ownerProps == {}
+    assert element.globalProps == {"com.me": {"a": 1}, "com.other": {"b": 2}}
