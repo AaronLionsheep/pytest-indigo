@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 import datetime
 import logging
 from typing import Any, Tuple  # noqa: UP035
@@ -211,3 +213,29 @@ class ServerInfo:
     @not_implemented
     def waitUntilIdle(self) -> None:
         """Block until the server has completed event processing and command sending."""
+
+
+class HostInfo:
+    """
+    Internal host interface (``indigo.host``). Used by the plugin host process.
+    Not intended for use in plugin code.
+    """
+
+    @property
+    @not_implemented
+    def debugMode(self) -> int:
+        """Current plugin debug mode (class-level static property). Compare to kPluginDebugMode_* constants."""
+
+    @property
+    @not_implemented
+    def version(self) -> str:
+        """Plugin host version string."""
+
+    @property
+    @not_implemented
+    def resourcesFolderPath(self) -> str:
+        """Path to the plugin host resources folder."""
+
+    @not_implemented
+    def browserOpen(self, url: str) -> None:
+        """Open *url* in the system default browser."""

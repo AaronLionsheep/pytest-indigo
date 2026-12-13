@@ -460,89 +460,73 @@ class kDeprecatedTypeId(int):
 class RelayDeviceSubTypes:
     """Type object for indigo.kRelayDeviceSubType instances (string-valued constants)."""
 
-    DoorBell: str
-    DoorController: str
-    GarageController: str
-    InLine: str
-    Lock: str
-    Outlet: str
-    PlugIn: str
-    Siren: str
-    Switch: str
-
-
-kRelayDeviceSubType: RelayDeviceSubTypes
-"""String sub-type constants for relay devices (indigo.kRelayDeviceSubType.*)."""
+    DoorBell = "Door Bell"
+    DoorController = "Door Controller"
+    GarageController = "Garage Controller"
+    InLine = "In-Line"
+    Lock = "Lock"
+    Outlet = "Outlet"
+    PlugIn = "Plug-In"
+    Siren = "Siren"
+    Switch = "Switch"
 
 
 class DimmerDeviceSubTypes:
     """Type object for indigo.kDimmerDeviceSubType instances (string-valued constants)."""
 
-    Blind: str
-    Bulb: str
-    ColorBulb: str
-    ColorDimmer: str
-    Dimmer: str
-    Fan: str
-    InLine: str
-    Outlet: str
-    PlugIn: str
-    Valve: str
-
-
-kDimmerDeviceSubType: DimmerDeviceSubTypes
-"""String sub-type constants for dimmer devices (indigo.kDimmerDeviceSubType.*)."""
+    Blind = "Blind"
+    Bulb = "Bulb"
+    ColorBulb = "Color Bulb"
+    ColorDimmer = "Color Dimmer"
+    Dimmer = "Dimmer"
+    Fan = "Fan"
+    InLine = "In-Line"
+    Outlet = "Outlet"
+    PlugIn = "Plug-In"
+    Valve = "Valve"
 
 
 class SensorDeviceSubTypes:
     """Type object for indigo.kSensorDeviceSubType instances (string-valued constants)."""
 
-    Analog: str
-    Binary: str
-    CO: str
-    DoorWindow: str
-    GasLeak: str
-    GlassBreak: str
-    Humidity: str
-    Illuminance: str
-    Motion: str
-    Presence: str
-    Pressure: str
-    Smoke: str
-    Tamper: str
-    Temperature: str
-    UV: str
-    Vibration: str
-    Voltage: str
-    WaterLeak: str
-    Zone: str
-
-
-kSensorDeviceSubType: SensorDeviceSubTypes
-"""String sub-type constants for sensor devices (indigo.kSensorDeviceSubType.*)."""
+    Analog = "Analog"
+    Binary = "Binary"
+    CO = "Carbon Monoxide"
+    DoorWindow = "Door/Window"
+    GasLeak = "Gas Leak"
+    GlassBreak = "Glass Break"
+    Humidity = "Humidity"
+    Illuminance = "Illuminance"
+    Motion = "Motion"
+    Presence = "Presence"
+    Pressure = "Pressure"
+    Smoke = "Smoke"
+    Tamper = "Tamper"
+    Temperature = "Temperature"
+    UV = "Ultraviolet"
+    Vibration = "Vibration"
+    Voltage = "Voltage"
+    WaterLeak = "Water Leak"
+    Zone = "Zone"
 
 
 class DeviceSubTypes:
     """Type object for indigo.kDeviceSubType instances (string-valued constants)."""
 
-    AlarmSystem: str
-    Amplifier: str
-    Automobile: str
-    Camera: str
-    Keypad: str
-    Mobile: str
-    Remote: str
-    Robot: str
-    Security: str
-    Speaker: str
-    Streaming: str
-    Television: str
-    Weather: str
-    Other: str
-
-
-kDeviceSubType: DeviceSubTypes
-"""String sub-type constants for generic devices (indigo.kDeviceSubType.*)."""
+    AlarmSystem = "Alarm System"
+    Amplifier = "Amplifier"
+    Automobile = "Automobile"
+    Camera = "Camera"
+    Keypad = "Keypad"
+    Mobile = "Mobile"
+    Remote = "Remote"
+    Robot = "Robot"
+    Security = "Security"
+    Speaker = "Speaker"
+    Streaming = "Streaming Device/Service"
+    Television = "Television"
+    Weather = "Weather"
+    Other = "Other"
 
 
 # MARK: Members

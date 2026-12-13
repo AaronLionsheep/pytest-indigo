@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 from typing import Any, Tuple  # noqa: UP035
 
 from pytest_indigo.decorators import not_implemented, partially_implemented
@@ -13,9 +15,6 @@ class DeviceCmds:
     Command interface for device operations (``indigo.device``).
     Properties defined in CDeviceBase_pyglue.cpp.
     """
-
-    supported_device_types: list[type]
-    """List of Device subclasses this command namespace supports. Patched in by utils.py."""
 
     @not_implemented
     def supports_device(self, indigo_object: Device) -> bool:
@@ -189,6 +188,11 @@ class DeviceCmds:
     @not_implemented
     def energyUpdate(self, device: ElemKey, suppressLogging: bool = False) -> None:
         """Request an energy update from the device."""
+
+    @property
+    @not_implemented
+    def supported_device_types(self) -> list[type]:
+        """List of Device subclasses this command namespace supports. Patched in by utils.py."""
 
 
 class RelayDeviceCmds(DeviceCmds):

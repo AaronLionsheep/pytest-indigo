@@ -270,12 +270,13 @@ def _drift(stub: tuple[Param, ...] | None, value: Any) -> tuple[str, ...]:
 
 
 def _is_instance_attribute(klass: type, name: str) -> bool:
-    """True when ``klass`` or a base declares ``name`` as an annotation, or one of their methods sets ``self.name``."""
+    """
+    True when one of the methods of ``klass`` or a base sets ``self.name``.
+
+    An annotation alone doesn't count: ``Lock: str`` in a class body declares an attribute without giving it a value.
+    """
     bases = [base for base in klass.__mro__ if base is not object]
-    return any(
-        name in inspect.get_annotations(base) or name in _assigned_to_self(base)
-        for base in bases
-    )
+    return any(name in _assigned_to_self(base) for base in bases)
 
 
 @cache

@@ -387,6 +387,9 @@ class TestAuditModules:
         class Thing:
             x: int
 
+            def __init__(self):
+                self.x = 1
+
         classes = audit_classes(
             'class Thing:\n    x: "int"', SimpleNamespace(Thing=Thing)
         )
@@ -478,7 +481,8 @@ class TestAuditModules:
 
     def test_all_members(self):
         class Thing:
-            x: int
+            def __init__(self):
+                self.x = 1
 
         result = audit(
             stubs("def f(): ...\nclass Thing:\n    x: int"),
@@ -536,9 +540,10 @@ class TestAuditClassMembers:
             "prop": Status.IMPLEMENTED,
         }
 
-    def test_annotated_attribute_is_implemented(self):
+    def test_attribute_set_on_self_is_implemented(self):
         class Thing:
-            value: int
+            def __init__(self):
+                self.value = 1
 
         classes = audit_classes(
             "class Thing:\n    value: int\n    other: int", SimpleNamespace(Thing=Thing)
@@ -549,9 +554,33 @@ class TestAuditClassMembers:
             "other": Status.MISSING,
         }
 
-    def test_annotation_on_a_base_class(self):
+    def test_annotation_alone_is_missing(self):
+        class Thing:
+            value: int
+
+        classes = audit_classes(
+            "class Thing:\n    value: int", SimpleNamespace(Thing=Thing)
+        )
+
+        assert statuses(classes["indigo.Thing"].members) == {"value": Status.MISSING}
+
+    def test_annotation_on_a_base_class_alone_is_missing(self):
         class Base:
             value: int
+
+        class Thing(Base):
+            pass
+
+        classes = audit_classes(
+            "class Thing:\n    value: int", SimpleNamespace(Thing=Thing)
+        )
+
+        assert statuses(classes["indigo.Thing"].members) == {"value": Status.MISSING}
+
+    def test_attribute_set_on_self_in_a_base_class(self):
+        class Base:
+            def __init__(self):
+                self.value = 1
 
         class Thing(Base):
             pass

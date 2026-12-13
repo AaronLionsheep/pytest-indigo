@@ -22,25 +22,25 @@ Coverage is the share of members that are implemented:
 
 | Status | Members |
 |---|---:|
-| 🟢 Implemented | 412 |
+| 🟢 Implemented | 595 |
 | 🟡 Partial | 3 |
-| 🔴 Not implemented | 220 |
+| 🔴 Not implemented | 522 |
 | 🔴 Empty | 1 |
-| 🔴 Missing | 539 |
+| 🔴 Missing | 54 |
 | **Total** | **1175** |
 
 Signature drift: 1 member's parameters differ from the stub's, listed under their entries.
 
 | API | Coverage | Implemented |
 |---|---|---:|
-| **Total** | 🟨⁠🟨⁠🟨⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 35% | 412 / 1175 |
+| **Total** | 🟨⁠🟨⁠🟨⁠🟨⁠🟨⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 50% | 595 / 1175 |
 | **[All elements](#all-elements)** | 🟨⁠🟨⁠🟨⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 39% | 9 / 23 |
 | [Every element](#every-element) | 🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩 100% | 8 / 8 |
 | [Every collection](#every-collection) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 6% | 1 / 15 |
 | | | |
-| **[Devices](#devices)** | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 9% | 18 / 194 |
+| **[Devices](#devices)** | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 8% | 17 / 194 |
 | [`indigo.devices`](#indigodevices) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 16% | 1 / 6 |
-| [`indigo.device.*`](#indigodevice) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 6% | 2 / 30 |
+| [`indigo.device.*`](#indigodevice) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 3% | 1 / 30 |
 | [`indigo.relay.*`](#indigorelay) | 🟨⁠🟨⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 25% | 1 / 4 |
 | [`indigo.dimmer.*`](#indigodimmer) | 🟥⁠🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 20% | 1 / 5 |
 | [`indigo.sensor.*`](#indigosensor) | 🟨⁠🟨⁠🟨⁠🟨⁠🟨⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 50% | 1 / 2 |
@@ -57,70 +57,70 @@ Signature drift: 1 member's parameters differ from the stub's, listed under thei
 | [`indigo.SprinklerDevice`](#indigosprinklerdevice) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 11% | 1 / 9 |
 | [`indigo.MultiIODevice`](#indigomultiiodevice) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 11% | 1 / 9 |
 | | | |
-| **[Variables](#variables)** | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0% | 0 / 24 |
-| [`indigo.variables`](#indigovariables) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0% | 0 / 6 |
-| [`indigo.variable.*`](#indigovariable) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0% | 0 / 8 |
-| [`indigo.Variable`](#indigovariable-1) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0% | 0 / 10 |
+| **[Variables](#variables)** | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 12% | 3 / 24 |
+| [`indigo.variables`](#indigovariables) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 16% | 1 / 6 |
+| [`indigo.variable.*`](#indigovariable) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 12% | 1 / 8 |
+| [`indigo.Variable`](#indigovariable-1) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 10% | 1 / 10 |
 | | | |
-| **[Triggers](#triggers)** | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0% | 0 / 46 |
-| [`indigo.triggers`](#indigotriggers) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0% | 0 / 6 |
-| [`indigo.trigger.*`](#indigotrigger) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0% | 0 / 9 |
-| [`TriggerDevStateChangeCmds`](#triggerdevstatechangecmds) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0% | 0 / 2 |
-| [`TriggerVarValChangeCmds`](#triggervarvalchangecmds) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0% | 0 / 2 |
-| [`TriggerPluginEventCmds`](#triggerplugineventcmds) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0% | 0 / 2 |
-| [`indigo.Event`](#indigoevent) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0% | 0 / 7 |
-| [`indigo.Trigger`](#indigotrigger-1) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0% | 0 / 5 |
-| [`indigo.DeviceStateChangeTrigger`](#indigodevicestatechangetrigger) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0% | 0 / 6 |
-| [`indigo.VarValueChangeTrigger`](#indigovarvaluechangetrigger) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0% | 0 / 4 |
-| [`indigo.PluginEventTrigger`](#indigoplugineventtrigger) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0% | 0 / 3 |
+| **[Triggers](#triggers)** | 🟥⁠🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 21% | 10 / 46 |
+| [`indigo.triggers`](#indigotriggers) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 16% | 1 / 6 |
+| [`indigo.trigger.*`](#indigotrigger) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 11% | 1 / 9 |
+| [`TriggerDevStateChangeCmds`](#triggerdevstatechangecmds) | 🟨⁠🟨⁠🟨⁠🟨⁠🟨⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 50% | 1 / 2 |
+| [`TriggerVarValChangeCmds`](#triggervarvalchangecmds) | 🟨⁠🟨⁠🟨⁠🟨⁠🟨⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 50% | 1 / 2 |
+| [`TriggerPluginEventCmds`](#triggerplugineventcmds) | 🟨⁠🟨⁠🟨⁠🟨⁠🟨⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 50% | 1 / 2 |
+| [`indigo.Event`](#indigoevent) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 14% | 1 / 7 |
+| [`indigo.Trigger`](#indigotrigger-1) | 🟥⁠🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 20% | 1 / 5 |
+| [`indigo.DeviceStateChangeTrigger`](#indigodevicestatechangetrigger) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 16% | 1 / 6 |
+| [`indigo.VarValueChangeTrigger`](#indigovarvaluechangetrigger) | 🟨⁠🟨⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 25% | 1 / 4 |
+| [`indigo.PluginEventTrigger`](#indigoplugineventtrigger) | 🟨⁠🟨⁠🟨⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 33% | 1 / 3 |
 | | | |
-| **[Schedules](#schedules)** | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0% | 0 / 31 |
-| [`indigo.schedules`](#indigoschedules) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0% | 0 / 6 |
-| [`indigo.schedule.*`](#indigoschedule) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0% | 0 / 10 |
-| [`indigo.Schedule`](#indigoschedule-1) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0% | 0 / 15 |
+| **[Schedules](#schedules)** | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 9% | 3 / 31 |
+| [`indigo.schedules`](#indigoschedules) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 16% | 1 / 6 |
+| [`indigo.schedule.*`](#indigoschedule) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 10% | 1 / 10 |
+| [`indigo.Schedule`](#indigoschedule-1) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 6% | 1 / 15 |
 | | | |
-| **[Action groups](#action-groups)** | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0% | 0 / 21 |
-| [`indigo.actionGroups`](#indigoactiongroups) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0% | 0 / 6 |
-| [`indigo.actionGroup.*`](#indigoactiongroup) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0% | 0 / 8 |
-| [`indigo.ActionGroup`](#indigoactiongroup-1) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0% | 0 / 7 |
+| **[Action groups](#action-groups)** | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 14% | 3 / 21 |
+| [`indigo.actionGroups`](#indigoactiongroups) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 16% | 1 / 6 |
+| [`indigo.actionGroup.*`](#indigoactiongroup) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 12% | 1 / 8 |
+| [`indigo.ActionGroup`](#indigoactiongroup-1) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 14% | 1 / 7 |
 | | | |
-| **[Control pages](#control-pages)** | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0% | 0 / 25 |
-| [`indigo.controlPages`](#indigocontrolpages) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0% | 0 / 6 |
-| [`indigo.controlPage.*`](#indigocontrolpage) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0% | 0 / 7 |
-| [`indigo.ControlPage`](#indigocontrolpage-1) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0% | 0 / 12 |
+| **[Control pages](#control-pages)** | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 12% | 3 / 25 |
+| [`indigo.controlPages`](#indigocontrolpages) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 16% | 1 / 6 |
+| [`indigo.controlPage.*`](#indigocontrolpage) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 14% | 1 / 7 |
+| [`indigo.ControlPage`](#indigocontrolpage-1) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 8% | 1 / 12 |
 | | | |
-| **[Folders](#folders)** | 🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠⬜ 95% | 20 / 21 |
+| **[Folders](#folders)** | 🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩 100% | 21 / 21 |
 | [`indigo.<collection>.folders`](#indigocollectionfolders) | 🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩 100% | 17 / 17 |
-| [`indigo.Folder`](#indigofolder) | 🟨⁠🟨⁠🟨⁠🟨⁠🟨⁠🟨⁠🟨⁠⬜⁠⬜⁠⬜ 75% | 3 / 4 |
+| [`indigo.Folder`](#indigofolder) | 🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩 100% | 4 / 4 |
 | | | |
-| **[Server](#server)** | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 3% | 2 / 60 |
+| **[Server](#server)** | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 6% | 4 / 60 |
 | [`indigo.server.*`](#indigoserver) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 6% | 2 / 32 |
-| [`indigo.host.*`](#indigohost) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0% | 0 / 5 |
-| [`indigo.PluginInfo`](#indigoplugininfo) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0% | 0 / 23 |
+| [`indigo.host.*`](#indigohost) | 🟥⁠🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 20% | 1 / 5 |
+| [`indigo.PluginInfo`](#indigoplugininfo) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 4% | 1 / 23 |
 | | | |
-| **[Plugins](#plugins)** | 🟨⁠🟨⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 29% | 25 / 85 |
+| **[Plugins](#plugins)** | 🟨⁠🟨⁠🟨⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 30% | 26 / 85 |
 | [`indigo.PluginBase`](#indigopluginbase) | 🟨⁠🟨⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 29% | 23 / 78 |
 | [`indigo.IndigoLogger`](#indigoindigologger) | 🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩 100% | 2 / 2 |
-| [`indigo.CallbackCompleteHandler`](#indigocallbackcompletehandler) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0% | 0 / 5 |
+| [`indigo.CallbackCompleteHandler`](#indigocallbackcompletehandler) | 🟥⁠🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 20% | 1 / 5 |
 | | | |
-| **[Actions](#actions)** | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0% | 0 / 17 |
-| [`indigo.BaseAction`](#indigobaseaction) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0% | 0 / 6 |
-| [`indigo.PluginAction`](#indigopluginaction) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0% | 0 / 5 |
-| [`indigo.UniversalAction`](#indigouniversalaction) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0% | 0 / 1 |
-| [`indigo.DeviceAction`](#indigodeviceaction) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0% | 0 / 1 |
-| [`indigo.ThermostatAction`](#indigothermostataction) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0% | 0 / 1 |
-| [`indigo.SensorAction`](#indigosensoraction) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0% | 0 / 1 |
-| [`indigo.SprinklerAction`](#indigosprinkleraction) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0% | 0 / 1 |
-| [`indigo.SpeedControlAction`](#indigospeedcontrolaction) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0% | 0 / 1 |
+| **[Actions](#actions)** | 🟨⁠🟨⁠🟨⁠🟨⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 47% | 8 / 17 |
+| [`indigo.BaseAction`](#indigobaseaction) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 16% | 1 / 6 |
+| [`indigo.PluginAction`](#indigopluginaction) | 🟥⁠🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 20% | 1 / 5 |
+| [`indigo.UniversalAction`](#indigouniversalaction) | 🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩 100% | 1 / 1 |
+| [`indigo.DeviceAction`](#indigodeviceaction) | 🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩 100% | 1 / 1 |
+| [`indigo.ThermostatAction`](#indigothermostataction) | 🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩 100% | 1 / 1 |
+| [`indigo.SensorAction`](#indigosensoraction) | 🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩 100% | 1 / 1 |
+| [`indigo.SprinklerAction`](#indigosprinkleraction) | 🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩 100% | 1 / 1 |
+| [`indigo.SpeedControlAction`](#indigospeedcontrolaction) | 🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩 100% | 1 / 1 |
 | | | |
-| **[Protocols](#protocols)** | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0% | 0 / 59 |
-| [`indigo.insteon.*`](#indigoinsteon) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0% | 0 / 14 |
-| [`indigo.x10.*`](#indigox10) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0% | 0 / 14 |
-| [`indigo.zwave.*`](#indigozwave) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0% | 0 / 11 |
-| [`indigo.InsteonCmd`](#indigoinsteoncmd) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0% | 0 / 9 |
-| [`indigo.X10Cmd`](#indigox10cmd) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0% | 0 / 11 |
+| **[Protocols](#protocols)** | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 8% | 5 / 59 |
+| [`indigo.insteon.*`](#indigoinsteon) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 7% | 1 / 14 |
+| [`indigo.x10.*`](#indigox10) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 7% | 1 / 14 |
+| [`indigo.zwave.*`](#indigozwave) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 9% | 1 / 11 |
+| [`indigo.InsteonCmd`](#indigoinsteoncmd) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 11% | 1 / 9 |
+| [`indigo.X10Cmd`](#indigox10cmd) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 9% | 1 / 11 |
 | | | |
-| **[Constants](#constants)** | 🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠⬜⁠⬜ 84% | 333 / 393 |
+| **[Constants](#constants)** | 🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩 100% | 393 / 393 |
 | [`indigo.kProtocol`](#indigokprotocol) | 🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩 100% | 5 / 5 |
 | [`indigo.kAllDeviceSel`](#indigokalldevicesel) | 🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩 100% | 21 / 21 |
 | [`indigo.kStateImageSel`](#indigokstateimagesel) | 🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩 100% | 73 / 73 |
@@ -150,35 +150,35 @@ Signature drift: 1 member's parameters differ from the stub's, listed under thei
 | [`indigo.kSubAtomicTypeId`](#indigoksubatomictypeid) | 🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩 100% | 7 / 7 |
 | [`indigo.kProgressDescType`](#indigokprogressdesctype) | 🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩 100% | 12 / 12 |
 | [`indigo.kDeprecatedTypeId`](#indigokdeprecatedtypeid) | 🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩 100% | 3 / 3 |
-| [`indigo.kRelayDeviceSubType`](#indigokrelaydevicesubtype) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0% | 0 / 10 |
-| [`indigo.kDimmerDeviceSubType`](#indigokdimmerdevicesubtype) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0% | 0 / 11 |
-| [`indigo.kSensorDeviceSubType`](#indigoksensordevicesubtype) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0% | 0 / 20 |
-| [`indigo.kDeviceSubType`](#indigokdevicesubtype) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0% | 0 / 15 |
-| [`indigo.kPluginDebugMode_*`](#indigokplugindebugmode_) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0% | 0 / 4 |
+| [`indigo.kRelayDeviceSubType`](#indigokrelaydevicesubtype) | 🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩 100% | 10 / 10 |
+| [`indigo.kDimmerDeviceSubType`](#indigokdimmerdevicesubtype) | 🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩 100% | 11 / 11 |
+| [`indigo.kSensorDeviceSubType`](#indigoksensordevicesubtype) | 🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩 100% | 20 / 20 |
+| [`indigo.kDeviceSubType`](#indigokdevicesubtype) | 🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩 100% | 15 / 15 |
+| [`indigo.kPluginDebugMode_*`](#indigokplugindebugmode_) | 🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩 100% | 4 / 4 |
 | | | |
 | **[Dict and List](#dict-and-list)** | 🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩 100% | 5 / 5 |
 | [`indigo.Dict`](#indigodict) | 🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩 100% | 3 / 3 |
 | [`indigo.List`](#indigolist) | 🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩 100% | 2 / 2 |
 | | | |
-| **[Utilities](#utilities)** | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0% | 0 / 167 |
-| [`indigo.utils.*`](#indigoutils) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0% | 0 / 19 |
-| [`indigo.utils.JSONDateEncoder`](#indigoutilsjsondateencoder) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0% | 0 / 2 |
-| [`indigo.utils.ValidationError`](#indigoutilsvalidationerror) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0% | 0 / 9 |
-| [`indigo.utils.Size`](#indigoutilssize) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0% | 0 / 4 |
-| [`indigo.utils.Point`](#indigoutilspoint) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0% | 0 / 4 |
-| [`indigo.utils.RGBColor`](#indigoutilsrgbcolor) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0% | 0 / 6 |
-| [`indigo.utils.ControlPageBaseEnum`](#indigoutilscontrolpagebaseenum) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0% | 0 / 2 |
-| [`indigo.utils.CaptionPlacementEnum`](#indigoutilscaptionplacementenum) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0% | 0 / 6 |
-| [`indigo.utils.PageElementTypeEnum`](#indigoutilspageelementtypeenum) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0% | 0 / 12 |
-| [`indigo.utils.TextAlignmentTypeEnum`](#indigoutilstextalignmenttypeenum) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0% | 0 / 4 |
-| [`indigo.utils.FontTypeEnum`](#indigoutilsfonttypeenum) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0% | 0 / 17 |
-| [`indigo.utils.ClientActionTypeEnum`](#indigoutilsclientactiontypeenum) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0% | 0 / 8 |
-| [`indigo.utils.ServerActionClassEnum`](#indigoutilsserveractionclassenum) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0% | 0 / 21 |
-| [`indigo.utils.PageElement`](#indigoutilspageelement) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0% | 0 / 36 |
-| [`indigo.utils.DetailControlPage`](#indigoutilsdetailcontrolpage) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0% | 0 / 17 |
+| **[Utilities](#utilities)** | 🟨⁠🟨⁠🟨⁠🟨⁠🟨⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 50% | 84 / 167 |
+| [`indigo.utils.*`](#indigoutils) | 🟨⁠🟨⁠🟨⁠🟨⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 42% | 8 / 19 |
+| [`indigo.utils.JSONDateEncoder`](#indigoutilsjsondateencoder) | 🟨⁠🟨⁠🟨⁠🟨⁠🟨⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 50% | 1 / 2 |
+| [`indigo.utils.ValidationError`](#indigoutilsvalidationerror) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 11% | 1 / 9 |
+| [`indigo.utils.Size`](#indigoutilssize) | 🟨⁠🟨⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 25% | 1 / 4 |
+| [`indigo.utils.Point`](#indigoutilspoint) | 🟨⁠🟨⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 25% | 1 / 4 |
+| [`indigo.utils.RGBColor`](#indigoutilsrgbcolor) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 16% | 1 / 6 |
+| [`indigo.utils.ControlPageBaseEnum`](#indigoutilscontrolpagebaseenum) | 🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩 100% | 2 / 2 |
+| [`indigo.utils.CaptionPlacementEnum`](#indigoutilscaptionplacementenum) | 🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩 100% | 6 / 6 |
+| [`indigo.utils.PageElementTypeEnum`](#indigoutilspageelementtypeenum) | 🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩 100% | 12 / 12 |
+| [`indigo.utils.TextAlignmentTypeEnum`](#indigoutilstextalignmenttypeenum) | 🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩 100% | 4 / 4 |
+| [`indigo.utils.FontTypeEnum`](#indigoutilsfonttypeenum) | 🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠⬜ 94% | 16 / 17 |
+| [`indigo.utils.ClientActionTypeEnum`](#indigoutilsclientactiontypeenum) | 🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩 100% | 8 / 8 |
+| [`indigo.utils.ServerActionClassEnum`](#indigoutilsserveractionclassenum) | 🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩 100% | 21 / 21 |
+| [`indigo.utils.PageElement`](#indigoutilspageelement) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 2% | 1 / 36 |
+| [`indigo.utils.DetailControlPage`](#indigoutilsdetailcontrolpage) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 5% | 1 / 17 |
 | | | |
-| **[The indigo module](#the-indigo-module)** | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0% | 0 / 4 |
-| [`indigo.*`](#indigo) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0% | 0 / 4 |
+| **[The indigo module](#the-indigo-module)** | 🟨⁠🟨⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 25% | 1 / 4 |
+| [`indigo.*`](#indigo) | 🟨⁠🟨⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 25% | 1 / 4 |
 
 ## All elements
 
@@ -190,7 +190,7 @@ Coverage: 🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩 10
 
 Members of every device, variable, trigger, schedule, action group, control page and folder.
 
-Stub class `BaseElem`, mocked by `pytest_indigo.indigo.base.element.BaseElem`, found through base of `indigo.Device`.
+Stub class `BaseElem`, mocked by `pytest_indigo.indigo.base.element.BaseElem`, found through `indigo.BaseElem`.
 
 | Member | Kind | Status |
 |---|---|---|
@@ -231,13 +231,13 @@ Stub class `_ElemCollection`, mocked by `pytest_indigo.indigo.base.collection._E
 
 ## Devices
 
-Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 9%: 18 implemented, 2 partial, 174 not implemented, 0 empty, 0 missing.
+Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 8%: 17 implemented, 2 partial, 175 not implemented, 0 empty, 0 missing.
 
 ### `indigo.devices`
 
 Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 16%: 1 implemented, 0 partial, 5 not implemented, 0 empty, 0 missing.
 
-Stub class `DeviceList`, mocked by `pytest_indigo.indigo.device.collection.DeviceList`, found through `indigo.devices`.
+Stub class `DeviceList`, mocked by `pytest_indigo.indigo.device.collection.DeviceList`, found through `indigo.DeviceList`.
 
 Also has the members of [Every collection](#every-collection).
 
@@ -252,14 +252,14 @@ Also has the members of [Every collection](#every-collection).
 
 ### `indigo.device.*`
 
-Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 6%: 2 implemented, 2 partial, 26 not implemented, 0 empty, 0 missing.
+Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 3%: 1 implemented, 2 partial, 27 not implemented, 0 empty, 0 missing.
 
-Stub class `DeviceCmds`, mocked by `pytest_indigo.indigo.device.commands.DeviceCmds`, found through `indigo.device`.
+Stub class `DeviceCmds`, mocked by `pytest_indigo.indigo.device.commands.DeviceCmds`, found through `indigo.DeviceCmds`.
 
 | Member | Kind | Status |
 |---|---|---|
 | `indigo.device` | attribute | 🟢 Implemented |
-| `supported_device_types` | attribute | 🟢 Implemented |
+| `supported_device_types` | attribute | 🔴 Not implemented |
 | `supports_device` | method | 🔴 Not implemented |
 | `create` | method | 🔴 Not implemented |
 | `duplicate` | method | 🔴 Not implemented |
@@ -293,7 +293,7 @@ Stub class `DeviceCmds`, mocked by `pytest_indigo.indigo.device.commands.DeviceC
 
 Coverage: 🟨⁠🟨⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 25%: 1 implemented, 0 partial, 3 not implemented, 0 empty, 0 missing.
 
-Stub class `RelayDeviceCmds`, mocked by `pytest_indigo.indigo.device.commands.RelayDeviceCmds`, found through `indigo.relay`.
+Stub class `RelayDeviceCmds`, mocked by `pytest_indigo.indigo.device.commands.RelayDeviceCmds`, found through `indigo.RelayDeviceCmds`.
 
 Also has the members of [`indigo.device.*`](#indigodevice).
 
@@ -308,7 +308,7 @@ Also has the members of [`indigo.device.*`](#indigodevice).
 
 Coverage: 🟥⁠🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 20%: 1 implemented, 0 partial, 4 not implemented, 0 empty, 0 missing.
 
-Stub class `DimmerDeviceCmds`, mocked by `pytest_indigo.indigo.device.commands.DimmerDeviceCmds`, found through `indigo.dimmer`.
+Stub class `DimmerDeviceCmds`, mocked by `pytest_indigo.indigo.device.commands.DimmerDeviceCmds`, found through `indigo.DimmerDeviceCmds`.
 
 Also has the members of [`indigo.relay.*`](#indigorelay).
 
@@ -324,7 +324,7 @@ Also has the members of [`indigo.relay.*`](#indigorelay).
 
 Coverage: 🟨⁠🟨⁠🟨⁠🟨⁠🟨⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 50%: 1 implemented, 0 partial, 1 not implemented, 0 empty, 0 missing.
 
-Stub class `SensorDeviceCmds`, mocked by `pytest_indigo.indigo.device.commands.SensorDeviceCmds`, found through `indigo.sensor`.
+Stub class `SensorDeviceCmds`, mocked by `pytest_indigo.indigo.device.commands.SensorDeviceCmds`, found through `indigo.SensorDeviceCmds`.
 
 Also has the members of [`indigo.device.*`](#indigodevice).
 
@@ -337,7 +337,7 @@ Also has the members of [`indigo.device.*`](#indigodevice).
 
 Coverage: 🟥⁠🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 20%: 1 implemented, 0 partial, 4 not implemented, 0 empty, 0 missing.
 
-Stub class `SpeedControlDeviceCmds`, mocked by `pytest_indigo.indigo.device.commands.SpeedControlDeviceCmds`, found through `indigo.speedcontrol`.
+Stub class `SpeedControlDeviceCmds`, mocked by `pytest_indigo.indigo.device.commands.SpeedControlDeviceCmds`, found through `indigo.SpeedControlDeviceCmds`.
 
 Also has the members of [`indigo.device.*`](#indigodevice).
 
@@ -353,7 +353,7 @@ Also has the members of [`indigo.device.*`](#indigodevice).
 
 Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 11%: 1 implemented, 0 partial, 8 not implemented, 0 empty, 0 missing.
 
-Stub class `ThermostatDeviceCmds`, mocked by `pytest_indigo.indigo.device.commands.ThermostatDeviceCmds`, found through `indigo.thermostat`.
+Stub class `ThermostatDeviceCmds`, mocked by `pytest_indigo.indigo.device.commands.ThermostatDeviceCmds`, found through `indigo.ThermostatDeviceCmds`.
 
 Also has the members of [`indigo.device.*`](#indigodevice).
 
@@ -373,7 +373,7 @@ Also has the members of [`indigo.device.*`](#indigodevice).
 
 Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 11%: 1 implemented, 0 partial, 8 not implemented, 0 empty, 0 missing.
 
-Stub class `SprinklerDeviceCmds`, mocked by `pytest_indigo.indigo.device.commands.SprinklerDeviceCmds`, found through `indigo.sprinkler`.
+Stub class `SprinklerDeviceCmds`, mocked by `pytest_indigo.indigo.device.commands.SprinklerDeviceCmds`, found through `indigo.SprinklerDeviceCmds`.
 
 Also has the members of [`indigo.device.*`](#indigodevice).
 
@@ -393,7 +393,7 @@ Also has the members of [`indigo.device.*`](#indigodevice).
 
 Coverage: 🟨⁠🟨⁠🟨⁠🟨⁠🟨⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 50%: 1 implemented, 0 partial, 1 not implemented, 0 empty, 0 missing.
 
-Stub class `MultiIODeviceCmds`, mocked by `pytest_indigo.indigo.device.commands.MultiIODeviceCmds`, found through `indigo.iodevice`.
+Stub class `MultiIODeviceCmds`, mocked by `pytest_indigo.indigo.device.commands.MultiIODeviceCmds`, found through `indigo.MultiIODeviceCmds`.
 
 Also has the members of [`indigo.device.*`](#indigodevice).
 
@@ -614,414 +614,414 @@ Also has the members of [`indigo.Device`](#indigodevice-1).
 
 ## Variables
 
-Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0%: 0 implemented, 0 partial, 0 not implemented, 0 empty, 24 missing.
+Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 12%: 3 implemented, 0 partial, 21 not implemented, 0 empty, 0 missing.
 
 ### `indigo.variables`
 
-Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0%: 0 implemented, 0 partial, 0 not implemented, 0 empty, 6 missing.
+Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 16%: 1 implemented, 0 partial, 5 not implemented, 0 empty, 0 missing.
 
-Stub class `VariableList`. Not in the mock.
+Stub class `VariableList`, mocked by `pytest_indigo.indigo.variable.collection.VariableList`, found through `indigo.VariableList`.
 
 Also has the members of [Every collection](#every-collection).
 
 | Member | Kind | Status |
 |---|---|---|
-| `indigo.variables` | attribute | 🔴 Missing |
-| `__getitem__` | method | 🔴 Missing |
-| `__iter__` | method | 🔴 Missing |
-| `iter` | method | 🔴 Missing |
-| `itervalues` | method | 🔴 Missing |
-| `iterkeys` | method | 🔴 Missing |
+| `indigo.variables` | attribute | 🟢 Implemented |
+| `__getitem__` | method | 🔴 Not implemented |
+| `__iter__` | method | 🔴 Not implemented |
+| `iter` | method | 🔴 Not implemented |
+| `itervalues` | method | 🔴 Not implemented |
+| `iterkeys` | method | 🔴 Not implemented |
 
 ### `indigo.variable.*`
 
-Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0%: 0 implemented, 0 partial, 0 not implemented, 0 empty, 8 missing.
+Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 12%: 1 implemented, 0 partial, 7 not implemented, 0 empty, 0 missing.
 
-Stub class `VariableCmds`. Not in the mock.
+Stub class `VariableCmds`, mocked by `pytest_indigo.indigo.variable.commands.VariableCmds`, found through `indigo.VariableCmds`.
 
 | Member | Kind | Status |
 |---|---|---|
-| `indigo.variable` | attribute | 🔴 Missing |
-| `create` | method | 🔴 Missing |
-| `duplicate` | method | 🔴 Missing |
-| `delete` | method | 🔴 Missing |
-| `getDependencies` | method | 🔴 Missing |
-| `moveToFolder` | method | 🔴 Missing |
-| `updateValue` | method | 🔴 Missing |
-| `displayInRemoteUI` | method | 🔴 Missing |
+| `indigo.variable` | attribute | 🟢 Implemented |
+| `create` | method | 🔴 Not implemented |
+| `duplicate` | method | 🔴 Not implemented |
+| `delete` | method | 🔴 Not implemented |
+| `getDependencies` | method | 🔴 Not implemented |
+| `moveToFolder` | method | 🔴 Not implemented |
+| `updateValue` | method | 🔴 Not implemented |
+| `displayInRemoteUI` | method | 🔴 Not implemented |
 
 ### `indigo.Variable`
 
-Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0%: 0 implemented, 0 partial, 0 not implemented, 0 empty, 10 missing.
+Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 10%: 1 implemented, 0 partial, 9 not implemented, 0 empty, 0 missing.
 
-Stub class `Variable`. Not in the mock.
+Stub class `Variable`, mocked by `pytest_indigo.indigo.variable.models.Variable`, found through `indigo.Variable`.
 
 Also has the members of [Every element](#every-element).
 
 | Member | Kind | Status |
 |---|---|---|
-| `indigo.Variable` | class | 🔴 Missing |
-| `value` | property | 🔴 Missing |
-| `readOnly` | property | 🔴 Missing |
-| `folderId` | property | 🔴 Missing |
-| `refreshFromServer` | method | 🔴 Missing |
-| `replaceOnServer` | method | 🔴 Missing |
-| `replacePluginPropsOnServer` | method | 🔴 Missing |
-| `replaceSharedPropsOnServer` | method | 🔴 Missing |
-| `getValue` | method | 🔴 Missing |
-| `__iter__` | method | 🔴 Missing |
+| `indigo.Variable` | class | 🟢 Implemented |
+| `value` | property | 🔴 Not implemented |
+| `readOnly` | property | 🔴 Not implemented |
+| `folderId` | property | 🔴 Not implemented |
+| `refreshFromServer` | method | 🔴 Not implemented |
+| `replaceOnServer` | method | 🔴 Not implemented |
+| `replacePluginPropsOnServer` | method | 🔴 Not implemented |
+| `replaceSharedPropsOnServer` | method | 🔴 Not implemented |
+| `getValue` | method | 🔴 Not implemented |
+| `__iter__` | method | 🔴 Not implemented |
 
 ## Triggers
 
-Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0%: 0 implemented, 0 partial, 0 not implemented, 0 empty, 46 missing.
+Coverage: 🟥⁠🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 21%: 10 implemented, 0 partial, 36 not implemented, 0 empty, 0 missing.
 
 ### `indigo.triggers`
 
-Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0%: 0 implemented, 0 partial, 0 not implemented, 0 empty, 6 missing.
+Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 16%: 1 implemented, 0 partial, 5 not implemented, 0 empty, 0 missing.
 
-Stub class `TriggerList`. Not in the mock.
+Stub class `TriggerList`, mocked by `pytest_indigo.indigo.trigger.collection.TriggerList`, found through `indigo.TriggerList`.
 
 Also has the members of [Every collection](#every-collection).
 
 | Member | Kind | Status |
 |---|---|---|
-| `indigo.triggers` | attribute | 🔴 Missing |
-| `__getitem__` | method | 🔴 Missing |
-| `__iter__` | method | 🔴 Missing |
-| `iter` | method | 🔴 Missing |
-| `itervalues` | method | 🔴 Missing |
-| `iterkeys` | method | 🔴 Missing |
+| `indigo.triggers` | attribute | 🟢 Implemented |
+| `__getitem__` | method | 🔴 Not implemented |
+| `__iter__` | method | 🔴 Not implemented |
+| `iter` | method | 🔴 Not implemented |
+| `itervalues` | method | 🔴 Not implemented |
+| `iterkeys` | method | 🔴 Not implemented |
 
 ### `indigo.trigger.*`
 
-Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0%: 0 implemented, 0 partial, 0 not implemented, 0 empty, 9 missing.
+Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 11%: 1 implemented, 0 partial, 8 not implemented, 0 empty, 0 missing.
 
-Stub class `EventTriggerCmds`. Not in the mock.
+Stub class `EventTriggerCmds`, mocked by `pytest_indigo.indigo.trigger.commands.EventTriggerCmds`, found through `indigo.EventTriggerCmds`.
 
 | Member | Kind | Status |
 |---|---|---|
-| `indigo.trigger` | attribute | 🔴 Missing |
-| `duplicate` | method | 🔴 Missing |
-| `delete` | method | 🔴 Missing |
-| `getDependencies` | method | 🔴 Missing |
-| `moveToFolder` | method | 🔴 Missing |
-| `displayInRemoteUI` | method | 🔴 Missing |
-| `enable` | method | 🔴 Missing |
-| `execute` | method | 🔴 Missing |
-| `removeDelayedActions` | method | 🔴 Missing |
+| `indigo.trigger` | attribute | 🟢 Implemented |
+| `duplicate` | method | 🔴 Not implemented |
+| `delete` | method | 🔴 Not implemented |
+| `getDependencies` | method | 🔴 Not implemented |
+| `moveToFolder` | method | 🔴 Not implemented |
+| `displayInRemoteUI` | method | 🔴 Not implemented |
+| `enable` | method | 🔴 Not implemented |
+| `execute` | method | 🔴 Not implemented |
+| `removeDelayedActions` | method | 🔴 Not implemented |
 
 ### `TriggerDevStateChangeCmds`
 
-Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0%: 0 implemented, 0 partial, 0 not implemented, 0 empty, 2 missing.
+Coverage: 🟨⁠🟨⁠🟨⁠🟨⁠🟨⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 50%: 1 implemented, 0 partial, 1 not implemented, 0 empty, 0 missing.
 
 The stubs don't say how plugins reach these commands.
 
-Stub class `TriggerDevStateChangeCmds`. Not in the mock.
+Stub class `TriggerDevStateChangeCmds`, mocked by `pytest_indigo.indigo.trigger.commands.TriggerDevStateChangeCmds`, found through `indigo.TriggerDevStateChangeCmds`.
 
 Also has the members of [`indigo.trigger.*`](#indigotrigger).
 
 | Member | Kind | Status |
 |---|---|---|
-| `indigo.TriggerDevStateChangeCmds` | class | 🔴 Missing |
-| `create` | method | 🔴 Missing |
+| `indigo.TriggerDevStateChangeCmds` | class | 🟢 Implemented |
+| `create` | method | 🔴 Not implemented |
 
 ### `TriggerVarValChangeCmds`
 
-Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0%: 0 implemented, 0 partial, 0 not implemented, 0 empty, 2 missing.
+Coverage: 🟨⁠🟨⁠🟨⁠🟨⁠🟨⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 50%: 1 implemented, 0 partial, 1 not implemented, 0 empty, 0 missing.
 
 The stubs don't say how plugins reach these commands.
 
-Stub class `TriggerVarValChangeCmds`. Not in the mock.
+Stub class `TriggerVarValChangeCmds`, mocked by `pytest_indigo.indigo.trigger.commands.TriggerVarValChangeCmds`, found through `indigo.TriggerVarValChangeCmds`.
 
 Also has the members of [`indigo.trigger.*`](#indigotrigger).
 
 | Member | Kind | Status |
 |---|---|---|
-| `indigo.TriggerVarValChangeCmds` | class | 🔴 Missing |
-| `create` | method | 🔴 Missing |
+| `indigo.TriggerVarValChangeCmds` | class | 🟢 Implemented |
+| `create` | method | 🔴 Not implemented |
 
 ### `TriggerPluginEventCmds`
 
-Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0%: 0 implemented, 0 partial, 0 not implemented, 0 empty, 2 missing.
+Coverage: 🟨⁠🟨⁠🟨⁠🟨⁠🟨⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 50%: 1 implemented, 0 partial, 1 not implemented, 0 empty, 0 missing.
 
 The stubs don't say how plugins reach these commands.
 
-Stub class `TriggerPluginEventCmds`. Not in the mock.
+Stub class `TriggerPluginEventCmds`, mocked by `pytest_indigo.indigo.trigger.commands.TriggerPluginEventCmds`, found through `indigo.TriggerPluginEventCmds`.
 
 Also has the members of [`indigo.trigger.*`](#indigotrigger).
 
 | Member | Kind | Status |
 |---|---|---|
-| `indigo.TriggerPluginEventCmds` | class | 🔴 Missing |
-| `create` | method | 🔴 Missing |
+| `indigo.TriggerPluginEventCmds` | class | 🟢 Implemented |
+| `create` | method | 🔴 Not implemented |
 
 ### `indigo.Event`
 
-Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0%: 0 implemented, 0 partial, 0 not implemented, 0 empty, 7 missing.
+Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 14%: 1 implemented, 0 partial, 6 not implemented, 0 empty, 0 missing.
 
 Shared by triggers and schedules.
 
-Stub class `Event`. Not in the mock.
+Stub class `Event`, mocked by `pytest_indigo.indigo.base.event.Event`, found through `indigo.Event`.
 
 Also has the members of [Every element](#every-element).
 
 | Member | Kind | Status |
 |---|---|---|
-| `indigo.Event` | class | 🔴 Missing |
-| `folderId` | property | 🔴 Missing |
-| `configured` | property | 🔴 Missing |
-| `enabled` | property | 🔴 Missing |
-| `upload` | property | 🔴 Missing |
-| `suppressLogging` | property | 🔴 Missing |
-| `__iter__` | method | 🔴 Missing |
+| `indigo.Event` | class | 🟢 Implemented |
+| `folderId` | property | 🔴 Not implemented |
+| `configured` | property | 🔴 Not implemented |
+| `enabled` | property | 🔴 Not implemented |
+| `upload` | property | 🔴 Not implemented |
+| `suppressLogging` | property | 🔴 Not implemented |
+| `__iter__` | method | 🔴 Not implemented |
 
 ### `indigo.Trigger`
 
-Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0%: 0 implemented, 0 partial, 0 not implemented, 0 empty, 5 missing.
+Coverage: 🟥⁠🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 20%: 1 implemented, 0 partial, 4 not implemented, 0 empty, 0 missing.
 
-Stub class `Trigger`. Not in the mock.
+Stub class `Trigger`, mocked by `pytest_indigo.indigo.trigger.models.Trigger`, found through `indigo.Trigger`.
 
 Also has the members of [`indigo.Event`](#indigoevent).
 
 | Member | Kind | Status |
 |---|---|---|
-| `indigo.Trigger` | class | 🔴 Missing |
-| `refreshFromServer` | method | 🔴 Missing |
-| `replaceOnServer` | method | 🔴 Missing |
-| `replacePluginPropsOnServer` | method | 🔴 Missing |
-| `replaceSharedPropsOnServer` | method | 🔴 Missing |
+| `indigo.Trigger` | class | 🟢 Implemented |
+| `refreshFromServer` | method | 🔴 Not implemented |
+| `replaceOnServer` | method | 🔴 Not implemented |
+| `replacePluginPropsOnServer` | method | 🔴 Not implemented |
+| `replaceSharedPropsOnServer` | method | 🔴 Not implemented |
 
 ### `indigo.DeviceStateChangeTrigger`
 
-Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0%: 0 implemented, 0 partial, 0 not implemented, 0 empty, 6 missing.
+Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 16%: 1 implemented, 0 partial, 5 not implemented, 0 empty, 0 missing.
 
-Stub class `DeviceStateChangeTrigger`. Not in the mock.
+Stub class `DeviceStateChangeTrigger`, mocked by `pytest_indigo.indigo.trigger.models.DeviceStateChangeTrigger`, found through `indigo.DeviceStateChangeTrigger`.
 
 Also has the members of [`indigo.Trigger`](#indigotrigger-1).
 
 | Member | Kind | Status |
 |---|---|---|
-| `indigo.DeviceStateChangeTrigger` | class | 🔴 Missing |
-| `deviceId` | property | 🔴 Missing |
-| `stateChangeType` | property | 🔴 Missing |
-| `stateSelector` | property | 🔴 Missing |
-| `stateSelectorIndex` | property | 🔴 Missing |
-| `stateValue` | property | 🔴 Missing |
+| `indigo.DeviceStateChangeTrigger` | class | 🟢 Implemented |
+| `deviceId` | property | 🔴 Not implemented |
+| `stateChangeType` | property | 🔴 Not implemented |
+| `stateSelector` | property | 🔴 Not implemented |
+| `stateSelectorIndex` | property | 🔴 Not implemented |
+| `stateValue` | property | 🔴 Not implemented |
 
 ### `indigo.VarValueChangeTrigger`
 
-Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0%: 0 implemented, 0 partial, 0 not implemented, 0 empty, 4 missing.
+Coverage: 🟨⁠🟨⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 25%: 1 implemented, 0 partial, 3 not implemented, 0 empty, 0 missing.
 
-Stub class `VarValueChangeTrigger`. Not in the mock.
+Stub class `VarValueChangeTrigger`, mocked by `pytest_indigo.indigo.trigger.models.VarValueChangeTrigger`, found through `indigo.VarValueChangeTrigger`.
 
 Also has the members of [`indigo.Trigger`](#indigotrigger-1).
 
 | Member | Kind | Status |
 |---|---|---|
-| `indigo.VarValueChangeTrigger` | class | 🔴 Missing |
-| `variableId` | property | 🔴 Missing |
-| `variableChangeType` | property | 🔴 Missing |
-| `variableValue` | property | 🔴 Missing |
+| `indigo.VarValueChangeTrigger` | class | 🟢 Implemented |
+| `variableId` | property | 🔴 Not implemented |
+| `variableChangeType` | property | 🔴 Not implemented |
+| `variableValue` | property | 🔴 Not implemented |
 
 ### `indigo.PluginEventTrigger`
 
-Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0%: 0 implemented, 0 partial, 0 not implemented, 0 empty, 3 missing.
+Coverage: 🟨⁠🟨⁠🟨⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 33%: 1 implemented, 0 partial, 2 not implemented, 0 empty, 0 missing.
 
-Stub class `PluginEventTrigger`. Not in the mock.
+Stub class `PluginEventTrigger`, mocked by `pytest_indigo.indigo.trigger.models.PluginEventTrigger`, found through `indigo.PluginEventTrigger`.
 
 Also has the members of [`indigo.Trigger`](#indigotrigger-1).
 
 | Member | Kind | Status |
 |---|---|---|
-| `indigo.PluginEventTrigger` | class | 🔴 Missing |
-| `pluginId` | property | 🔴 Missing |
-| `pluginTypeId` | property | 🔴 Missing |
+| `indigo.PluginEventTrigger` | class | 🟢 Implemented |
+| `pluginId` | property | 🔴 Not implemented |
+| `pluginTypeId` | property | 🔴 Not implemented |
 
 ## Schedules
 
-Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0%: 0 implemented, 0 partial, 0 not implemented, 0 empty, 31 missing.
+Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 9%: 3 implemented, 0 partial, 28 not implemented, 0 empty, 0 missing.
 
 ### `indigo.schedules`
 
-Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0%: 0 implemented, 0 partial, 0 not implemented, 0 empty, 6 missing.
+Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 16%: 1 implemented, 0 partial, 5 not implemented, 0 empty, 0 missing.
 
-Stub class `ScheduleList`. Not in the mock.
+Stub class `ScheduleList`, mocked by `pytest_indigo.indigo.schedule.collection.ScheduleList`, found through `indigo.ScheduleList`.
 
 Also has the members of [Every collection](#every-collection).
 
 | Member | Kind | Status |
 |---|---|---|
-| `indigo.schedules` | attribute | 🔴 Missing |
-| `__getitem__` | method | 🔴 Missing |
-| `__iter__` | method | 🔴 Missing |
-| `iter` | method | 🔴 Missing |
-| `itervalues` | method | 🔴 Missing |
-| `iterkeys` | method | 🔴 Missing |
+| `indigo.schedules` | attribute | 🟢 Implemented |
+| `__getitem__` | method | 🔴 Not implemented |
+| `__iter__` | method | 🔴 Not implemented |
+| `iter` | method | 🔴 Not implemented |
+| `itervalues` | method | 🔴 Not implemented |
+| `iterkeys` | method | 🔴 Not implemented |
 
 ### `indigo.schedule.*`
 
-Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0%: 0 implemented, 0 partial, 0 not implemented, 0 empty, 10 missing.
+Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 10%: 1 implemented, 0 partial, 9 not implemented, 0 empty, 0 missing.
 
-Stub class `EventScheduleCmds`. Not in the mock.
+Stub class `EventScheduleCmds`, mocked by `pytest_indigo.indigo.schedule.commands.EventScheduleCmds`, found through `indigo.EventScheduleCmds`.
 
 | Member | Kind | Status |
 |---|---|---|
-| `indigo.schedule` | attribute | 🔴 Missing |
-| `create` | method | 🔴 Missing |
-| `duplicate` | method | 🔴 Missing |
-| `delete` | method | 🔴 Missing |
-| `getDependencies` | method | 🔴 Missing |
-| `moveToFolder` | method | 🔴 Missing |
-| `displayInRemoteUI` | method | 🔴 Missing |
-| `enable` | method | 🔴 Missing |
-| `execute` | method | 🔴 Missing |
-| `removeDelayedActions` | method | 🔴 Missing |
+| `indigo.schedule` | attribute | 🟢 Implemented |
+| `create` | method | 🔴 Not implemented |
+| `duplicate` | method | 🔴 Not implemented |
+| `delete` | method | 🔴 Not implemented |
+| `getDependencies` | method | 🔴 Not implemented |
+| `moveToFolder` | method | 🔴 Not implemented |
+| `displayInRemoteUI` | method | 🔴 Not implemented |
+| `enable` | method | 🔴 Not implemented |
+| `execute` | method | 🔴 Not implemented |
+| `removeDelayedActions` | method | 🔴 Not implemented |
 
 ### `indigo.Schedule`
 
-Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0%: 0 implemented, 0 partial, 0 not implemented, 0 empty, 15 missing.
+Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 6%: 1 implemented, 0 partial, 14 not implemented, 0 empty, 0 missing.
 
-Stub class `Schedule`. Not in the mock.
+Stub class `Schedule`, mocked by `pytest_indigo.indigo.schedule.models.Schedule`, found through `indigo.Schedule`.
 
 Also has the members of [`indigo.Event`](#indigoevent).
 
 | Member | Kind | Status |
 |---|---|---|
-| `indigo.Schedule` | class | 🔴 Missing |
-| `dateType` | property | 🔴 Missing |
-| `timeType` | property | 🔴 Missing |
-| `sunDelta` | property | 🔴 Missing |
-| `randomizeBy` | property | 🔴 Missing |
-| `autoDelete` | property | 🔴 Missing |
-| `absoluteTime` | property | 🔴 Missing |
-| `absoluteDate` | property | 🔴 Missing |
-| `absoluteDateTime` | property | 🔴 Missing |
-| `nextExecution` | property | 🔴 Missing |
-| `refreshFromServer` | method | 🔴 Missing |
-| `replaceOnServer` | method | 🔴 Missing |
-| `replacePluginPropsOnServer` | method | 🔴 Missing |
-| `replaceSharedPropsOnServer` | method | 🔴 Missing |
-| `__iter__` | method | 🔴 Missing |
+| `indigo.Schedule` | class | 🟢 Implemented |
+| `dateType` | property | 🔴 Not implemented |
+| `timeType` | property | 🔴 Not implemented |
+| `sunDelta` | property | 🔴 Not implemented |
+| `randomizeBy` | property | 🔴 Not implemented |
+| `autoDelete` | property | 🔴 Not implemented |
+| `absoluteTime` | property | 🔴 Not implemented |
+| `absoluteDate` | property | 🔴 Not implemented |
+| `absoluteDateTime` | property | 🔴 Not implemented |
+| `nextExecution` | property | 🔴 Not implemented |
+| `refreshFromServer` | method | 🔴 Not implemented |
+| `replaceOnServer` | method | 🔴 Not implemented |
+| `replacePluginPropsOnServer` | method | 🔴 Not implemented |
+| `replaceSharedPropsOnServer` | method | 🔴 Not implemented |
+| `__iter__` | method | 🔴 Not implemented |
 
 ## Action groups
 
-Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0%: 0 implemented, 0 partial, 0 not implemented, 0 empty, 21 missing.
+Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 14%: 3 implemented, 0 partial, 18 not implemented, 0 empty, 0 missing.
 
 ### `indigo.actionGroups`
 
-Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0%: 0 implemented, 0 partial, 0 not implemented, 0 empty, 6 missing.
+Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 16%: 1 implemented, 0 partial, 5 not implemented, 0 empty, 0 missing.
 
-Stub class `ActionGroupList`. Not in the mock.
+Stub class `ActionGroupList`, mocked by `pytest_indigo.indigo.action_group.collection.ActionGroupList`, found through `indigo.ActionGroupList`.
 
 Also has the members of [Every collection](#every-collection).
 
 | Member | Kind | Status |
 |---|---|---|
-| `indigo.actionGroups` | attribute | 🔴 Missing |
-| `__getitem__` | method | 🔴 Missing |
-| `__iter__` | method | 🔴 Missing |
-| `iter` | method | 🔴 Missing |
-| `itervalues` | method | 🔴 Missing |
-| `iterkeys` | method | 🔴 Missing |
+| `indigo.actionGroups` | attribute | 🟢 Implemented |
+| `__getitem__` | method | 🔴 Not implemented |
+| `__iter__` | method | 🔴 Not implemented |
+| `iter` | method | 🔴 Not implemented |
+| `itervalues` | method | 🔴 Not implemented |
+| `iterkeys` | method | 🔴 Not implemented |
 
 ### `indigo.actionGroup.*`
 
-Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0%: 0 implemented, 0 partial, 0 not implemented, 0 empty, 8 missing.
+Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 12%: 1 implemented, 0 partial, 7 not implemented, 0 empty, 0 missing.
 
-Stub class `ActionGroupCmds`. Not in the mock.
+Stub class `ActionGroupCmds`, mocked by `pytest_indigo.indigo.action_group.commands.ActionGroupCmds`, found through `indigo.ActionGroupCmds`.
 
 | Member | Kind | Status |
 |---|---|---|
-| `indigo.actionGroup` | attribute | 🔴 Missing |
-| `create` | method | 🔴 Missing |
-| `duplicate` | method | 🔴 Missing |
-| `delete` | method | 🔴 Missing |
-| `getDependencies` | method | 🔴 Missing |
-| `moveToFolder` | method | 🔴 Missing |
-| `displayInRemoteUI` | method | 🔴 Missing |
-| `execute` | method | 🔴 Missing |
+| `indigo.actionGroup` | attribute | 🟢 Implemented |
+| `create` | method | 🔴 Not implemented |
+| `duplicate` | method | 🔴 Not implemented |
+| `delete` | method | 🔴 Not implemented |
+| `getDependencies` | method | 🔴 Not implemented |
+| `moveToFolder` | method | 🔴 Not implemented |
+| `displayInRemoteUI` | method | 🔴 Not implemented |
+| `execute` | method | 🔴 Not implemented |
 
 ### `indigo.ActionGroup`
 
-Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0%: 0 implemented, 0 partial, 0 not implemented, 0 empty, 7 missing.
+Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 14%: 1 implemented, 0 partial, 6 not implemented, 0 empty, 0 missing.
 
-Stub class `ActionGroup`. Not in the mock.
+Stub class `ActionGroup`, mocked by `pytest_indigo.indigo.action_group.models.ActionGroup`, found through `indigo.ActionGroup`.
 
 Also has the members of [Every element](#every-element).
 
 | Member | Kind | Status |
 |---|---|---|
-| `indigo.ActionGroup` | class | 🔴 Missing |
-| `folderId` | property | 🔴 Missing |
-| `refreshFromServer` | method | 🔴 Missing |
-| `replaceOnServer` | method | 🔴 Missing |
-| `replacePluginPropsOnServer` | method | 🔴 Missing |
-| `replaceSharedPropsOnServer` | method | 🔴 Missing |
-| `__iter__` | method | 🔴 Missing |
+| `indigo.ActionGroup` | class | 🟢 Implemented |
+| `folderId` | property | 🔴 Not implemented |
+| `refreshFromServer` | method | 🔴 Not implemented |
+| `replaceOnServer` | method | 🔴 Not implemented |
+| `replacePluginPropsOnServer` | method | 🔴 Not implemented |
+| `replaceSharedPropsOnServer` | method | 🔴 Not implemented |
+| `__iter__` | method | 🔴 Not implemented |
 
 ## Control pages
 
-Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0%: 0 implemented, 0 partial, 0 not implemented, 0 empty, 25 missing.
+Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 12%: 3 implemented, 0 partial, 22 not implemented, 0 empty, 0 missing.
 
 ### `indigo.controlPages`
 
-Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0%: 0 implemented, 0 partial, 0 not implemented, 0 empty, 6 missing.
+Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 16%: 1 implemented, 0 partial, 5 not implemented, 0 empty, 0 missing.
 
-Stub class `ControlPageList`. Not in the mock.
+Stub class `ControlPageList`, mocked by `pytest_indigo.indigo.control_page.collection.ControlPageList`, found through `indigo.ControlPageList`.
 
 Also has the members of [Every collection](#every-collection).
 
 | Member | Kind | Status |
 |---|---|---|
-| `indigo.controlPages` | attribute | 🔴 Missing |
-| `__getitem__` | method | 🔴 Missing |
-| `__iter__` | method | 🔴 Missing |
-| `iter` | method | 🔴 Missing |
-| `itervalues` | method | 🔴 Missing |
-| `iterkeys` | method | 🔴 Missing |
+| `indigo.controlPages` | attribute | 🟢 Implemented |
+| `__getitem__` | method | 🔴 Not implemented |
+| `__iter__` | method | 🔴 Not implemented |
+| `iter` | method | 🔴 Not implemented |
+| `itervalues` | method | 🔴 Not implemented |
+| `iterkeys` | method | 🔴 Not implemented |
 
 ### `indigo.controlPage.*`
 
-Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0%: 0 implemented, 0 partial, 0 not implemented, 0 empty, 7 missing.
+Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 14%: 1 implemented, 0 partial, 6 not implemented, 0 empty, 0 missing.
 
-Stub class `ControlPageCmds`. Not in the mock.
+Stub class `ControlPageCmds`, mocked by `pytest_indigo.indigo.control_page.commands.ControlPageCmds`, found through `indigo.ControlPageCmds`.
 
 | Member | Kind | Status |
 |---|---|---|
-| `indigo.controlPage` | attribute | 🔴 Missing |
-| `create` | method | 🔴 Missing |
-| `duplicate` | method | 🔴 Missing |
-| `delete` | method | 🔴 Missing |
-| `getDependencies` | method | 🔴 Missing |
-| `moveToFolder` | method | 🔴 Missing |
-| `displayInRemoteUI` | method | 🔴 Missing |
+| `indigo.controlPage` | attribute | 🟢 Implemented |
+| `create` | method | 🔴 Not implemented |
+| `duplicate` | method | 🔴 Not implemented |
+| `delete` | method | 🔴 Not implemented |
+| `getDependencies` | method | 🔴 Not implemented |
+| `moveToFolder` | method | 🔴 Not implemented |
+| `displayInRemoteUI` | method | 🔴 Not implemented |
 
 ### `indigo.ControlPage`
 
-Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0%: 0 implemented, 0 partial, 0 not implemented, 0 empty, 12 missing.
+Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 8%: 1 implemented, 0 partial, 11 not implemented, 0 empty, 0 missing.
 
-Stub class `ControlPage`. Not in the mock.
+Stub class `ControlPage`, mocked by `pytest_indigo.indigo.control_page.models.ControlPage`, found through `indigo.ControlPage`.
 
 Also has the members of [Every element](#every-element).
 
 | Member | Kind | Status |
 |---|---|---|
-| `indigo.ControlPage` | class | 🔴 Missing |
-| `folderId` | property | 🔴 Missing |
-| `hideTabBar` | property | 🔴 Missing |
-| `backgroundImage` | property | 🔴 Missing |
-| `backgroundColor` | property | 🔴 Missing |
-| `width` | property | 🔴 Missing |
-| `height` | property | 🔴 Missing |
-| `refreshFromServer` | method | 🔴 Missing |
-| `replaceOnServer` | method | 🔴 Missing |
-| `replacePluginPropsOnServer` | method | 🔴 Missing |
-| `replaceSharedPropsOnServer` | method | 🔴 Missing |
-| `__iter__` | method | 🔴 Missing |
+| `indigo.ControlPage` | class | 🟢 Implemented |
+| `folderId` | property | 🔴 Not implemented |
+| `hideTabBar` | property | 🔴 Not implemented |
+| `backgroundImage` | property | 🔴 Not implemented |
+| `backgroundColor` | property | 🔴 Not implemented |
+| `width` | property | 🔴 Not implemented |
+| `height` | property | 🔴 Not implemented |
+| `refreshFromServer` | method | 🔴 Not implemented |
+| `replaceOnServer` | method | 🔴 Not implemented |
+| `replacePluginPropsOnServer` | method | 🔴 Not implemented |
+| `replaceSharedPropsOnServer` | method | 🔴 Not implemented |
+| `__iter__` | method | 🔴 Not implemented |
 
 ## Folders
 
-Coverage: 🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠⬜ 95%: 20 implemented, 0 partial, 0 not implemented, 0 empty, 1 missing.
+Coverage: 🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩 100%: 21 implemented, 0 partial, 0 not implemented, 0 empty, 0 missing.
 
 ### `indigo.<collection>.folders`
 
@@ -1029,7 +1029,7 @@ Coverage: 🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩 10
 
 The folders of each collection, for example `indigo.devices.folders`.
 
-Stub class `FolderCmds`, mocked by `pytest_indigo.indigo.folder.commands.FolderCmds`, found through `indigo.devices.folders`.
+Stub class `FolderCmds`, mocked by `pytest_indigo.indigo.folder.commands.FolderCmds`, found through `indigo.FolderCmds`.
 
 | Member | Kind | Status |
 |---|---|---|
@@ -1057,28 +1057,28 @@ Parameters that differ from the stub's:
 
 ### `indigo.Folder`
 
-Coverage: 🟨⁠🟨⁠🟨⁠🟨⁠🟨⁠🟨⁠🟨⁠⬜⁠⬜⁠⬜ 75%: 3 implemented, 0 partial, 0 not implemented, 0 empty, 1 missing.
+Coverage: 🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩 100%: 4 implemented, 0 partial, 0 not implemented, 0 empty, 0 missing.
 
-Stub class `Folder`, mocked by `pytest_indigo.indigo.folder.models.Folder`, found through subclass of `indigo.BaseElem`.
+Stub class `Folder`, mocked by `pytest_indigo.indigo.folder.models.Folder`, found through `indigo.Folder`.
 
 Also has the members of [Every element](#every-element).
 
 | Member | Kind | Status |
 |---|---|---|
-| `indigo.Folder` | class | 🔴 Missing |
+| `indigo.Folder` | class | 🟢 Implemented |
 | `refreshFromServer` | method | 🟢 Implemented |
 | `replaceOnServer` | method | 🟢 Implemented |
 | `__iter__` | method | 🟢 Implemented |
 
 ## Server
 
-Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 3%: 2 implemented, 1 partial, 29 not implemented, 0 empty, 28 missing.
+Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 6%: 4 implemented, 1 partial, 55 not implemented, 0 empty, 0 missing.
 
 ### `indigo.server.*`
 
 Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 6%: 2 implemented, 1 partial, 29 not implemented, 0 empty, 0 missing.
 
-Stub class `ServerInfo`, mocked by `pytest_indigo.indigo.server.ServerInfo`, found through `indigo.server`.
+Stub class `ServerInfo`, mocked by `pytest_indigo.indigo.server.ServerInfo`, found through `indigo.ServerInfo`.
 
 | Member | Kind | Status |
 |---|---|---|
@@ -1117,57 +1117,57 @@ Stub class `ServerInfo`, mocked by `pytest_indigo.indigo.server.ServerInfo`, fou
 
 ### `indigo.host.*`
 
-Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0%: 0 implemented, 0 partial, 0 not implemented, 0 empty, 5 missing.
+Coverage: 🟥⁠🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 20%: 1 implemented, 0 partial, 4 not implemented, 0 empty, 0 missing.
 
 Internal to Indigo; not for plugins.
 
-Stub class `HostInfo`. Not in the mock.
+Stub class `HostInfo`, mocked by `pytest_indigo.indigo.server.HostInfo`, found through `indigo.HostInfo`.
 
 | Member | Kind | Status |
 |---|---|---|
-| `indigo.host` | attribute | 🔴 Missing |
-| `debugMode` | attribute | 🔴 Missing |
-| `version` | property | 🔴 Missing |
-| `resourcesFolderPath` | property | 🔴 Missing |
-| `browserOpen` | method | 🔴 Missing |
+| `indigo.host` | attribute | 🟢 Implemented |
+| `debugMode` | attribute | 🔴 Not implemented |
+| `version` | property | 🔴 Not implemented |
+| `resourcesFolderPath` | property | 🔴 Not implemented |
+| `browserOpen` | method | 🔴 Not implemented |
 
 ### `indigo.PluginInfo`
 
-Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0%: 0 implemented, 0 partial, 0 not implemented, 0 empty, 23 missing.
+Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 4%: 1 implemented, 0 partial, 22 not implemented, 0 empty, 0 missing.
 
 Returned by `indigo.server.getPlugin()` and `indigo.server.getPluginList()`.
 
-Stub class `PluginInfo`. Not in the mock.
+Stub class `PluginInfo`, mocked by `pytest_indigo.indigo.plugin.PluginInfo`, found through `indigo.PluginInfo`.
 
 | Member | Kind | Status |
 |---|---|---|
-| `indigo.PluginInfo` | class | 🔴 Missing |
-| `pluginId` | property | 🔴 Missing |
-| `pluginDisplayName` | property | 🔴 Missing |
-| `pluginFolderPath` | property | 🔴 Missing |
-| `pluginVersion` | property | 🔴 Missing |
-| `pluginBundleId` | property | 🔴 Missing |
-| `serverApiVersion` | property | 🔴 Missing |
-| `apiVersion` | property | 🔴 Missing |
-| `priority` | property | 🔴 Missing |
-| `debuggingEnabled` | property | 🔴 Missing |
-| `isLoaded` | property | 🔴 Missing |
-| `storeDescription` | property | 🔴 Missing |
-| `storeReleaseNotesURL` | property | 🔴 Missing |
-| `storeDownloadURL` | property | 🔴 Missing |
-| `storeChangelogURL` | property | 🔴 Missing |
-| `updateAvailable` | property | 🔴 Missing |
-| `latestVersion` | property | 🔴 Missing |
-| `isInstalled` | method | 🔴 Missing |
-| `isEnabled` | method | 🔴 Missing |
-| `isRunning` | method | 🔴 Missing |
-| `restart` | method | 🔴 Missing |
-| `restartAndDebug` | method | 🔴 Missing |
-| `executeAction` | method | 🔴 Missing |
+| `indigo.PluginInfo` | class | 🟢 Implemented |
+| `pluginId` | property | 🔴 Not implemented |
+| `pluginDisplayName` | property | 🔴 Not implemented |
+| `pluginFolderPath` | property | 🔴 Not implemented |
+| `pluginVersion` | property | 🔴 Not implemented |
+| `pluginBundleId` | property | 🔴 Not implemented |
+| `serverApiVersion` | property | 🔴 Not implemented |
+| `apiVersion` | property | 🔴 Not implemented |
+| `priority` | property | 🔴 Not implemented |
+| `debuggingEnabled` | property | 🔴 Not implemented |
+| `isLoaded` | property | 🔴 Not implemented |
+| `storeDescription` | property | 🔴 Not implemented |
+| `storeReleaseNotesURL` | property | 🔴 Not implemented |
+| `storeDownloadURL` | property | 🔴 Not implemented |
+| `storeChangelogURL` | property | 🔴 Not implemented |
+| `updateAvailable` | property | 🔴 Not implemented |
+| `latestVersion` | property | 🔴 Not implemented |
+| `isInstalled` | method | 🔴 Not implemented |
+| `isEnabled` | method | 🔴 Not implemented |
+| `isRunning` | method | 🔴 Not implemented |
+| `restart` | method | 🔴 Not implemented |
+| `restartAndDebug` | method | 🔴 Not implemented |
+| `executeAction` | method | 🔴 Not implemented |
 
 ## Plugins
 
-Coverage: 🟨⁠🟨⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 29%: 25 implemented, 0 partial, 0 not implemented, 1 empty, 59 missing.
+Coverage: 🟨⁠🟨⁠🟨⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 30%: 26 implemented, 0 partial, 4 not implemented, 1 empty, 54 missing.
 
 ### `indigo.PluginBase`
 
@@ -1273,240 +1273,240 @@ Stub class `IndigoLogger`, mocked by `pytest_indigo.indigo.plugin_base.IndigoLog
 
 ### `indigo.CallbackCompleteHandler`
 
-Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0%: 0 implemented, 0 partial, 0 not implemented, 0 empty, 5 missing.
+Coverage: 🟥⁠🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 20%: 1 implemented, 0 partial, 4 not implemented, 0 empty, 0 missing.
 
 Passed to plugin callbacks that broadcast to subscribers or return a result.
 
-Stub class `CallbackCompleteHandler`. Not in the mock.
+Stub class `CallbackCompleteHandler`, mocked by `pytest_indigo.indigo.plugin.CallbackCompleteHandler`, found through `indigo.CallbackCompleteHandler`.
 
 | Member | Kind | Status |
 |---|---|---|
-| `indigo.CallbackCompleteHandler` | class | 🔴 Missing |
-| `messageName` | property | 🔴 Missing |
-| `replyTarget` | property | 🔴 Missing |
-| `returnResult` | method | 🔴 Missing |
-| `returnException` | method | 🔴 Missing |
+| `indigo.CallbackCompleteHandler` | class | 🟢 Implemented |
+| `messageName` | property | 🔴 Not implemented |
+| `replyTarget` | property | 🔴 Not implemented |
+| `returnResult` | method | 🔴 Not implemented |
+| `returnException` | method | 🔴 Not implemented |
 
 ## Actions
 
-Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0%: 0 implemented, 0 partial, 0 not implemented, 0 empty, 17 missing.
+Coverage: 🟨⁠🟨⁠🟨⁠🟨⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 47%: 8 implemented, 0 partial, 9 not implemented, 0 empty, 0 missing.
 
 The action objects Indigo passes to plugin action callbacks.
 
 ### `indigo.BaseAction`
 
-Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0%: 0 implemented, 0 partial, 0 not implemented, 0 empty, 6 missing.
+Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 16%: 1 implemented, 0 partial, 5 not implemented, 0 empty, 0 missing.
 
-Stub class `BaseAction`. Not in the mock.
+Stub class `BaseAction`, mocked by `pytest_indigo.indigo.actions.BaseAction`, found through `indigo.BaseAction`.
 
 | Member | Kind | Status |
 |---|---|---|
-| `indigo.BaseAction` | class | 🔴 Missing |
-| `configured` | property | 🔴 Missing |
-| `description` | property | 🔴 Missing |
-| `delayAmount` | property | 🔴 Missing |
-| `replaceExisting` | property | 🔴 Missing |
-| `textToSpeak` | property | 🔴 Missing |
+| `indigo.BaseAction` | class | 🟢 Implemented |
+| `configured` | property | 🔴 Not implemented |
+| `description` | property | 🔴 Not implemented |
+| `delayAmount` | property | 🔴 Not implemented |
+| `replaceExisting` | property | 🔴 Not implemented |
+| `textToSpeak` | property | 🔴 Not implemented |
 
 ### `indigo.PluginAction`
 
-Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0%: 0 implemented, 0 partial, 0 not implemented, 0 empty, 5 missing.
+Coverage: 🟥⁠🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 20%: 1 implemented, 0 partial, 4 not implemented, 0 empty, 0 missing.
 
-Stub class `PluginAction`. Not in the mock.
+Stub class `PluginAction`, mocked by `pytest_indigo.indigo.actions.PluginAction`, found through `indigo.PluginAction`.
 
 Also has the members of [`indigo.BaseAction`](#indigobaseaction).
 
 | Member | Kind | Status |
 |---|---|---|
-| `indigo.PluginAction` | class | 🔴 Missing |
-| `deviceId` | property | 🔴 Missing |
-| `props` | property | 🔴 Missing |
-| `pluginId` | property | 🔴 Missing |
-| `pluginTypeId` | property | 🔴 Missing |
+| `indigo.PluginAction` | class | 🟢 Implemented |
+| `deviceId` | property | 🔴 Not implemented |
+| `props` | property | 🔴 Not implemented |
+| `pluginId` | property | 🔴 Not implemented |
+| `pluginTypeId` | property | 🔴 Not implemented |
 
 ### `indigo.UniversalAction`
 
-Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0%: 0 implemented, 0 partial, 0 not implemented, 0 empty, 1 missing.
+Coverage: 🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩 100%: 1 implemented, 0 partial, 0 not implemented, 0 empty, 0 missing.
 
-Stub class `UniversalAction`. Not in the mock.
+Stub class `UniversalAction`, mocked by `pytest_indigo.indigo.actions.UniversalAction`, found through `indigo.UniversalAction`.
 
 Also has the members of [`indigo.BaseAction`](#indigobaseaction).
 
 | Member | Kind | Status |
 |---|---|---|
-| `indigo.UniversalAction` | class | 🔴 Missing |
+| `indigo.UniversalAction` | class | 🟢 Implemented |
 
 ### `indigo.DeviceAction`
 
-Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0%: 0 implemented, 0 partial, 0 not implemented, 0 empty, 1 missing.
+Coverage: 🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩 100%: 1 implemented, 0 partial, 0 not implemented, 0 empty, 0 missing.
 
-Stub class `DeviceAction`. Not in the mock.
+Stub class `DeviceAction`, mocked by `pytest_indigo.indigo.actions.DeviceAction`, found through `indigo.DeviceAction`.
 
 Also has the members of [`indigo.BaseAction`](#indigobaseaction).
 
 | Member | Kind | Status |
 |---|---|---|
-| `indigo.DeviceAction` | class | 🔴 Missing |
+| `indigo.DeviceAction` | class | 🟢 Implemented |
 
 ### `indigo.ThermostatAction`
 
-Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0%: 0 implemented, 0 partial, 0 not implemented, 0 empty, 1 missing.
+Coverage: 🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩 100%: 1 implemented, 0 partial, 0 not implemented, 0 empty, 0 missing.
 
-Stub class `ThermostatAction`. Not in the mock.
+Stub class `ThermostatAction`, mocked by `pytest_indigo.indigo.actions.ThermostatAction`, found through `indigo.ThermostatAction`.
 
 Also has the members of [`indigo.BaseAction`](#indigobaseaction).
 
 | Member | Kind | Status |
 |---|---|---|
-| `indigo.ThermostatAction` | class | 🔴 Missing |
+| `indigo.ThermostatAction` | class | 🟢 Implemented |
 
 ### `indigo.SensorAction`
 
-Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0%: 0 implemented, 0 partial, 0 not implemented, 0 empty, 1 missing.
+Coverage: 🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩 100%: 1 implemented, 0 partial, 0 not implemented, 0 empty, 0 missing.
 
-Stub class `SensorAction`. Not in the mock.
+Stub class `SensorAction`, mocked by `pytest_indigo.indigo.actions.SensorAction`, found through `indigo.SensorAction`.
 
 Also has the members of [`indigo.BaseAction`](#indigobaseaction).
 
 | Member | Kind | Status |
 |---|---|---|
-| `indigo.SensorAction` | class | 🔴 Missing |
+| `indigo.SensorAction` | class | 🟢 Implemented |
 
 ### `indigo.SprinklerAction`
 
-Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0%: 0 implemented, 0 partial, 0 not implemented, 0 empty, 1 missing.
+Coverage: 🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩 100%: 1 implemented, 0 partial, 0 not implemented, 0 empty, 0 missing.
 
-Stub class `SprinklerAction`. Not in the mock.
+Stub class `SprinklerAction`, mocked by `pytest_indigo.indigo.actions.SprinklerAction`, found through `indigo.SprinklerAction`.
 
 Also has the members of [`indigo.BaseAction`](#indigobaseaction).
 
 | Member | Kind | Status |
 |---|---|---|
-| `indigo.SprinklerAction` | class | 🔴 Missing |
+| `indigo.SprinklerAction` | class | 🟢 Implemented |
 
 ### `indigo.SpeedControlAction`
 
-Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0%: 0 implemented, 0 partial, 0 not implemented, 0 empty, 1 missing.
+Coverage: 🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩 100%: 1 implemented, 0 partial, 0 not implemented, 0 empty, 0 missing.
 
-Stub class `SpeedControlAction`. Not in the mock.
+Stub class `SpeedControlAction`, mocked by `pytest_indigo.indigo.actions.SpeedControlAction`, found through `indigo.SpeedControlAction`.
 
 Also has the members of [`indigo.BaseAction`](#indigobaseaction).
 
 | Member | Kind | Status |
 |---|---|---|
-| `indigo.SpeedControlAction` | class | 🔴 Missing |
+| `indigo.SpeedControlAction` | class | 🟢 Implemented |
 
 ## Protocols
 
-Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0%: 0 implemented, 0 partial, 0 not implemented, 0 empty, 59 missing.
+Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 8%: 5 implemented, 0 partial, 54 not implemented, 0 empty, 0 missing.
 
 ### `indigo.insteon.*`
 
-Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0%: 0 implemented, 0 partial, 0 not implemented, 0 empty, 14 missing.
+Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 7%: 1 implemented, 0 partial, 13 not implemented, 0 empty, 0 missing.
 
-Stub class `InsteonCmdInterface`. Not in the mock.
+Stub class `InsteonCmdInterface`, mocked by `pytest_indigo.indigo.protocols.InsteonCmdInterface`, found through `indigo.InsteonCmdInterface`.
 
 | Member | Kind | Status |
 |---|---|---|
-| `indigo.insteon` | attribute | 🔴 Missing |
-| `subscribeToIncoming` | method | 🔴 Missing |
-| `subscribeToOutgoing` | method | 🔴 Missing |
-| `sendSceneOn` | method | 🔴 Missing |
-| `sendSceneOff` | method | 🔴 Missing |
-| `sendSceneFastOn` | method | 🔴 Missing |
-| `sendSceneFastOff` | method | 🔴 Missing |
-| `sendSceneIncrease` | method | 🔴 Missing |
-| `sendSceneDecrease` | method | 🔴 Missing |
-| `sendStatusRequest` | method | 🔴 Missing |
-| `sendRaw` | method | 🔴 Missing |
-| `sendRawExtended` | method | 🔴 Missing |
-| `sendRemotePeek` | method | 🔴 Missing |
-| `sendRemotePoke` | method | 🔴 Missing |
+| `indigo.insteon` | attribute | 🟢 Implemented |
+| `subscribeToIncoming` | method | 🔴 Not implemented |
+| `subscribeToOutgoing` | method | 🔴 Not implemented |
+| `sendSceneOn` | method | 🔴 Not implemented |
+| `sendSceneOff` | method | 🔴 Not implemented |
+| `sendSceneFastOn` | method | 🔴 Not implemented |
+| `sendSceneFastOff` | method | 🔴 Not implemented |
+| `sendSceneIncrease` | method | 🔴 Not implemented |
+| `sendSceneDecrease` | method | 🔴 Not implemented |
+| `sendStatusRequest` | method | 🔴 Not implemented |
+| `sendRaw` | method | 🔴 Not implemented |
+| `sendRawExtended` | method | 🔴 Not implemented |
+| `sendRemotePeek` | method | 🔴 Not implemented |
+| `sendRemotePoke` | method | 🔴 Not implemented |
 
 ### `indigo.x10.*`
 
-Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0%: 0 implemented, 0 partial, 0 not implemented, 0 empty, 14 missing.
+Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 7%: 1 implemented, 0 partial, 13 not implemented, 0 empty, 0 missing.
 
-Stub class `X10CmdInterface`. Not in the mock.
+Stub class `X10CmdInterface`, mocked by `pytest_indigo.indigo.protocols.X10CmdInterface`, found through `indigo.X10CmdInterface`.
 
 | Member | Kind | Status |
 |---|---|---|
-| `indigo.x10` | attribute | 🔴 Missing |
-| `subscribeToIncoming` | method | 🔴 Missing |
-| `subscribeToOutgoing` | method | 🔴 Missing |
-| `sendOn` | method | 🔴 Missing |
-| `sendOff` | method | 🔴 Missing |
-| `sendBrighten` | method | 🔴 Missing |
-| `sendDim` | method | 🔴 Missing |
-| `sendPreset` | method | 🔴 Missing |
-| `sendExtended` | method | 🔴 Missing |
-| `sendStatusRequest` | method | 🔴 Missing |
-| `sendAllUnitsOff` | method | 🔴 Missing |
-| `sendAllUnitsOn` | method | 🔴 Missing |
-| `sendAllLightsOff` | method | 🔴 Missing |
-| `sendAllLightsOn` | method | 🔴 Missing |
+| `indigo.x10` | attribute | 🟢 Implemented |
+| `subscribeToIncoming` | method | 🔴 Not implemented |
+| `subscribeToOutgoing` | method | 🔴 Not implemented |
+| `sendOn` | method | 🔴 Not implemented |
+| `sendOff` | method | 🔴 Not implemented |
+| `sendBrighten` | method | 🔴 Not implemented |
+| `sendDim` | method | 🔴 Not implemented |
+| `sendPreset` | method | 🔴 Not implemented |
+| `sendExtended` | method | 🔴 Not implemented |
+| `sendStatusRequest` | method | 🔴 Not implemented |
+| `sendAllUnitsOff` | method | 🔴 Not implemented |
+| `sendAllUnitsOn` | method | 🔴 Not implemented |
+| `sendAllLightsOff` | method | 🔴 Not implemented |
+| `sendAllLightsOn` | method | 🔴 Not implemented |
 
 ### `indigo.zwave.*`
 
-Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0%: 0 implemented, 0 partial, 0 not implemented, 0 empty, 11 missing.
+Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 9%: 1 implemented, 0 partial, 10 not implemented, 0 empty, 0 missing.
 
-Stub class `ZWaveInterface`. Not in the mock.
+Stub class `ZWaveInterface`, mocked by `pytest_indigo.indigo.protocols.ZWaveInterface`, found through `indigo.ZWaveInterface`.
 
 | Member | Kind | Status |
 |---|---|---|
-| `indigo.zwave` | attribute | 🔴 Missing |
-| `subscribeToIncoming` | method | 🔴 Missing |
-| `subscribeToOutgoing` | method | 🔴 Missing |
-| `isEnabled` | method | 🔴 Missing |
-| `sendConfigParm` | method | 🔴 Missing |
-| `sendRaw` | method | 🔴 Missing |
-| `enterInclusionMode` | method | 🔴 Missing |
-| `enterExclusionMode` | method | 🔴 Missing |
-| `exitInclusionExclusionMode` | method | 🔴 Missing |
-| `startNetworkOptimize` | method | 🔴 Missing |
-| `stopNetworkOptimize` | method | 🔴 Missing |
+| `indigo.zwave` | attribute | 🟢 Implemented |
+| `subscribeToIncoming` | method | 🔴 Not implemented |
+| `subscribeToOutgoing` | method | 🔴 Not implemented |
+| `isEnabled` | method | 🔴 Not implemented |
+| `sendConfigParm` | method | 🔴 Not implemented |
+| `sendRaw` | method | 🔴 Not implemented |
+| `enterInclusionMode` | method | 🔴 Not implemented |
+| `enterExclusionMode` | method | 🔴 Not implemented |
+| `exitInclusionExclusionMode` | method | 🔴 Not implemented |
+| `startNetworkOptimize` | method | 🔴 Not implemented |
+| `stopNetworkOptimize` | method | 🔴 Not implemented |
 
 ### `indigo.InsteonCmd`
 
-Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0%: 0 implemented, 0 partial, 0 not implemented, 0 empty, 9 missing.
+Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 11%: 1 implemented, 0 partial, 8 not implemented, 0 empty, 0 missing.
 
-Stub class `InsteonCmd`. Not in the mock.
+Stub class `InsteonCmd`, mocked by `pytest_indigo.indigo.protocols.InsteonCmd`, found through `indigo.InsteonCmd`.
 
 | Member | Kind | Status |
 |---|---|---|
-| `indigo.InsteonCmd` | class | 🔴 Missing |
-| `address` | property | 🔴 Missing |
-| `cmdSuccess` | property | 🔴 Missing |
-| `cmdFunc` | property | 🔴 Missing |
-| `cmdValue` | property | 🔴 Missing |
-| `cmdScene` | property | 🔴 Missing |
-| `cmdBytes` | property | 🔴 Missing |
-| `ackValue` | property | 🔴 Missing |
-| `replyBytes` | property | 🔴 Missing |
+| `indigo.InsteonCmd` | class | 🟢 Implemented |
+| `address` | property | 🔴 Not implemented |
+| `cmdSuccess` | property | 🔴 Not implemented |
+| `cmdFunc` | property | 🔴 Not implemented |
+| `cmdValue` | property | 🔴 Not implemented |
+| `cmdScene` | property | 🔴 Not implemented |
+| `cmdBytes` | property | 🔴 Not implemented |
+| `ackValue` | property | 🔴 Not implemented |
+| `replyBytes` | property | 🔴 Not implemented |
 
 ### `indigo.X10Cmd`
 
-Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0%: 0 implemented, 0 partial, 0 not implemented, 0 empty, 11 missing.
+Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 9%: 1 implemented, 0 partial, 10 not implemented, 0 empty, 0 missing.
 
-Stub class `X10Cmd`. Not in the mock.
+Stub class `X10Cmd`, mocked by `pytest_indigo.indigo.protocols.X10Cmd`, found through `indigo.X10Cmd`.
 
 | Member | Kind | Status |
 |---|---|---|
-| `indigo.X10Cmd` | class | 🔴 Missing |
-| `address` | property | 🔴 Missing |
-| `cmdSuccess` | property | 🔴 Missing |
-| `cmdType` | property | 🔴 Missing |
-| `x10Func` | property | 🔴 Missing |
-| `x10DimBrightenVal` | property | 🔴 Missing |
-| `x10PresetVal` | property | 🔴 Missing |
-| `x10ExtendedData` | property | 🔴 Missing |
-| `avFunc` | property | 🔴 Missing |
-| `secFunc` | property | 🔴 Missing |
-| `secCodeId` | property | 🔴 Missing |
+| `indigo.X10Cmd` | class | 🟢 Implemented |
+| `address` | property | 🔴 Not implemented |
+| `cmdSuccess` | property | 🔴 Not implemented |
+| `cmdType` | property | 🔴 Not implemented |
+| `x10Func` | property | 🔴 Not implemented |
+| `x10DimBrightenVal` | property | 🔴 Not implemented |
+| `x10PresetVal` | property | 🔴 Not implemented |
+| `x10ExtendedData` | property | 🔴 Not implemented |
+| `avFunc` | property | 🔴 Not implemented |
+| `secFunc` | property | 🔴 Not implemented |
+| `secCodeId` | property | 🔴 Not implemented |
 
 ## Constants
 
-Coverage: 🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠⬜⁠⬜ 84%: 333 implemented, 0 partial, 0 not implemented, 0 empty, 60 missing.
+Coverage: 🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩 100%: 393 implemented, 0 partial, 0 not implemented, 0 empty, 0 missing.
 
 ### `indigo.kProtocol`
 
@@ -2104,106 +2104,106 @@ Stub class `kDeprecatedTypeId`, mocked by `pytest_indigo.indigo.enums.kDeprecate
 
 ### `indigo.kRelayDeviceSubType`
 
-Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0%: 0 implemented, 0 partial, 0 not implemented, 0 empty, 10 missing.
+Coverage: 🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩 100%: 10 implemented, 0 partial, 0 not implemented, 0 empty, 0 missing.
 
-Stub class `RelayDeviceSubTypes`. Not in the mock.
+Stub class `RelayDeviceSubTypes`, mocked by `pytest_indigo.indigo.enums.RelayDeviceSubTypes`, found through `indigo.RelayDeviceSubTypes`.
 
 | Member | Kind | Status |
 |---|---|---|
-| `indigo.kRelayDeviceSubType` | attribute | 🔴 Missing |
-| `DoorBell` | attribute | 🔴 Missing |
-| `DoorController` | attribute | 🔴 Missing |
-| `GarageController` | attribute | 🔴 Missing |
-| `InLine` | attribute | 🔴 Missing |
-| `Lock` | attribute | 🔴 Missing |
-| `Outlet` | attribute | 🔴 Missing |
-| `PlugIn` | attribute | 🔴 Missing |
-| `Siren` | attribute | 🔴 Missing |
-| `Switch` | attribute | 🔴 Missing |
+| `indigo.kRelayDeviceSubType` | attribute | 🟢 Implemented |
+| `DoorBell` | attribute | 🟢 Implemented |
+| `DoorController` | attribute | 🟢 Implemented |
+| `GarageController` | attribute | 🟢 Implemented |
+| `InLine` | attribute | 🟢 Implemented |
+| `Lock` | attribute | 🟢 Implemented |
+| `Outlet` | attribute | 🟢 Implemented |
+| `PlugIn` | attribute | 🟢 Implemented |
+| `Siren` | attribute | 🟢 Implemented |
+| `Switch` | attribute | 🟢 Implemented |
 
 ### `indigo.kDimmerDeviceSubType`
 
-Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0%: 0 implemented, 0 partial, 0 not implemented, 0 empty, 11 missing.
+Coverage: 🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩 100%: 11 implemented, 0 partial, 0 not implemented, 0 empty, 0 missing.
 
-Stub class `DimmerDeviceSubTypes`. Not in the mock.
+Stub class `DimmerDeviceSubTypes`, mocked by `pytest_indigo.indigo.enums.DimmerDeviceSubTypes`, found through `indigo.DimmerDeviceSubTypes`.
 
 | Member | Kind | Status |
 |---|---|---|
-| `indigo.kDimmerDeviceSubType` | attribute | 🔴 Missing |
-| `Blind` | attribute | 🔴 Missing |
-| `Bulb` | attribute | 🔴 Missing |
-| `ColorBulb` | attribute | 🔴 Missing |
-| `ColorDimmer` | attribute | 🔴 Missing |
-| `Dimmer` | attribute | 🔴 Missing |
-| `Fan` | attribute | 🔴 Missing |
-| `InLine` | attribute | 🔴 Missing |
-| `Outlet` | attribute | 🔴 Missing |
-| `PlugIn` | attribute | 🔴 Missing |
-| `Valve` | attribute | 🔴 Missing |
+| `indigo.kDimmerDeviceSubType` | attribute | 🟢 Implemented |
+| `Blind` | attribute | 🟢 Implemented |
+| `Bulb` | attribute | 🟢 Implemented |
+| `ColorBulb` | attribute | 🟢 Implemented |
+| `ColorDimmer` | attribute | 🟢 Implemented |
+| `Dimmer` | attribute | 🟢 Implemented |
+| `Fan` | attribute | 🟢 Implemented |
+| `InLine` | attribute | 🟢 Implemented |
+| `Outlet` | attribute | 🟢 Implemented |
+| `PlugIn` | attribute | 🟢 Implemented |
+| `Valve` | attribute | 🟢 Implemented |
 
 ### `indigo.kSensorDeviceSubType`
 
-Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0%: 0 implemented, 0 partial, 0 not implemented, 0 empty, 20 missing.
+Coverage: 🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩 100%: 20 implemented, 0 partial, 0 not implemented, 0 empty, 0 missing.
 
-Stub class `SensorDeviceSubTypes`. Not in the mock.
+Stub class `SensorDeviceSubTypes`, mocked by `pytest_indigo.indigo.enums.SensorDeviceSubTypes`, found through `indigo.SensorDeviceSubTypes`.
 
 | Member | Kind | Status |
 |---|---|---|
-| `indigo.kSensorDeviceSubType` | attribute | 🔴 Missing |
-| `Analog` | attribute | 🔴 Missing |
-| `Binary` | attribute | 🔴 Missing |
-| `CO` | attribute | 🔴 Missing |
-| `DoorWindow` | attribute | 🔴 Missing |
-| `GasLeak` | attribute | 🔴 Missing |
-| `GlassBreak` | attribute | 🔴 Missing |
-| `Humidity` | attribute | 🔴 Missing |
-| `Illuminance` | attribute | 🔴 Missing |
-| `Motion` | attribute | 🔴 Missing |
-| `Presence` | attribute | 🔴 Missing |
-| `Pressure` | attribute | 🔴 Missing |
-| `Smoke` | attribute | 🔴 Missing |
-| `Tamper` | attribute | 🔴 Missing |
-| `Temperature` | attribute | 🔴 Missing |
-| `UV` | attribute | 🔴 Missing |
-| `Vibration` | attribute | 🔴 Missing |
-| `Voltage` | attribute | 🔴 Missing |
-| `WaterLeak` | attribute | 🔴 Missing |
-| `Zone` | attribute | 🔴 Missing |
+| `indigo.kSensorDeviceSubType` | attribute | 🟢 Implemented |
+| `Analog` | attribute | 🟢 Implemented |
+| `Binary` | attribute | 🟢 Implemented |
+| `CO` | attribute | 🟢 Implemented |
+| `DoorWindow` | attribute | 🟢 Implemented |
+| `GasLeak` | attribute | 🟢 Implemented |
+| `GlassBreak` | attribute | 🟢 Implemented |
+| `Humidity` | attribute | 🟢 Implemented |
+| `Illuminance` | attribute | 🟢 Implemented |
+| `Motion` | attribute | 🟢 Implemented |
+| `Presence` | attribute | 🟢 Implemented |
+| `Pressure` | attribute | 🟢 Implemented |
+| `Smoke` | attribute | 🟢 Implemented |
+| `Tamper` | attribute | 🟢 Implemented |
+| `Temperature` | attribute | 🟢 Implemented |
+| `UV` | attribute | 🟢 Implemented |
+| `Vibration` | attribute | 🟢 Implemented |
+| `Voltage` | attribute | 🟢 Implemented |
+| `WaterLeak` | attribute | 🟢 Implemented |
+| `Zone` | attribute | 🟢 Implemented |
 
 ### `indigo.kDeviceSubType`
 
-Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0%: 0 implemented, 0 partial, 0 not implemented, 0 empty, 15 missing.
+Coverage: 🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩 100%: 15 implemented, 0 partial, 0 not implemented, 0 empty, 0 missing.
 
-Stub class `DeviceSubTypes`. Not in the mock.
+Stub class `DeviceSubTypes`, mocked by `pytest_indigo.indigo.enums.DeviceSubTypes`, found through `indigo.DeviceSubTypes`.
 
 | Member | Kind | Status |
 |---|---|---|
-| `indigo.kDeviceSubType` | attribute | 🔴 Missing |
-| `AlarmSystem` | attribute | 🔴 Missing |
-| `Amplifier` | attribute | 🔴 Missing |
-| `Automobile` | attribute | 🔴 Missing |
-| `Camera` | attribute | 🔴 Missing |
-| `Keypad` | attribute | 🔴 Missing |
-| `Mobile` | attribute | 🔴 Missing |
-| `Remote` | attribute | 🔴 Missing |
-| `Robot` | attribute | 🔴 Missing |
-| `Security` | attribute | 🔴 Missing |
-| `Speaker` | attribute | 🔴 Missing |
-| `Streaming` | attribute | 🔴 Missing |
-| `Television` | attribute | 🔴 Missing |
-| `Weather` | attribute | 🔴 Missing |
-| `Other` | attribute | 🔴 Missing |
+| `indigo.kDeviceSubType` | attribute | 🟢 Implemented |
+| `AlarmSystem` | attribute | 🟢 Implemented |
+| `Amplifier` | attribute | 🟢 Implemented |
+| `Automobile` | attribute | 🟢 Implemented |
+| `Camera` | attribute | 🟢 Implemented |
+| `Keypad` | attribute | 🟢 Implemented |
+| `Mobile` | attribute | 🟢 Implemented |
+| `Remote` | attribute | 🟢 Implemented |
+| `Robot` | attribute | 🟢 Implemented |
+| `Security` | attribute | 🟢 Implemented |
+| `Speaker` | attribute | 🟢 Implemented |
+| `Streaming` | attribute | 🟢 Implemented |
+| `Television` | attribute | 🟢 Implemented |
+| `Weather` | attribute | 🟢 Implemented |
+| `Other` | attribute | 🟢 Implemented |
 
 ### `indigo.kPluginDebugMode_*`
 
-Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0%: 0 implemented, 0 partial, 0 not implemented, 0 empty, 4 missing.
+Coverage: 🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩 100%: 4 implemented, 0 partial, 0 not implemented, 0 empty, 0 missing.
 
 | Member | Kind | Status |
 |---|---|---|
-| `indigo.kPluginDebugMode_none` | attribute | 🔴 Missing |
-| `indigo.kPluginDebugMode_debugPdb` | attribute | 🔴 Missing |
-| `indigo.kPluginDebugMode_debugPudb` | attribute | 🔴 Missing |
-| `indigo.kPluginDebugMode_debugPyCharm` | attribute | 🔴 Missing |
+| `indigo.kPluginDebugMode_none` | attribute | 🟢 Implemented |
+| `indigo.kPluginDebugMode_debugPdb` | attribute | 🟢 Implemented |
+| `indigo.kPluginDebugMode_debugPudb` | attribute | 🟢 Implemented |
+| `indigo.kPluginDebugMode_debugPyCharm` | attribute | 🟢 Implemented |
 
 ## Dict and List
 
@@ -2234,331 +2234,329 @@ Stub class `List`, mocked by `pytest_indigo.indigo.collections.List`, found thro
 
 ## Utilities
 
-Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0%: 0 implemented, 0 partial, 0 not implemented, 0 empty, 167 missing.
+Coverage: 🟨⁠🟨⁠🟨⁠🟨⁠🟨⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 50%: 84 implemented, 0 partial, 83 not implemented, 0 empty, 0 missing.
 
 ### `indigo.utils.*`
 
-Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0%: 0 implemented, 0 partial, 0 not implemented, 0 empty, 19 missing.
-
-Not in the mock.
+Coverage: 🟨⁠🟨⁠🟨⁠🟨⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 42%: 8 implemented, 0 partial, 11 not implemented, 0 empty, 0 missing.
 
 | Member | Kind | Status |
 |---|---|---|
-| `indigo.utils` | module | 🔴 Missing |
-| `indigo.utils.IndigoJSONEncoder` | attribute | 🔴 Missing |
-| `indigo.utils.BOOL_MAP_TRUE` | attribute | 🔴 Missing |
-| `indigo.utils.BOOL_MAP_FALSE` | attribute | 🔴 Missing |
-| `indigo.utils.is_int` | method | 🔴 Missing |
-| `indigo.utils.str_to_bool` | method | 🔴 Missing |
-| `indigo.utils.reverse_bool_str_value` | method | 🔴 Missing |
-| `indigo.utils.validate_email_address` | method | 🔴 Missing |
-| `indigo.utils.image_file_exists` | method | 🔴 Missing |
-| `indigo.utils.get_image_path_simple` | method | 🔴 Missing |
-| `indigo.utils.get_image_path_with_resolver` | method | 🔴 Missing |
-| `indigo.utils.FILE_EXTENSION_MIME_MAP` | attribute | 🔴 Missing |
-| `indigo.utils.return_static_file` | method | 🔴 Missing |
-| `indigo.utils.CAPTION_BUFFER_SPACE` | attribute | 🔴 Missing |
-| `indigo.utils.FULL_PAGE_FLAGS` | attribute | 🔴 Missing |
-| `indigo.utils.PAGE_STATUS_FLAGS` | attribute | 🔴 Missing |
-| `indigo.utils.calc_getPage_flags` | method | 🔴 Missing |
-| `indigo.utils.get_next_integer_step` | method | 🔴 Missing |
-| `indigo.utils.get_shared_module_list` | method | 🔴 Missing |
+| `indigo.utils` | module | 🟢 Implemented |
+| `indigo.utils.IndigoJSONEncoder` | attribute | 🟢 Implemented |
+| `indigo.utils.BOOL_MAP_TRUE` | attribute | 🟢 Implemented |
+| `indigo.utils.BOOL_MAP_FALSE` | attribute | 🟢 Implemented |
+| `indigo.utils.is_int` | method | 🔴 Not implemented |
+| `indigo.utils.str_to_bool` | method | 🔴 Not implemented |
+| `indigo.utils.reverse_bool_str_value` | method | 🔴 Not implemented |
+| `indigo.utils.validate_email_address` | method | 🔴 Not implemented |
+| `indigo.utils.image_file_exists` | method | 🔴 Not implemented |
+| `indigo.utils.get_image_path_simple` | method | 🔴 Not implemented |
+| `indigo.utils.get_image_path_with_resolver` | method | 🔴 Not implemented |
+| `indigo.utils.FILE_EXTENSION_MIME_MAP` | attribute | 🟢 Implemented |
+| `indigo.utils.return_static_file` | method | 🔴 Not implemented |
+| `indigo.utils.CAPTION_BUFFER_SPACE` | attribute | 🟢 Implemented |
+| `indigo.utils.FULL_PAGE_FLAGS` | attribute | 🟢 Implemented |
+| `indigo.utils.PAGE_STATUS_FLAGS` | attribute | 🟢 Implemented |
+| `indigo.utils.calc_getPage_flags` | method | 🔴 Not implemented |
+| `indigo.utils.get_next_integer_step` | method | 🔴 Not implemented |
+| `indigo.utils.get_shared_module_list` | method | 🔴 Not implemented |
 
 ### `indigo.utils.JSONDateEncoder`
 
-Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0%: 0 implemented, 0 partial, 0 not implemented, 0 empty, 2 missing.
+Coverage: 🟨⁠🟨⁠🟨⁠🟨⁠🟨⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 50%: 1 implemented, 0 partial, 1 not implemented, 0 empty, 0 missing.
 
-Stub class `utils.JSONDateEncoder`. Not in the mock.
+Stub class `utils.JSONDateEncoder`, mocked by `pytest_indigo.indigo.utils.JSONDateEncoder`, found through `indigo.utils.JSONDateEncoder`.
 
 | Member | Kind | Status |
 |---|---|---|
-| `indigo.utils.JSONDateEncoder` | class | 🔴 Missing |
-| `default` | method | 🔴 Missing |
+| `indigo.utils.JSONDateEncoder` | class | 🟢 Implemented |
+| `default` | method | 🔴 Not implemented |
 
 ### `indigo.utils.ValidationError`
 
-Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0%: 0 implemented, 0 partial, 0 not implemented, 0 empty, 9 missing.
+Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 11%: 1 implemented, 0 partial, 8 not implemented, 0 empty, 0 missing.
 
-Stub class `utils.ValidationError`. Not in the mock.
+Stub class `utils.ValidationError`, mocked by `pytest_indigo.indigo.utils.ValidationError`, found through `indigo.utils.ValidationError`.
 
 | Member | Kind | Status |
 |---|---|---|
-| `indigo.utils.ValidationError` | class | 🔴 Missing |
-| `error_message` | attribute | 🔴 Missing |
-| `error_state_str` | attribute | 🔴 Missing |
-| `error_dict` | attribute | 🔴 Missing |
-| `__init__` | method | 🔴 Missing |
-| `add_error` | method | 🔴 Missing |
-| `remove_error` | method | 🔴 Missing |
-| `raise_if_errors` | method | 🔴 Missing |
-| `__iter__` | method | 🔴 Missing |
+| `indigo.utils.ValidationError` | class | 🟢 Implemented |
+| `error_message` | attribute | 🔴 Not implemented |
+| `error_state_str` | attribute | 🔴 Not implemented |
+| `error_dict` | attribute | 🔴 Not implemented |
+| `__init__` | method | 🔴 Not implemented |
+| `add_error` | method | 🔴 Not implemented |
+| `remove_error` | method | 🔴 Not implemented |
+| `raise_if_errors` | method | 🔴 Not implemented |
+| `__iter__` | method | 🔴 Not implemented |
 
 ### `indigo.utils.Size`
 
-Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0%: 0 implemented, 0 partial, 0 not implemented, 0 empty, 4 missing.
+Coverage: 🟨⁠🟨⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 25%: 1 implemented, 0 partial, 3 not implemented, 0 empty, 0 missing.
 
-Stub class `utils.Size`. Not in the mock.
+Stub class `utils.Size`, mocked by `pytest_indigo.indigo.utils.Size`, found through `indigo.utils.Size`.
 
 | Member | Kind | Status |
 |---|---|---|
-| `indigo.utils.Size` | class | 🔴 Missing |
-| `width` | attribute | 🔴 Missing |
-| `height` | attribute | 🔴 Missing |
-| `__init__` | method | 🔴 Missing |
+| `indigo.utils.Size` | class | 🟢 Implemented |
+| `width` | attribute | 🔴 Not implemented |
+| `height` | attribute | 🔴 Not implemented |
+| `__init__` | method | 🔴 Not implemented |
 
 ### `indigo.utils.Point`
 
-Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0%: 0 implemented, 0 partial, 0 not implemented, 0 empty, 4 missing.
+Coverage: 🟨⁠🟨⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 25%: 1 implemented, 0 partial, 3 not implemented, 0 empty, 0 missing.
 
-Stub class `utils.Point`. Not in the mock.
+Stub class `utils.Point`, mocked by `pytest_indigo.indigo.utils.Point`, found through `indigo.utils.Point`.
 
 | Member | Kind | Status |
 |---|---|---|
-| `indigo.utils.Point` | class | 🔴 Missing |
-| `x` | attribute | 🔴 Missing |
-| `y` | attribute | 🔴 Missing |
-| `__init__` | method | 🔴 Missing |
+| `indigo.utils.Point` | class | 🟢 Implemented |
+| `x` | attribute | 🔴 Not implemented |
+| `y` | attribute | 🔴 Not implemented |
+| `__init__` | method | 🔴 Not implemented |
 
 ### `indigo.utils.RGBColor`
 
-Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0%: 0 implemented, 0 partial, 0 not implemented, 0 empty, 6 missing.
+Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 16%: 1 implemented, 0 partial, 5 not implemented, 0 empty, 0 missing.
 
-Stub class `utils.RGBColor`. Not in the mock.
+Stub class `utils.RGBColor`, mocked by `pytest_indigo.indigo.utils.RGBColor`, found through `indigo.utils.RGBColor`.
 
 | Member | Kind | Status |
 |---|---|---|
-| `indigo.utils.RGBColor` | class | 🔴 Missing |
-| `red` | attribute | 🔴 Missing |
-| `green` | attribute | 🔴 Missing |
-| `blue` | attribute | 🔴 Missing |
-| `__init__` | method | 🔴 Missing |
-| `__str__` | method | 🔴 Missing |
+| `indigo.utils.RGBColor` | class | 🟢 Implemented |
+| `red` | attribute | 🔴 Not implemented |
+| `green` | attribute | 🔴 Not implemented |
+| `blue` | attribute | 🔴 Not implemented |
+| `__init__` | method | 🔴 Not implemented |
+| `__str__` | method | 🔴 Not implemented |
 
 ### `indigo.utils.ControlPageBaseEnum`
 
-Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0%: 0 implemented, 0 partial, 0 not implemented, 0 empty, 2 missing.
+Coverage: 🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩 100%: 2 implemented, 0 partial, 0 not implemented, 0 empty, 0 missing.
 
-Stub class `utils.ControlPageBaseEnum`. Not in the mock.
+Stub class `utils.ControlPageBaseEnum`, mocked by `pytest_indigo.indigo.utils.ControlPageBaseEnum`, found through `indigo.utils.ControlPageBaseEnum`.
 
 | Member | Kind | Status |
 |---|---|---|
-| `indigo.utils.ControlPageBaseEnum` | class | 🔴 Missing |
-| `__str__` | method | 🔴 Missing |
+| `indigo.utils.ControlPageBaseEnum` | class | 🟢 Implemented |
+| `__str__` | method | 🟢 Implemented |
 
 ### `indigo.utils.CaptionPlacementEnum`
 
-Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0%: 0 implemented, 0 partial, 0 not implemented, 0 empty, 6 missing.
+Coverage: 🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩 100%: 6 implemented, 0 partial, 0 not implemented, 0 empty, 0 missing.
 
-Stub class `utils.CaptionPlacementEnum`. Not in the mock.
+Stub class `utils.CaptionPlacementEnum`, mocked by `pytest_indigo.indigo.utils.CaptionPlacementEnum`, found through `indigo.utils.CaptionPlacementEnum`.
 
 Also has the members of [`indigo.utils.ControlPageBaseEnum`](#indigoutilscontrolpagebaseenum).
 
 | Member | Kind | Status |
 |---|---|---|
-| `indigo.utils.CaptionPlacementEnum` | class | 🔴 Missing |
-| `CENTER_ABOVE_IMAGE` | attribute | 🔴 Missing |
-| `CENTER_ON_IMAGE` | attribute | 🔴 Missing |
-| `CENTER_BELOW_IMAGE` | attribute | 🔴 Missing |
-| `LEFT_OF_IMAGE` | attribute | 🔴 Missing |
-| `RIGHT_OF_IMAGE` | attribute | 🔴 Missing |
+| `indigo.utils.CaptionPlacementEnum` | class | 🟢 Implemented |
+| `CENTER_ABOVE_IMAGE` | attribute | 🟢 Implemented |
+| `CENTER_ON_IMAGE` | attribute | 🟢 Implemented |
+| `CENTER_BELOW_IMAGE` | attribute | 🟢 Implemented |
+| `LEFT_OF_IMAGE` | attribute | 🟢 Implemented |
+| `RIGHT_OF_IMAGE` | attribute | 🟢 Implemented |
 
 ### `indigo.utils.PageElementTypeEnum`
 
-Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0%: 0 implemented, 0 partial, 0 not implemented, 0 empty, 12 missing.
+Coverage: 🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩 100%: 12 implemented, 0 partial, 0 not implemented, 0 empty, 0 missing.
 
-Stub class `utils.PageElementTypeEnum`. Not in the mock.
+Stub class `utils.PageElementTypeEnum`, mocked by `pytest_indigo.indigo.utils.PageElementTypeEnum`, found through `indigo.utils.PageElementTypeEnum`.
 
 Also has the members of [`indigo.utils.ControlPageBaseEnum`](#indigoutilscontrolpagebaseenum).
 
 | Member | Kind | Status |
 |---|---|---|
-| `indigo.utils.PageElementTypeEnum` | class | 🔴 Missing |
-| `NONE` | attribute | 🔴 Missing |
-| `DEVICE_CONTROL` | attribute | 🔴 Missing |
-| `VARIABLE_CONTROL` | attribute | 🔴 Missing |
-| `VIDEO_CONTROL` | attribute | 🔴 Missing |
-| `ACTION_GROUP_CONTROL` | attribute | 🔴 Missing |
-| `CONTROL_PAGE_CONTROL` | attribute | 🔴 Missing |
-| `FOLDER_FILTER_CONTROL` | attribute | 🔴 Missing |
-| `IMAGE_TEXT_CONTROL` | attribute | 🔴 Missing |
-| `REFRESHING_IMAGE_CONTROL` | attribute | 🔴 Missing |
-| `SERVER_STATUS_CONTROL` | attribute | 🔴 Missing |
-| `SERVER_ICON_CONTROL` | attribute | 🔴 Missing |
+| `indigo.utils.PageElementTypeEnum` | class | 🟢 Implemented |
+| `NONE` | attribute | 🟢 Implemented |
+| `DEVICE_CONTROL` | attribute | 🟢 Implemented |
+| `VARIABLE_CONTROL` | attribute | 🟢 Implemented |
+| `VIDEO_CONTROL` | attribute | 🟢 Implemented |
+| `ACTION_GROUP_CONTROL` | attribute | 🟢 Implemented |
+| `CONTROL_PAGE_CONTROL` | attribute | 🟢 Implemented |
+| `FOLDER_FILTER_CONTROL` | attribute | 🟢 Implemented |
+| `IMAGE_TEXT_CONTROL` | attribute | 🟢 Implemented |
+| `REFRESHING_IMAGE_CONTROL` | attribute | 🟢 Implemented |
+| `SERVER_STATUS_CONTROL` | attribute | 🟢 Implemented |
+| `SERVER_ICON_CONTROL` | attribute | 🟢 Implemented |
 
 ### `indigo.utils.TextAlignmentTypeEnum`
 
-Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0%: 0 implemented, 0 partial, 0 not implemented, 0 empty, 4 missing.
+Coverage: 🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩 100%: 4 implemented, 0 partial, 0 not implemented, 0 empty, 0 missing.
 
-Stub class `utils.TextAlignmentTypeEnum`. Not in the mock.
+Stub class `utils.TextAlignmentTypeEnum`, mocked by `pytest_indigo.indigo.utils.TextAlignmentTypeEnum`, found through `indigo.utils.TextAlignmentTypeEnum`.
 
 Also has the members of [`indigo.utils.ControlPageBaseEnum`](#indigoutilscontrolpagebaseenum).
 
 | Member | Kind | Status |
 |---|---|---|
-| `indigo.utils.TextAlignmentTypeEnum` | class | 🔴 Missing |
-| `LEFT` | attribute | 🔴 Missing |
-| `RIGHT` | attribute | 🔴 Missing |
-| `CENTER` | attribute | 🔴 Missing |
+| `indigo.utils.TextAlignmentTypeEnum` | class | 🟢 Implemented |
+| `LEFT` | attribute | 🟢 Implemented |
+| `RIGHT` | attribute | 🟢 Implemented |
+| `CENTER` | attribute | 🟢 Implemented |
 
 ### `indigo.utils.FontTypeEnum`
 
-Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0%: 0 implemented, 0 partial, 0 not implemented, 0 empty, 17 missing.
+Coverage: 🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠⬜ 94%: 16 implemented, 0 partial, 1 not implemented, 0 empty, 0 missing.
 
-Stub class `utils.FontTypeEnum`. Not in the mock.
+Stub class `utils.FontTypeEnum`, mocked by `pytest_indigo.indigo.utils.FontTypeEnum`, found through `indigo.utils.FontTypeEnum`.
 
 Also has the members of [`indigo.utils.ControlPageBaseEnum`](#indigoutilscontrolpagebaseenum).
 
 | Member | Kind | Status |
 |---|---|---|
-| `indigo.utils.FontTypeEnum` | class | 🔴 Missing |
-| `ARIAL` | attribute | 🔴 Missing |
-| `ARIAL_BLACK` | attribute | 🔴 Missing |
-| `VERDANA` | attribute | 🔴 Missing |
-| `IMPACT` | attribute | 🔴 Missing |
-| `LATO_LIGHT` | attribute | 🔴 Missing |
-| `LATO_LIGHT_ITALIC` | attribute | 🔴 Missing |
-| `LATO_MEDIUM` | attribute | 🔴 Missing |
-| `LATO_MEDIUM_ITALIC` | attribute | 🔴 Missing |
-| `LATO_HEAVY` | attribute | 🔴 Missing |
-| `LATO_HEAVY_ITALIC` | attribute | 🔴 Missing |
-| `GEORGIA` | attribute | 🔴 Missing |
-| `TIMES_NEW_ROMAN` | attribute | 🔴 Missing |
-| `COURIER_NEW` | attribute | 🔴 Missing |
-| `MONOCO_NEW` | attribute | 🔴 Missing |
-| `COMIC_SANS` | attribute | 🔴 Missing |
-| `as_css_string` | property | 🔴 Missing |
+| `indigo.utils.FontTypeEnum` | class | 🟢 Implemented |
+| `ARIAL` | attribute | 🟢 Implemented |
+| `ARIAL_BLACK` | attribute | 🟢 Implemented |
+| `VERDANA` | attribute | 🟢 Implemented |
+| `IMPACT` | attribute | 🟢 Implemented |
+| `LATO_LIGHT` | attribute | 🟢 Implemented |
+| `LATO_LIGHT_ITALIC` | attribute | 🟢 Implemented |
+| `LATO_MEDIUM` | attribute | 🟢 Implemented |
+| `LATO_MEDIUM_ITALIC` | attribute | 🟢 Implemented |
+| `LATO_HEAVY` | attribute | 🟢 Implemented |
+| `LATO_HEAVY_ITALIC` | attribute | 🟢 Implemented |
+| `GEORGIA` | attribute | 🟢 Implemented |
+| `TIMES_NEW_ROMAN` | attribute | 🟢 Implemented |
+| `COURIER_NEW` | attribute | 🟢 Implemented |
+| `MONOCO_NEW` | attribute | 🟢 Implemented |
+| `COMIC_SANS` | attribute | 🟢 Implemented |
+| `as_css_string` | property | 🔴 Not implemented |
 
 ### `indigo.utils.ClientActionTypeEnum`
 
-Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0%: 0 implemented, 0 partial, 0 not implemented, 0 empty, 8 missing.
+Coverage: 🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩 100%: 8 implemented, 0 partial, 0 not implemented, 0 empty, 0 missing.
 
-Stub class `utils.ClientActionTypeEnum`. Not in the mock.
+Stub class `utils.ClientActionTypeEnum`, mocked by `pytest_indigo.indigo.utils.ClientActionTypeEnum`, found through `indigo.utils.ClientActionTypeEnum`.
 
 | Member | Kind | Status |
 |---|---|---|
-| `indigo.utils.ClientActionTypeEnum` | class | 🔴 Missing |
-| `NONE` | attribute | 🔴 Missing |
-| `POPUP_CONTROLS` | attribute | 🔴 Missing |
-| `LINK_TO_CONTROL_PAGE_NAVIGATE` | attribute | 🔴 Missing |
-| `EXTERNAL_URL` | attribute | 🔴 Missing |
-| `CONTROL_PAGE_REPLACE` | attribute | 🔴 Missing |
-| `PREVIOUS_PAGE` | attribute | 🔴 Missing |
-| `CONTROL_PAGE_LIST` | attribute | 🔴 Missing |
+| `indigo.utils.ClientActionTypeEnum` | class | 🟢 Implemented |
+| `NONE` | attribute | 🟢 Implemented |
+| `POPUP_CONTROLS` | attribute | 🟢 Implemented |
+| `LINK_TO_CONTROL_PAGE_NAVIGATE` | attribute | 🟢 Implemented |
+| `EXTERNAL_URL` | attribute | 🟢 Implemented |
+| `CONTROL_PAGE_REPLACE` | attribute | 🟢 Implemented |
+| `PREVIOUS_PAGE` | attribute | 🟢 Implemented |
+| `CONTROL_PAGE_LIST` | attribute | 🟢 Implemented |
 
 ### `indigo.utils.ServerActionClassEnum`
 
-Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0%: 0 implemented, 0 partial, 0 not implemented, 0 empty, 21 missing.
+Coverage: 🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩 100%: 21 implemented, 0 partial, 0 not implemented, 0 empty, 0 missing.
 
-Stub class `utils.ServerActionClassEnum`. Not in the mock.
+Stub class `utils.ServerActionClassEnum`, mocked by `pytest_indigo.indigo.utils.ServerActionClassEnum`, found through `indigo.utils.ServerActionClassEnum`.
 
 | Member | Kind | Status |
 |---|---|---|
-| `indigo.utils.ServerActionClassEnum` | class | 🔴 Missing |
-| `BASE` | attribute | 🔴 Missing |
-| `CONTROL_DEVICES` | attribute | 🔴 Missing |
-| `CONTROL_SPRINKLER` | attribute | 🔴 Missing |
-| `CONTROL_THERMOSTAT` | attribute | 🔴 Missing |
-| `CONTROL_IO` | attribute | 🔴 Missing |
-| `CONTROL_IR` | attribute | 🔴 Missing |
-| `CONTROL_VIDEO` | attribute | 🔴 Missing |
-| `CONTROL_SPEED_CONTROL` | attribute | 🔴 Missing |
-| `CONTROL_SENSOR` | attribute | 🔴 Missing |
-| `CONTROL_GENERAL` | attribute | 🔴 Missing |
-| `EXECUTE_GROUP` | attribute | 🔴 Missing |
-| `EXECUTE_SCRIPT` | attribute | 🔴 Missing |
-| `EXECUTE_SCENE` | attribute | 🔴 Missing |
-| `ENABLE_DISABLE` | attribute | 🔴 Missing |
-| `MODIFY_VARIABLE` | attribute | 🔴 Missing |
-| `REMOVE_DELAYED_ACTIONS` | attribute | 🔴 Missing |
-| `SEND_EMAIL` | attribute | 🔴 Missing |
-| `RESET_INTERFACE_CONN` | attribute | 🔴 Missing |
-| `PLUGIN` | attribute | 🔴 Missing |
-| `IS_MULTIPLE` | attribute | 🔴 Missing |
+| `indigo.utils.ServerActionClassEnum` | class | 🟢 Implemented |
+| `BASE` | attribute | 🟢 Implemented |
+| `CONTROL_DEVICES` | attribute | 🟢 Implemented |
+| `CONTROL_SPRINKLER` | attribute | 🟢 Implemented |
+| `CONTROL_THERMOSTAT` | attribute | 🟢 Implemented |
+| `CONTROL_IO` | attribute | 🟢 Implemented |
+| `CONTROL_IR` | attribute | 🟢 Implemented |
+| `CONTROL_VIDEO` | attribute | 🟢 Implemented |
+| `CONTROL_SPEED_CONTROL` | attribute | 🟢 Implemented |
+| `CONTROL_SENSOR` | attribute | 🟢 Implemented |
+| `CONTROL_GENERAL` | attribute | 🟢 Implemented |
+| `EXECUTE_GROUP` | attribute | 🟢 Implemented |
+| `EXECUTE_SCRIPT` | attribute | 🟢 Implemented |
+| `EXECUTE_SCENE` | attribute | 🟢 Implemented |
+| `ENABLE_DISABLE` | attribute | 🟢 Implemented |
+| `MODIFY_VARIABLE` | attribute | 🟢 Implemented |
+| `REMOVE_DELAYED_ACTIONS` | attribute | 🟢 Implemented |
+| `SEND_EMAIL` | attribute | 🟢 Implemented |
+| `RESET_INTERFACE_CONN` | attribute | 🟢 Implemented |
+| `PLUGIN` | attribute | 🟢 Implemented |
+| `IS_MULTIPLE` | attribute | 🟢 Implemented |
 
 ### `indigo.utils.PageElement`
 
-Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0%: 0 implemented, 0 partial, 0 not implemented, 0 empty, 36 missing.
+Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 2%: 1 implemented, 0 partial, 35 not implemented, 0 empty, 0 missing.
 
-Stub class `utils.PageElement`. Not in the mock.
+Stub class `utils.PageElement`, mocked by `pytest_indigo.indigo.utils.PageElement`, found through `indigo.utils.PageElement`.
 
 | Member | Kind | Status |
 |---|---|---|
-| `indigo.utils.PageElement` | class | 🔴 Missing |
-| `element_type` | attribute | 🔴 Missing |
-| `position` | attribute | 🔴 Missing |
-| `size` | attribute | 🔴 Missing |
-| `caption_name` | attribute | 🔴 Missing |
-| `caption_placement` | attribute | 🔴 Missing |
-| `caption_font_type` | attribute | 🔴 Missing |
-| `caption_font_color` | attribute | 🔴 Missing |
-| `caption_font_size` | attribute | 🔴 Missing |
-| `caption_current_size` | attribute | 🔴 Missing |
-| `caption_wraps` | attribute | 🔴 Missing |
-| `caption_pos_style` | attribute | 🔴 Missing |
-| `show_state_image` | attribute | 🔴 Missing |
-| `show_state_text` | attribute | 🔴 Missing |
-| `state_text_alignment` | attribute | 🔴 Missing |
-| `state_text_font` | attribute | 🔴 Missing |
-| `state_text_font_color` | attribute | 🔴 Missing |
-| `state_text_font_size` | attribute | 🔴 Missing |
-| `image_filename` | attribute | 🔴 Missing |
-| `image_file_url` | attribute | 🔴 Missing |
-| `image_filename_needs_resolver` | attribute | 🔴 Missing |
-| `image_refresh_duration` | attribute | 🔴 Missing |
-| `target_elem_id` | attribute | 🔴 Missing |
-| `target_elem_name` | attribute | 🔴 Missing |
-| `target_elem_sub_key` | attribute | 🔴 Missing |
-| `value_long` | attribute | 🔴 Missing |
-| `value_raw` | attribute | 🔴 Missing |
-| `control_index` | attribute | 🔴 Missing |
-| `client_action_type` | attribute | 🔴 Missing |
-| `server_action_class` | attribute | 🔴 Missing |
-| `action_link_target` | attribute | 🔴 Missing |
-| `action_link_target_id` | attribute | 🔴 Missing |
-| `action_link_opens_new_window` | attribute | 🔴 Missing |
-| `action_link_href_target` | attribute | 🔴 Missing |
-| `popup_control_path` | attribute | 🔴 Missing |
-| `__init__` | method | 🔴 Missing |
+| `indigo.utils.PageElement` | class | 🟢 Implemented |
+| `element_type` | attribute | 🔴 Not implemented |
+| `position` | attribute | 🔴 Not implemented |
+| `size` | attribute | 🔴 Not implemented |
+| `caption_name` | attribute | 🔴 Not implemented |
+| `caption_placement` | attribute | 🔴 Not implemented |
+| `caption_font_type` | attribute | 🔴 Not implemented |
+| `caption_font_color` | attribute | 🔴 Not implemented |
+| `caption_font_size` | attribute | 🔴 Not implemented |
+| `caption_current_size` | attribute | 🔴 Not implemented |
+| `caption_wraps` | attribute | 🔴 Not implemented |
+| `caption_pos_style` | attribute | 🔴 Not implemented |
+| `show_state_image` | attribute | 🔴 Not implemented |
+| `show_state_text` | attribute | 🔴 Not implemented |
+| `state_text_alignment` | attribute | 🔴 Not implemented |
+| `state_text_font` | attribute | 🔴 Not implemented |
+| `state_text_font_color` | attribute | 🔴 Not implemented |
+| `state_text_font_size` | attribute | 🔴 Not implemented |
+| `image_filename` | attribute | 🔴 Not implemented |
+| `image_file_url` | attribute | 🔴 Not implemented |
+| `image_filename_needs_resolver` | attribute | 🔴 Not implemented |
+| `image_refresh_duration` | attribute | 🔴 Not implemented |
+| `target_elem_id` | attribute | 🔴 Not implemented |
+| `target_elem_name` | attribute | 🔴 Not implemented |
+| `target_elem_sub_key` | attribute | 🔴 Not implemented |
+| `value_long` | attribute | 🔴 Not implemented |
+| `value_raw` | attribute | 🔴 Not implemented |
+| `control_index` | attribute | 🔴 Not implemented |
+| `client_action_type` | attribute | 🔴 Not implemented |
+| `server_action_class` | attribute | 🔴 Not implemented |
+| `action_link_target` | attribute | 🔴 Not implemented |
+| `action_link_target_id` | attribute | 🔴 Not implemented |
+| `action_link_opens_new_window` | attribute | 🔴 Not implemented |
+| `action_link_href_target` | attribute | 🔴 Not implemented |
+| `popup_control_path` | attribute | 🔴 Not implemented |
+| `__init__` | method | 🔴 Not implemented |
 
 ### `indigo.utils.DetailControlPage`
 
-Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0%: 0 implemented, 0 partial, 0 not implemented, 0 empty, 17 missing.
+Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 5%: 1 implemented, 0 partial, 16 not implemented, 0 empty, 0 missing.
 
-Stub class `utils.DetailControlPage`. Not in the mock.
+Stub class `utils.DetailControlPage`, mocked by `pytest_indigo.indigo.utils.DetailControlPage`, found through `indigo.utils.DetailControlPage`.
 
 | Member | Kind | Status |
 |---|---|---|
-| `indigo.utils.DetailControlPage` | class | 🔴 Missing |
-| `id` | attribute | 🔴 Missing |
-| `name` | attribute | 🔴 Missing |
-| `description` | attribute | 🔴 Missing |
-| `folder_id` | attribute | 🔴 Missing |
-| `hide_tab_bar` | attribute | 🔴 Missing |
-| `remote_display` | attribute | 🔴 Missing |
-| `background_image` | attribute | 🔴 Missing |
-| `background_color` | attribute | 🔴 Missing |
-| `size` | attribute | 🔴 Missing |
-| `change_count` | attribute | 🔴 Missing |
-| `global_props` | attribute | 🔴 Missing |
-| `plugin_props` | attribute | 🔴 Missing |
-| `shared_props` | attribute | 🔴 Missing |
-| `page_element_list` | attribute | 🔴 Missing |
-| `page_element_errors` | attribute | 🔴 Missing |
-| `__init__` | method | 🔴 Missing |
+| `indigo.utils.DetailControlPage` | class | 🟢 Implemented |
+| `id` | attribute | 🔴 Not implemented |
+| `name` | attribute | 🔴 Not implemented |
+| `description` | attribute | 🔴 Not implemented |
+| `folder_id` | attribute | 🔴 Not implemented |
+| `hide_tab_bar` | attribute | 🔴 Not implemented |
+| `remote_display` | attribute | 🔴 Not implemented |
+| `background_image` | attribute | 🔴 Not implemented |
+| `background_color` | attribute | 🔴 Not implemented |
+| `size` | attribute | 🔴 Not implemented |
+| `change_count` | attribute | 🔴 Not implemented |
+| `global_props` | attribute | 🔴 Not implemented |
+| `plugin_props` | attribute | 🔴 Not implemented |
+| `shared_props` | attribute | 🔴 Not implemented |
+| `page_element_list` | attribute | 🔴 Not implemented |
+| `page_element_errors` | attribute | 🔴 Not implemented |
+| `__init__` | method | 🔴 Not implemented |
 
 ## The indigo module
 
-Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0%: 0 implemented, 0 partial, 3 not implemented, 0 empty, 1 missing.
+Coverage: 🟨⁠🟨⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 25%: 1 implemented, 0 partial, 3 not implemented, 0 empty, 0 missing.
 
 ### `indigo.*`
 
-Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 0%: 0 implemented, 0 partial, 3 not implemented, 0 empty, 1 missing.
+Coverage: 🟨⁠🟨⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 25%: 1 implemented, 0 partial, 3 not implemented, 0 empty, 0 missing.
 
 Functions and names directly on the `indigo` module.
 
 | Member | Kind | Status |
 |---|---|---|
-| `indigo.ElemKey` | attribute | 🔴 Missing |
+| `indigo.ElemKey` | attribute | 🟢 Implemented |
 | `indigo.debugger` | method | 🔴 Not implemented |
 | `indigo.rawServerCommand` | method | 🔴 Not implemented |
 | `indigo.rawServerRequest` | method | 🔴 Not implemented |
