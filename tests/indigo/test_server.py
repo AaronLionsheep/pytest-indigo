@@ -1,7 +1,11 @@
+import logging
+
 import pytest
 
 from pytest_indigo import IndigoMock
+from pytest_indigo.audit.resolve import Status, classify_function
 from pytest_indigo.exceptions import ApiVersionException, NotImplementedException
+from pytest_indigo.indigo import Dict, PluginBase
 from pytest_indigo.indigo.server import ServerInfo
 from pytest_indigo.warnings import PartiallyImplementedWarning
 
@@ -45,6 +49,30 @@ class TestGetPluginList:
     def test_warns_partially_implemented(self, indigo: IndigoMock):
         with pytest.warns(PartiallyImplementedWarning):
             assert indigo.server.getPluginList() == []
+
+
+# MARK: log()
+class TestLog:
+    @pytest.mark.parametrize(
+        "kwargs",
+        [
+            {},
+            {"type": "Plugin"},
+            {"level": logging.ERROR},
+            {"isError": True},
+        ],
+    )
+    def test_does_not_raise(self, indigo: IndigoMock, kwargs):
+        assert indigo.server.log("message", **kwargs) is None
+
+    def test_plugin_logger_reaches_it(self, indigo: IndigoMock):
+        """The plugin's log handler calls indigo.server.log() for every message, so it can't raise."""
+        plugin = PluginBase("com.example.pytest", "Pytest", "1.0.0", Dict())
+        plugin.logger.error("something went wrong")
+
+    def test_is_not_flagged_as_empty(self):
+        """The audit and --scaffold treat an empty body as unimplemented, which would make log() raise again."""
+        assert classify_function(ServerInfo.log) is Status.IMPLEMENTED
 
 
 # MARK: Not implemented

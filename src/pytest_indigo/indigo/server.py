@@ -152,7 +152,6 @@ class ServerInfo:
         Order: reflector URL > Bonjour name > localhost. No trailing slash.
         """
 
-    @not_implemented
     def log(
         self,
         message: str,
@@ -164,6 +163,9 @@ class ServerInfo:
         Write a log entry to the Indigo event log.
         Use level=logging.WARNING for orange text, level=logging.ERROR or isError=True for red.
         """
+        # pytest-indigo has no event log, so the entry is dropped. The body isn't empty on purpose: the plugin's
+        # logger calls this for every message, so it must never raise, and the scaffold must not decorate it.
+        return
 
     @not_implemented
     def removeAllDelayedActions(self) -> None:

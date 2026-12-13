@@ -22,9 +22,9 @@ Coverage is the share of members that are implemented:
 
 | Status | Members |
 |---|---:|
-| 🟢 Implemented | 595 |
+| 🟢 Implemented | 596 |
 | 🟡 Partial | 3 |
-| 🔴 Not implemented | 522 |
+| 🔴 Not implemented | 521 |
 | 🔴 Empty | 1 |
 | 🔴 Missing | 54 |
 | **Total** | **1175** |
@@ -33,7 +33,7 @@ Signature drift: 1 member's parameters differ from the stub's, listed under thei
 
 | API | Coverage | Implemented |
 |---|---|---:|
-| **Total** | 🟨⁠🟨⁠🟨⁠🟨⁠🟨⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 50% | 595 / 1175 |
+| **Total** | 🟨⁠🟨⁠🟨⁠🟨⁠🟨⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 50% | 596 / 1175 |
 | **[All elements](#all-elements)** | 🟨⁠🟨⁠🟨⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 39% | 9 / 23 |
 | [Every element](#every-element) | 🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩 100% | 8 / 8 |
 | [Every collection](#every-collection) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 6% | 1 / 15 |
@@ -93,8 +93,8 @@ Signature drift: 1 member's parameters differ from the stub's, listed under thei
 | [`indigo.<collection>.folders`](#indigocollectionfolders) | 🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩 100% | 17 / 17 |
 | [`indigo.Folder`](#indigofolder) | 🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩 100% | 4 / 4 |
 | | | |
-| **[Server](#server)** | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 6% | 4 / 60 |
-| [`indigo.server.*`](#indigoserver) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 6% | 2 / 32 |
+| **[Server](#server)** | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 8% | 5 / 60 |
+| [`indigo.server.*`](#indigoserver) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 9% | 3 / 32 |
 | [`indigo.host.*`](#indigohost) | 🟥⁠🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 20% | 1 / 5 |
 | [`indigo.PluginInfo`](#indigoplugininfo) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 4% | 1 / 23 |
 | | | |
@@ -1072,11 +1072,11 @@ Also has the members of [Every element](#every-element).
 
 ## Server
 
-Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 6%: 4 implemented, 1 partial, 55 not implemented, 0 empty, 0 missing.
+Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 8%: 5 implemented, 1 partial, 54 not implemented, 0 empty, 0 missing.
 
 ### `indigo.server.*`
 
-Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 6%: 2 implemented, 1 partial, 29 not implemented, 0 empty, 0 missing.
+Coverage: 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 9%: 3 implemented, 1 partial, 28 not implemented, 0 empty, 0 missing.
 
 Stub class `ServerInfo`, mocked by `pytest_indigo.indigo.server.ServerInfo`, found through `indigo.ServerInfo`.
 
@@ -1105,7 +1105,7 @@ Stub class `ServerInfo`, mocked by `pytest_indigo.indigo.server.ServerInfo`, fou
 | `getSerialPorts` | method | 🔴 Not implemented |
 | `getTime` | method | 🔴 Not implemented |
 | `getWebServerURL` | method | 🔴 Not implemented |
-| `log` | method | 🔴 Not implemented |
+| `log` | method | 🟢 Implemented |
 | `removeAllDelayedActions` | method | 🔴 Not implemented |
 | `restartPlugin` | method | 🔴 Not implemented |
 | `savePluginPrefs` | method | 🔴 Not implemented |
