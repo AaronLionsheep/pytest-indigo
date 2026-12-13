@@ -14,6 +14,7 @@ from . import (
     to_usage_json,
     to_usage_markdown,
 )
+from .check import REPORTS, check, update
 from .report import COMMAND
 from .usage_report import usage_command
 
@@ -47,6 +48,19 @@ def main(argv: list[str] | None = None) -> int:
         ),
     )
     parser.add_argument(
+        "--check",
+        action="store_true",
+        help=(
+            f"fail if any member is empty or missing, or if {' or '.join(REPORTS)} next to the stubs don't match "
+            "a fresh audit"
+        ),
+    )
+    parser.add_argument(
+        "--update",
+        action="store_true",
+        help=f"write {' and '.join(REPORTS)} next to the stubs",
+    )
+    parser.add_argument(
         "--json", action="store_true", help="write JSON instead of Markdown"
     )
     parser.add_argument(
@@ -60,12 +74,21 @@ def main(argv: list[str] | None = None) -> int:
     if not (args.stubs / "__init__.pyi").is_file():
         parser.error(f"no Indigo stubs found at {args.stubs}; pass --stubs")
 
+    modes = [name for name in ("scaffold", "check", "update") if getattr(args, name)]
+    if modes:
+        others = [
+            f"--{name}"
+            for name in ("scaffold", "check", "update", "usage", "json", "output")
+            if name != modes[0] and getattr(args, name)
+        ]
+        if others:
+            parser.error(f"--{modes[0]} can't be combined with {', '.join(others)}")
     if args.scaffold:
-        if args.usage or args.json or args.output:
-            parser.error(
-                "--scaffold can't be combined with --usage, --json or --output"
-            )
         return scaffold_command(args.stubs)
+    if args.check:
+        return check_command(args.stubs)
+    if args.update:
+        return update_command(args.stubs)
 
     if args.usage:
         missing = [path for path in args.usage if not Path(path).is_dir()]
@@ -86,6 +109,24 @@ def main(argv: list[str] | None = None) -> int:
     else:
         sys.stdout.write(text)
 
+    return 0
+
+
+def check_command(stubs: Path) -> int:
+    problems = check(run(stubs), stubs)
+    if problems:
+        sys.stdout.write("\n".join(["Coverage audit failed.", "", *problems]) + "\n")
+        return 1
+    sys.stdout.write(
+        f"Coverage audit passed: no member is empty or missing, and {' and '.join(REPORTS)} are up to date.\n"
+    )
+    return 0
+
+
+def update_command(stubs: Path) -> int:
+    changed = update(run(stubs), stubs)
+    lines = [f"Updated {path}" for path in changed] or ["The reports are up to date."]
+    sys.stdout.write("\n".join(lines) + "\n")
     return 0
 
 

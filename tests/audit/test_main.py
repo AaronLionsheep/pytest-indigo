@@ -224,6 +224,73 @@ class TestUsage:
 
 
 # MARK: --scaffold
+class TestCheck:
+    @pytest.fixture()
+    def implemented(self, write_stubs: WriteStubs) -> Path:
+        return write_stubs("class Device:\n    name: str\n")
+
+    def test_passes(self, implemented, capsys):
+        assert main(["--update", "--stubs", str(implemented)]) == 0
+        capsys.readouterr()
+
+        assert main(["--check", "--stubs", str(implemented)]) == 0
+        assert capsys.readouterr().out == (
+            "Coverage audit passed: no member is empty or missing, and INDIGO_COVERAGE.md and "
+            "INDIGO_COVERAGE.json are up to date.\n"
+        )
+
+    def test_fails(self, stubs, capsys):
+        assert main(["--check", "--stubs", str(stubs)]) == 1
+
+        out = capsys.readouterr().out
+        assert out.startswith("Coverage audit failed.\n\n1 member is empty or missing.")
+        assert "  indigo.Device.missing_method: missing\n" in out
+        assert "INDIGO_COVERAGE.md is missing." in out
+
+
+class TestUpdate:
+    def test_writes_the_reports(self, stubs, capsys):
+        assert main(["--update", "--stubs", str(stubs)]) == 0
+
+        assert capsys.readouterr().out == (
+            f"Updated {stubs.parent / 'INDIGO_COVERAGE.md'}\n"
+            f"Updated {stubs.parent / 'INDIGO_COVERAGE.json'}\n"
+        )
+        assert (
+            (stubs.parent / "INDIGO_COVERAGE.md")
+            .read_text()
+            .startswith("# Indigo API coverage")
+        )
+        assert json.loads((stubs.parent / "INDIGO_COVERAGE.json").read_text())
+
+    def test_up_to_date(self, stubs, capsys):
+        main(["--update", "--stubs", str(stubs)])
+        capsys.readouterr()
+
+        assert main(["--update", "--stubs", str(stubs)]) == 0
+        assert capsys.readouterr().out == "The reports are up to date.\n"
+
+
+class TestModes:
+    @pytest.mark.parametrize(
+        ("argv", "message"),
+        [
+            (["--check", "--json"], "--check can't be combined with --json"),
+            (["--check", "--update"], "--check can't be combined with --update"),
+            (["--update", "-o", "x"], "--update can't be combined with --output"),
+            (
+                ["--scaffold", "--usage", "x", "--json"],
+                "--scaffold can't be combined with --usage, --json",
+            ),
+        ],
+    )
+    def test_cant_be_combined(self, stubs, capsys, argv, message):
+        with pytest.raises(SystemExit):
+            main([*argv, "--stubs", str(stubs)])
+
+        assert message in capsys.readouterr().err
+
+
 class TestScaffold:
     @pytest.fixture()
     def planned(self, monkeypatch, tmp_path):
@@ -389,10 +456,7 @@ class TestScaffold:
             main(["--scaffold", "--stubs", str(stubs), *other])
 
         assert exit_info.value.code == 2
-        assert (
-            "--scaffold can't be combined with --usage, --json or --output"
-            in capsys.readouterr().err
-        )
+        assert "--scaffold can't be combined with --" in capsys.readouterr().err
         assert calls == []
         assert file.read_text() == "one\n"
 

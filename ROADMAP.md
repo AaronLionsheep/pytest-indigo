@@ -173,7 +173,7 @@ A replacement that uses only the standard library (`ast` and `inspect`):
 4. **Outputs:**
    - Regenerate `INDIGO_COVERAGE.md` as a table per class, with percentages.
    - `--json` for tooling.
-   - `--check` for CI: fails if any member is `empty`, or if coverage drops.
+   - `--check` for CI: fails if any member is `empty` or `missing`, or if the committed `INDIGO_COVERAGE.md` and `INDIGO_COVERAGE.json` don't match a fresh audit, so a change in coverage shows in the pull request's diff. `--update` rewrites both.
 5. **`--usage PATH`:** scan a plugin's source with `ast` for `indigo.*` attribute chains, device method calls, and hand-faked Indigo objects such as `MagicMock(deviceAction=...)`.
    - Report the APIs the plugin uses that aren't implemented, ranked by how often they are used.
    - Run it against ShellyNGMQTT and SmartRent and merge the results: APIs both plugins use come first.
