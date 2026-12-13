@@ -35,7 +35,7 @@ Coverage is the share of members that are implemented, leaving out members that 
 
 Signature drift: 1 member's parameters differ from the stub's, listed under their entries.
 
-API versions: 25 members and parameters were added by a later API version, according to `api_versions.toml`. The mock enforces 24 of them, and can't enforce 1. They are listed under their entries.
+API versions: 45 members and parameters were added by a later API version, according to `api_versions.toml`. The mock enforces 44 of them, and can't enforce 1. They are listed under their entries.
 
 | API | Coverage | Implemented |
 |---|---|---:|
@@ -476,6 +476,23 @@ Also has the members of [Every element](#every-element).
 | `updateTimeStampOnServer` | method | 🟢 Implemented |
 | `__iter__` | method | 🟢 Implemented |
 
+Added by an API version:
+
+- `displayStateId`: added in 1.15, enforced.
+- `displayStateValRaw`: added in 1.15, enforced.
+- `displayStateValUi`: added in 1.15, enforced.
+- `displayStateImageSel`: added in 1.18, enforced.
+- `batteryLevel`: added in 1.9, enforced.
+- `energyCurLevel`: added in 1.9, enforced.
+- `energyAccumTotal`: added in 1.9, enforced.
+- `energyAccumBaseTime`: added in 1.11, enforced.
+- `energyAccumTimeDelta`: added in 1.11, enforced.
+- `replaceSharedPropsOnServer`: added in 2.3, enforced.
+- `updateStateOnServer` parameter `uiValue`: added in 1.6, enforced.
+- `updateStateImageOnServer`: added in 1.18, enforced.
+- `updateTimeStampOnServer`: added in 1.7, enforced.
+- `__iter__`: added in 2.6, enforced.
+
 ### `indigo.RelayDevice`
 
 Coverage: 🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩 100%: 4 implemented, 0 partial, 0 not implemented, 0 empty, 0 missing.
@@ -535,6 +552,12 @@ Also has the members of [`indigo.Device`](#indigodevice-1).
 | `sensorValue` | property | 🟢 Implemented |
 | `allowSensorValueChange` | property | 🟢 Implemented |
 | `supportsSensorValue` | property | 🟢 Implemented |
+
+Added by an API version:
+
+- `allowOnStateChange`: added in 1.6, enforced.
+- `sensorValue`: added in 1.6, enforced.
+- `allowSensorValueChange`: added in 1.6, enforced.
 
 ### `indigo.SpeedControlDevice`
 
@@ -613,6 +636,12 @@ Also has the members of [`indigo.Device`](#indigodevice-1).
 | `zoneScheduledDurations` | property | 🟢 Implemented |
 | `pausedScheduleZone` | property | 🟢 Implemented |
 | `pausedScheduleRemainingZoneDuration` | property | 🟢 Implemented |
+
+Added by an API version:
+
+- `zoneEnableList`: added in 1.13, enforced.
+- `pausedScheduleZone`: added in 1.16, enforced.
+- `pausedScheduleRemainingZoneDuration`: added in 1.16, enforced.
 
 ### `indigo.MultiIODevice`
 

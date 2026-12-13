@@ -11,8 +11,8 @@
     "coverage": 0.6928,
     "drift": 1,
     "versions": {
-      "mapped": 30,
-      "enforced": 28,
+      "mapped": 50,
+      "enforced": 48,
       "not_enforceable": 2
     }
   },
@@ -4027,25 +4027,33 @@
           "name": "displayStateId",
           "kind": "property",
           "status": "implemented",
-          "drift": []
+          "drift": [],
+          "added": "1.15",
+          "enforced": "1.15"
         },
         {
           "name": "displayStateValRaw",
           "kind": "property",
           "status": "implemented",
-          "drift": []
+          "drift": [],
+          "added": "1.15",
+          "enforced": "1.15"
         },
         {
           "name": "displayStateValUi",
           "kind": "property",
           "status": "implemented",
-          "drift": []
+          "drift": [],
+          "added": "1.15",
+          "enforced": "1.15"
         },
         {
           "name": "displayStateImageSel",
           "kind": "property",
           "status": "implemented",
-          "drift": []
+          "drift": [],
+          "added": "1.18",
+          "enforced": "1.18"
         },
         {
           "name": "states",
@@ -4075,31 +4083,41 @@
           "name": "batteryLevel",
           "kind": "property",
           "status": "implemented",
-          "drift": []
+          "drift": [],
+          "added": "1.9",
+          "enforced": "1.9"
         },
         {
           "name": "energyCurLevel",
           "kind": "property",
           "status": "implemented",
-          "drift": []
+          "drift": [],
+          "added": "1.9",
+          "enforced": "1.9"
         },
         {
           "name": "energyAccumTotal",
           "kind": "property",
           "status": "implemented",
-          "drift": []
+          "drift": [],
+          "added": "1.9",
+          "enforced": "1.9"
         },
         {
           "name": "energyAccumBaseTime",
           "kind": "property",
           "status": "implemented",
-          "drift": []
+          "drift": [],
+          "added": "1.11",
+          "enforced": "1.11"
         },
         {
           "name": "energyAccumTimeDelta",
           "kind": "property",
           "status": "implemented",
-          "drift": []
+          "drift": [],
+          "added": "1.11",
+          "enforced": "1.11"
         },
         {
           "name": "folderId",
@@ -4153,7 +4171,9 @@
           "name": "replaceSharedPropsOnServer",
           "kind": "method",
           "status": "implemented",
-          "drift": []
+          "drift": [],
+          "added": "2.3",
+          "enforced": "2.3"
         },
         {
           "name": "setErrorStateOnServer",
@@ -4171,7 +4191,13 @@
           "name": "updateStateOnServer",
           "kind": "method",
           "status": "implemented",
-          "drift": []
+          "drift": [],
+          "params": {
+            "uiValue": {
+              "added": "1.6",
+              "enforced": "1.6"
+            }
+          }
         },
         {
           "name": "updateStatesOnServer",
@@ -4183,19 +4209,25 @@
           "name": "updateStateImageOnServer",
           "kind": "method",
           "status": "implemented",
-          "drift": []
+          "drift": [],
+          "added": "1.18",
+          "enforced": "1.18"
         },
         {
           "name": "updateTimeStampOnServer",
           "kind": "method",
           "status": "implemented",
-          "drift": []
+          "drift": [],
+          "added": "1.7",
+          "enforced": "1.7"
         },
         {
           "name": "__iter__",
           "kind": "method",
           "status": "implemented",
-          "drift": []
+          "drift": [],
+          "added": "2.6",
+          "enforced": "2.6"
         }
       ]
     },
@@ -4342,19 +4374,25 @@
           "name": "allowOnStateChange",
           "kind": "property",
           "status": "implemented",
-          "drift": []
+          "drift": [],
+          "added": "1.6",
+          "enforced": "1.6"
         },
         {
           "name": "sensorValue",
           "kind": "property",
           "status": "implemented",
-          "drift": []
+          "drift": [],
+          "added": "1.6",
+          "enforced": "1.6"
         },
         {
           "name": "allowSensorValueChange",
           "kind": "property",
           "status": "implemented",
-          "drift": []
+          "drift": [],
+          "added": "1.6",
+          "enforced": "1.6"
         },
         {
           "name": "supportsSensorValue",
@@ -4603,7 +4641,9 @@
           "name": "zoneEnableList",
           "kind": "property",
           "status": "implemented",
-          "drift": []
+          "drift": [],
+          "added": "1.13",
+          "enforced": "1.13"
         },
         {
           "name": "zoneNames",
@@ -4627,13 +4667,17 @@
           "name": "pausedScheduleZone",
           "kind": "property",
           "status": "implemented",
-          "drift": []
+          "drift": [],
+          "added": "1.16",
+          "enforced": "1.16"
         },
         {
           "name": "pausedScheduleRemainingZoneDuration",
           "kind": "property",
           "status": "implemented",
-          "drift": []
+          "drift": [],
+          "added": "1.16",
+          "enforced": "1.16"
         }
       ]
     },

@@ -3,6 +3,7 @@ from collections.abc import Callable, Iterator
 from copy import deepcopy
 from typing import Any, Self
 
+from pytest_indigo.decorators import min_api_version
 from pytest_indigo.indigo.base.element import BaseElem
 from pytest_indigo.indigo.collections import Dict
 from pytest_indigo.indigo.enums import kFanMode, kHvacMode, kProtocol, kStateImageSel
@@ -29,28 +30,46 @@ class _Field(property):
         factory: Callable[[], Any] | None = None,
         writable: bool = False,
         local: bool = False,
+        min_api: str | None = None,
     ):
-        super().__init__(
-            self._get, self._set if writable or local else None, doc=doc.strip()
-        )
+        super().__init__(doc=doc.strip())
         self.__doc__ = doc.strip()
         self.name = ""
         self.pushed = writable
+        self.min_api = min_api
+        self.__settable = writable or local
         self.__default = default
         self.__factory = factory
 
     def __set_name__(self, owner: type, name: str) -> None:
+        """
+        Build the accessors, now the name is known. They are named after the property, and gated by *min_api* with
+        ``@min_api_version``, which a property would otherwise lose: the coverage audit reads the gate from the getter.
+        """
         self.name = name
+
+        def get(instance: "Device") -> Any:
+            return instance._fields[name]
+
+        def set(instance: "Device", value: Any) -> None:
+            instance._fields[name] = value
+
+        accessors = []
+        for accessor in (get, set):
+            accessor.__name__ = name
+            accessor.__qualname__ = f"{owner.__qualname__}.{name}"
+            accessor.__module__ = owner.__module__
+            accessors.append(
+                min_api_version(self.min_api)(accessor) if self.min_api else accessor
+            )
+
+        super().__init__(
+            accessors[0], accessors[1] if self.__settable else None, doc=self.__doc__
+        )
 
     def default(self) -> Any:
         """A new default value."""
         return self.__factory() if self.__factory else deepcopy(self.__default)
-
-    def _get(self, instance: "Device") -> Any:
-        return instance._fields[self.name]
-
-    def _set(self, instance: "Device", value: Any) -> None:
-        instance._fields[self.name] = value
 
 
 def _ui_string(value: Any) -> str:
@@ -158,14 +177,17 @@ class Device(BaseElem):
         stateListOrDisplayStateIdChanged() to notify the server.
         """,
         local=True,
+        min_api="1.15",
     )
 
     @property
+    @min_api_version("1.15")
     def displayStateValRaw(self) -> Any:
         """Raw value of the display state."""
         return self.states.get(self.displayStateId)
 
     @property
+    @min_api_version("1.15")
     def displayStateValUi(self) -> str:
         """Human-readable UI string of the display state."""
         ui = self.states.get(f"{self.displayStateId}.ui")
@@ -174,6 +196,7 @@ class Device(BaseElem):
     displayStateImageSel = _Field(
         kStateImageSel.Auto,
         """Image selector for the display state (one of indigo.kStateImageSel.*).""",
+        min_api="1.18",
     )
     states = _Field(
         {},
@@ -191,19 +214,29 @@ class Device(BaseElem):
         factory=datetime.datetime.now,
         doc="""Datetime of the last successful communication.""",
     )
-    batteryLevel = _Field(None, """Battery level (0-100), or None if not supported.""")
+    batteryLevel = _Field(
+        None, """Battery level (0-100), or None if not supported.""", min_api="1.9"
+    )
     # ---- Energy monitoring ----
     energyCurLevel = _Field(
-        None, """Current energy consumption in watts, or None if not available."""
+        None,
+        """Current energy consumption in watts, or None if not available.""",
+        min_api="1.9",
     )
     energyAccumTotal = _Field(
-        None, """Accumulated energy total in watt-hours, or None if not available."""
+        None,
+        """Accumulated energy total in watt-hours, or None if not available.""",
+        min_api="1.9",
     )
     energyAccumBaseTime = _Field(
-        None, """Base time for energy accumulation, or None if not available."""
+        None,
+        """Base time for energy accumulation, or None if not available.""",
+        min_api="1.11",
     )
     energyAccumTimeDelta = _Field(
-        None, """Time delta for energy accumulation in seconds, or None."""
+        None,
+        """Time delta for energy accumulation in seconds, or None.""",
+        min_api="1.11",
     )
     # ---- Folder ----
     folderId = _Field(0, """ID of the folder containing this device (0 = root).""")
@@ -247,6 +280,7 @@ class Device(BaseElem):
         for target in self._targets():
             target._set_plugin_props(self._active_plugin(), newProps)
 
+    @min_api_version("2.3")
     def replaceSharedPropsOnServer(self, newProps: dict) -> None:
         """Replace the shared props dict on the server."""
         for target in self._targets():
@@ -263,8 +297,9 @@ class Device(BaseElem):
         displayStateId has changed. Called after modifying displayStateId locally.
         """
         for target in self._targets():
-            target._fields["displayStateId"] = self.displayStateId
+            target._fields["displayStateId"] = self._fields["displayStateId"]
 
+    @min_api_version("1.6", params=["uiValue"])
     def updateStateOnServer(
         self,
         key: str,
@@ -277,6 +312,16 @@ class Device(BaseElem):
         Update a single device state on the server, and on this copy of the device. The UI value is kept
         as the state ``<key>.ui``. A float rounds to *decimalPlaces*, and formats with them if there is no UI value.
         """
+        self._update_state(key, value, uiValue, clearErrorState, decimalPlaces)
+
+    def _update_state(
+        self,
+        key: str,
+        value: Any,
+        uiValue: str | None,
+        clearErrorState: bool,
+        decimalPlaces: int | None,
+    ) -> None:
         if decimalPlaces is not None and isinstance(value, float):
             value = round(value, decimalPlaces)
             if uiValue is None:
@@ -307,18 +352,21 @@ class Device(BaseElem):
         'uiValue', 'decimalPlaces'.
         """
         for state in stateList:
-            self.updateStateOnServer(
+            self._update_state(
                 state["key"],
                 state["value"],
-                uiValue=state.get("uiValue"),
-                decimalPlaces=state.get("decimalPlaces"),
+                state.get("uiValue"),
+                True,
+                state.get("decimalPlaces"),
             )
 
+    @min_api_version("1.18")
     def updateStateImageOnServer(self, imageSelector: kStateImageSel) -> None:
         """Update the device's state image on the server (indigo.kStateImageSel.*)."""
         for target in self._targets():
             target._fields["displayStateImageSel"] = imageSelector
 
+    @min_api_version("1.7")
     def updateTimeStampOnServer(self) -> None:
         """Update the lastSuccessfulComm timestamp on the server to now."""
         now = datetime.datetime.now()
@@ -326,6 +374,7 @@ class Device(BaseElem):
         for target in self._targets():
             target._fields["lastSuccessfulComm"] = now
 
+    @min_api_version("2.6")
     def __iter__(self) -> Iterator[tuple[str, Any]]:
         """Yields (key, value) pairs so dict(dev) works: the class, the element properties, and every field."""
         yield "class", f"indigo.{type(self).__name__}"
@@ -431,11 +480,15 @@ class SensorDevice(Device):
     allowOnStateChange = _Field(
         False,
         """True if plugins are allowed to change the onState via updateStateOnServer.""",
+        min_api="1.6",
     )
-    sensorValue = _Field(None, """Numeric sensor value, or None if not applicable.""")
+    sensorValue = _Field(
+        None, """Numeric sensor value, or None if not applicable.""", min_api="1.6"
+    )
     allowSensorValueChange = _Field(
         False,
         """True if plugins are allowed to change the sensorValue via updateStateOnServer.""",
+        min_api="1.6",
     )
     supportsSensorValue = _Field(
         False, """True if this sensor supports a numeric sensorValue."""
@@ -594,7 +647,7 @@ class SprinklerDevice(Device):
     )
     zoneCount = _Field(0, """Number of zones on this device.""")
     zoneEnableList = _Field(
-        [], """List of booleans indicating which zones are enabled."""
+        [], """List of booleans indicating which zones are enabled.""", min_api="1.13"
     )
     zoneNames = _Field([], """List of zone name strings.""")
     zoneMaxDurations = _Field(
@@ -604,10 +657,14 @@ class SprinklerDevice(Device):
         [], """List of scheduled zone durations in minutes."""
     )
     pausedScheduleZone = _Field(
-        None, """1-based index of the paused zone, or None if not paused."""
+        None,
+        """1-based index of the paused zone, or None if not paused.""",
+        min_api="1.16",
     )
     pausedScheduleRemainingZoneDuration = _Field(
-        None, """Remaining duration in minutes for the paused zone, or None."""
+        None,
+        """Remaining duration in minutes for the paused zone, or None.""",
+        min_api="1.16",
     )
 
 
