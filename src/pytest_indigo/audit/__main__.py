@@ -1,4 +1,5 @@
 import argparse
+import subprocess
 import sys
 from pathlib import Path
 
@@ -99,6 +100,8 @@ def scaffold_command(stubs: Path) -> int:
     lines = [
         f"Added @not_implemented to {len(plan.decorated)} empty members.",
         f"Added {len(plan.added)} missing members.",
+        f"Created {len(plan.classes)} missing classes.",
+        f"Added {len(plan.wired)} classes, submodules and attributes to the mock module.",
     ]
     if changed:
         lines += ["", "Changed:", *[f"  {path}" for path in changed]]
@@ -106,6 +109,13 @@ def scaffold_command(stubs: Path) -> int:
     if plan.skipped:
         lines += ["", "Skipped:", *[f"  {reason}" for reason in plan.skipped]]
     sys.stdout.write("\n".join(lines) + "\n")
+
+    if plan.again:
+        # The new classes' members are added by a run that imports the mock as it now is
+        sys.stdout.write("\nRunning again for the new classes' members.\n\n")
+        sys.stdout.flush()
+        command = [sys.executable, "-m", "pytest_indigo.audit", "--scaffold"]
+        return subprocess.run([*command, "--stubs", str(stubs)], check=False).returncode
     return 0
 
 

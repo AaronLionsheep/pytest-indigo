@@ -1,5 +1,6 @@
 import json
 import runpy
+import subprocess
 import sys
 from pathlib import Path
 
@@ -254,6 +255,8 @@ class TestScaffold:
         assert capsys.readouterr().out == (
             "Added @not_implemented to 2 empty members.\n"
             "Added 1 missing members.\n"
+            "Created 0 missing classes.\n"
+            "Added 0 classes, submodules and attributes to the mock module.\n"
             "\n"
             "Changed:\n"
             f"  {file}\n"
@@ -280,7 +283,10 @@ class TestScaffold:
         assert main(["--scaffold", "--stubs", str(stubs)]) == 0
 
         assert capsys.readouterr().out == (
-            "Added @not_implemented to 0 empty members.\nAdded 0 missing members.\n"
+            "Added @not_implemented to 0 empty members.\n"
+            "Added 0 missing members.\n"
+            "Created 0 missing classes.\n"
+            "Added 0 classes, submodules and attributes to the mock module.\n"
         )
 
     def test_nothing_changed_but_skipped(self, monkeypatch, stubs, capsys):
@@ -294,10 +300,61 @@ class TestScaffold:
         assert capsys.readouterr().out == (
             "Added @not_implemented to 0 empty members.\n"
             "Added 0 missing members.\n"
+            "Created 0 missing classes.\n"
+            "Added 0 classes, submodules and attributes to the mock module.\n"
             "\n"
             "Skipped:\n"
             "  indigo.PluginBase: by hand\n"
         )
+
+    @pytest.mark.parametrize(
+        "plan",
+        [
+            Scaffold(classes=["indigo.A"]),
+            Scaffold(wired=["indigo.utils"]),
+            Scaffold(classes=["indigo.A"], wired=["indigo.utils"]),
+        ],
+    )
+    def test_runs_again_for_the_new_classes_members(
+        self, monkeypatch, stubs, capsys, plan
+    ):
+        run: list[tuple[list[str], bool]] = []
+        monkeypatch.setattr(
+            "pytest_indigo.audit.__main__.run_scaffold", lambda stubs: plan
+        )
+
+        def fake_run(command, check):
+            run.append((command, check))
+            return subprocess.CompletedProcess(command, 3)
+
+        monkeypatch.setattr("pytest_indigo.audit.__main__.subprocess.run", fake_run)
+
+        assert main(["--scaffold", "--stubs", str(stubs)]) == 3
+
+        assert run == [
+            (
+                [
+                    sys.executable,
+                    "-m",
+                    "pytest_indigo.audit",
+                    "--scaffold",
+                    "--stubs",
+                    str(stubs),
+                ],
+                False,
+            )
+        ]
+        assert capsys.readouterr().out.endswith(
+            "mock module.\n\nRunning again for the new classes' members.\n\n"
+        )
+
+    def test_does_not_run_again_without_new_classes(self, planned, stubs, monkeypatch):
+        def fail(*args, **kwargs):
+            raise AssertionError("ran again")
+
+        monkeypatch.setattr("pytest_indigo.audit.__main__.subprocess.run", fail)
+
+        assert main(["--scaffold", "--stubs", str(stubs)]) == 0
 
     def test_changed_without_skipped(self, planned, stubs, capsys):
         plan, _, _ = planned

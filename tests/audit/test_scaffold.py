@@ -1,4 +1,5 @@
 import ast
+import asyncio
 import importlib
 import itertools
 import sys
@@ -22,9 +23,12 @@ from pytest_indigo.audit.scaffold import (
     _after_docstring,
     _bound_names,
     _class_node,
+    _defined_names,
+    _Index,
     _named,
     _stub_path,
     _StubFile,
+    _Unqualify,
     scaffold,
 )
 from pytest_indigo.audit.stubs import read_stubs
@@ -34,6 +38,7 @@ from .conftest import WriteStubs
 
 HEADER = "from types import ModuleType"
 IMPORT = "from pytest_indigo.decorators import not_implemented"
+FUTURE = "from __future__ import annotations"
 NO_IMPORT_BASE = 'type(__import__("sys"))'
 """A module type without an ``import`` statement, for files that must have no imports."""
 
@@ -80,8 +85,14 @@ class Project:
     def text(self) -> str:
         return self.path.read_text()
 
-    def plan(self) -> Scaffold:
-        return scaffold(self.stubs, audit(read_stubs(self.stubs), self.mock), self.mock)
+    def plan(self, layout: dict[str, str] | None = None) -> Scaffold:
+        """The scaffold's plan, with a ``layout`` that defaults to an empty one."""
+        return scaffold(
+            self.stubs,
+            audit(read_stubs(self.stubs), self.mock),
+            self.mock,
+            layout or {},
+        )
 
     def reload(self) -> "Project":
         """The edited module, imported again under a new name so that nothing cached is reused."""
@@ -104,6 +115,7 @@ def _import(
     name = names()
     path = tmp_path / f"{name}.py"
     path.write_text(text)
+    importlib.invalidate_caches()
     module = importlib.import_module(name)
     monkeypatch.setitem(sys.modules, name, sys.modules[name])
     return Project(stubs, path, module.Mock(), tmp_path, monkeypatch, names)
@@ -117,6 +129,7 @@ def project(
     monkeypatch.syspath_prepend(str(tmp_path))
     counter = itertools.count()
     resolve._parse.cache_clear()
+    before = set(sys.modules)
 
     def names() -> str:
         return f"scaffold_mock_{tmp_path.name.replace('-', '_')}_{next(counter)}"
@@ -128,12 +141,28 @@ def project(
 
     yield build
     resolve._parse.cache_clear()
+    for name in set(sys.modules) - before:
+        del sys.modules[name]
 
 
-def scaffolded(found: Project) -> Project:
+def scaffolded(found: Project, layout: dict[str, str] | None = None) -> Project:
     """Plan and apply the scaffold, and return the project with the edited module imported again."""
-    found.plan().apply()
+    found.plan(layout).apply()
     return found.reload()
+
+
+def write(tmp_path: Path, name: str, source: str = "") -> Path:
+    """Write a module of the fake mock's package, ``write(tmp_path, "pkg/mod.py", "...")``."""
+    path = tmp_path / name
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(textwrap.dedent(source).removeprefix("\n"))
+    importlib.invalidate_caches()
+    return path
+
+
+def lines(text: str) -> str:
+    """Source as the scaffold writes it: dedented, with a final newline."""
+    return textwrap.dedent(text).removeprefix("\n")
 
 
 # MARK: Empty members
@@ -539,7 +568,7 @@ class TestMissingMembers:
                     """Go there."""
             ''',
             exports={"Device": "Device"},
-            header=f"{HEADER}\n{IMPORT}",
+            header=f"{FUTURE}\n{HEADER}\n{IMPORT}",
         )
 
     def test_added_method_raises_and_is_not_planned_again(self, project):
@@ -588,7 +617,7 @@ class TestMissingMembers:
                     return 1
             """,
             exports={"Device": "Outer.Device"},
-            header=f"{HEADER}\n{IMPORT}",
+            header=f"{FUTURE}\n{HEADER}\n{IMPORT}",
         )
 
     def test_kept_and_dropped_decorators(self, project):
@@ -656,7 +685,7 @@ class TestMissingMembers:
                     """Not implemented by pytest-indigo."""
             ''',
             exports={"Device": "Device"},
-            header=f"{HEADER}\n{IMPORT}",
+            header=f"{FUTURE}\n{HEADER}\n{IMPORT}",
         )
         # The result is valid Python and the property keeps its setter
         again = found.reload()
@@ -724,7 +753,7 @@ class TestMissingMembers:
                         """
             ''',
             exports={"Device": "Outer.Device"},
-            header=f"{HEADER}\n{IMPORT}",
+            header=f"{FUTURE}\n{HEADER}\n{IMPORT}",
         )
 
     def test_placeholder_docstring_when_the_stub_has_none(self, project):
@@ -763,7 +792,7 @@ class TestMissingMembers:
                     """Not implemented by pytest-indigo."""
             ''',
             exports={"Device": "Device"},
-            header=f"{HEADER}\n{IMPORT}",
+            header=f"{FUTURE}\n{HEADER}\n{IMPORT}",
         )
         again = found.reload()
         with pytest.raises(NotImplementedException):
@@ -806,7 +835,7 @@ class TestMissingMembers:
             def log(self, msg: str, level: int=1, *, quiet: bool=False) -> None:
                 """Log it."""
             ''',
-            header=f"{HEADER}\n{IMPORT}",
+            header=f"{FUTURE}\n{HEADER}\n{IMPORT}",
         )
         with pytest.raises(NotImplementedException):
             found.reload().mock.log("x")
@@ -826,7 +855,7 @@ class TestMissingMembers:
             def pos(self, a, /, b):
                 {NO_DOCSTRING}
             """,
-            header=f"{HEADER}\n{IMPORT}",
+            header=f"{FUTURE}\n{HEADER}\n{IMPORT}",
         )
         with pytest.raises(NotImplementedException):
             found.reload().mock.pos(1, 2)
@@ -869,32 +898,12 @@ class TestSkipped:
             module_text("class Device:\n    pass", exports={"Device": "Device"}),
         )
 
-        plan = found.plan()
+        plan = found.plan({"indigo.Device.Inner": "newpkg.models"})
 
         assert plan.skipped == [
-            "indigo.Device.Inner: nested classes aren't scaffolded yet",
-            "indigo.Device.Inner: the mock doesn't have this class yet",
+            "indigo.Device.Inner: nested classes aren't scaffolded yet"
         ]
-        assert plan.added == []
-        assert plan.edits == {}
-
-    def test_class_the_mock_does_not_have(self, project):
-        found = project("class Ghost:\n    def go(self): ...\n", module_text())
-
-        plan = found.plan()
-
-        assert plan.skipped == ["indigo.Ghost: the mock doesn't have this class yet"]
-        assert plan.added == []
-        assert plan.decorated == []
-        assert plan.edits == {}
-
-    def test_module_the_mock_does_not_have(self, project):
-        found = project("", module_text(), utils="def beep(): ...\n")
-
-        plan = found.plan()
-
-        assert plan.skipped == ["indigo.utils: the mock doesn't have this module yet"]
-        assert plan.edits == {}
+        assert plan.created == {}
 
     def test_module_attributes(self, project):
         found = project("version: str\ncount = 1\n", module_text())
@@ -902,28 +911,29 @@ class TestSkipped:
         plan = found.plan()
 
         assert plan.skipped == [
-            "indigo.version: module attributes aren't scaffolded yet",
-            "indigo.count: module attributes aren't scaffolded yet",
+            "indigo.version: constants need their values, which the stubs don't have, so add it by hand",
+            "indigo.count: constants need their values, which the stubs don't have, so add it by hand",
         ]
         assert plan.added == []
+        assert plan.wired == []
         assert plan.edits == {}
+        assert not plan.again
 
-    def test_missing_classes_and_modules_are_not_listed_as_members(self, project):
+    def test_submodule_attribute_typed_with_a_stub_class(self, project, tmp_path):
+        utils = write(tmp_path, "utils_mod.py", "class Thing:\n    pass\n")
         found = project(
-            "from . import utils\nclass Ghost: ...\n",
+            "from . import utils\n",
             module_text(),
-            utils="",
+            utils="class Thing: ...\nthing: Thing\n",
         )
-        found.mock.utils = SimpleNamespace()
-        resolve._parse.cache_clear()
+        found.mock.utils = importlib.import_module("utils_mod")
 
-        plan = found.plan()
+        plan = found.plan({"indigo.utils": "utils_mod"})
 
         assert plan.skipped == [
-            "indigo.Ghost: the mock doesn't have this class yet",
-            "indigo.utils: submodules aren't scaffolded yet",
+            "indigo.utils.thing: constants need their values, which the stubs don't have, so add it by hand"
         ]
-        assert plan.edits == {}
+        assert utils.read_text() == "class Thing:\n    pass\n"
 
     def test_hand_written_class(self, project):
         found = project(
@@ -950,6 +960,1480 @@ class TestSkipped:
 
     def test_hand_written_reasons_are_given(self):
         assert HAND_WRITTEN["indigo.PluginBase"]
+
+
+# MARK: Create classes
+class TestCreateClass:
+    def test_new_file_in_a_new_package(self, project, tmp_path):
+        write(
+            tmp_path,
+            "helpers.py",
+            """
+            class Indexed:
+                pass
+            """,
+        )
+        found = project(
+            """
+            import json
+            class Elem:
+                \"\"\"An element.\"\"\"
+            class Variable(Elem, Indexed, json.JSONEncoder):
+                \"\"\"A variable.\"\"\"
+            """,
+            module_text(),
+        )
+        layout = {
+            "indigo.Elem": "newpkg.base",
+            "indigo.Variable": "newpkg.models",
+        }
+
+        plan = found.plan(layout)
+
+        assert plan.classes == ["indigo.Elem", "indigo.Variable"]
+        assert plan.wired == []
+        assert plan.added == []
+        assert plan.again
+        assert plan.created == {
+            tmp_path / "newpkg" / "base.py": [
+                "from __future__ import annotations",
+                "",
+                "",
+                "class Elem:",
+                '    """An element."""',
+            ],
+            tmp_path / "newpkg" / "models.py": [
+                "from __future__ import annotations",
+                "",
+                "import json",
+                "from helpers import Indexed",
+                "from newpkg.base import Elem",
+                "",
+                "",
+                "class Variable(Elem, Indexed, json.JSONEncoder):",
+                '    """A variable."""',
+            ],
+        }
+        assert plan.apply() == sorted(
+            [
+                found.path,
+                tmp_path / "newpkg" / "base.py",
+                tmp_path / "newpkg" / "models.py",
+            ]
+        )
+
+        assert (tmp_path / "newpkg" / "__init__.py").read_text() == ""
+        assert found.text == lines(
+            """
+            from types import ModuleType
+            from newpkg.base import Elem
+            from newpkg.models import Variable
+
+
+            class Mock(ModuleType):
+                Elem = Elem
+                Variable = Variable
+                def __init__(self):
+                    super().__init__("indigo")
+            """
+        )
+        again = found.reload()
+        assert issubclass(again.mock.Variable, again.mock.Elem)
+        assert again.mock.Variable.__mro__[1:3] == (
+            again.mock.Elem,
+            importlib.import_module("helpers").Indexed,
+        )
+
+    def test_members_are_added_by_the_next_run(self, project, tmp_path):
+        write(tmp_path, "helpers.py", "class Indexed:\n    pass\n")
+        found = project(
+            "class Variable(Indexed):\n    def go(self) -> None: ...\n", module_text()
+        )
+        layout = {"indigo.Variable": "newpkg.models"}
+        found.plan(layout).apply()
+
+        second = found.reload()
+        found.path.unlink()
+        plan = second.plan(layout)
+        plan.apply()
+
+        assert plan.classes == []
+        assert plan.wired == []
+        assert plan.added == ["indigo.Variable.go"]
+        assert not plan.again
+        assert (tmp_path / "newpkg" / "models.py").read_text() == lines(
+            '''
+            from __future__ import annotations
+
+            from helpers import Indexed
+            from pytest_indigo.decorators import not_implemented
+
+
+            class Variable(Indexed):
+                """Not implemented by pytest-indigo."""
+
+                @not_implemented
+                def go(self) -> None:
+                    """Not implemented by pytest-indigo."""
+            '''
+        )
+        models = importlib.reload(importlib.import_module("newpkg.models"))
+        with pytest.raises(NotImplementedException):
+            models.Variable().go()
+
+    def test_appended_to_an_existing_file(self, project, tmp_path):
+        extra = write(
+            tmp_path,
+            "extra.py",
+            """
+            class Existing:
+                pass
+            """,
+        )
+        found = project("class Thing:\n    '''A thing.'''\n", module_text())
+
+        plan = found.plan({"indigo.Thing": "extra"})
+
+        assert plan.created == {}
+        assert plan.apply() == sorted([found.path, extra])
+        assert extra.read_text() == lines(
+            """
+            class Existing:
+                pass
+
+
+            class Thing:
+                '''A thing.'''
+            """
+        )
+        assert "from extra import Thing" in found.text
+        assert "    Thing = Thing\n" in found.text
+
+    def test_imports_come_before_the_class_in_an_empty_file(self, project, tmp_path):
+        write(tmp_path, "helpers.py", "class Indexed:\n    pass\n")
+        extra = write(tmp_path, "extra.py", "")
+        found = project("class Thing(Indexed): ...\n", module_text())
+
+        found.plan({"indigo.Thing": "extra"}).apply()
+
+        assert extra.read_text() == lines(
+            f"""
+            from helpers import Indexed
+
+
+            class Thing(Indexed):
+                {NO_DOCSTRING}
+            """
+        )
+        assert found.reload().mock.Thing.__mro__[1].__name__ == "Indexed"
+
+    def test_class_without_bases_or_a_docstring(self, project, tmp_path):
+        found = project("class Thing: ...\n", module_text())
+
+        plan = found.plan({"indigo.Thing": "newpkg.models"})
+
+        assert plan.created == {
+            tmp_path / "newpkg" / "models.py": [
+                "from __future__ import annotations",
+                "",
+                "",
+                "class Thing:",
+                f"    {NO_DOCSTRING}",
+            ]
+        }
+
+    def test_class_with_a_docstring_spanning_lines(self, project, tmp_path):
+        found = project(
+            '''
+            class Thing:
+                """
+                A thing.
+
+                    Indented.
+                """
+            ''',
+            module_text(),
+        )
+
+        found.plan({"indigo.Thing": "newpkg.models"}).apply()
+
+        assert (tmp_path / "newpkg" / "models.py").read_text() == lines(
+            '''
+            from __future__ import annotations
+
+
+            class Thing:
+                """
+                A thing.
+
+                    Indented.
+                """
+            '''
+        )
+
+    def test_class_with_no_module_in_the_layout(self, project):
+        found = project("class Ghost: ...\n", module_text())
+
+        with pytest.raises(
+            ScaffoldError,
+            match=r"indigo\.Ghost has no module in LAYOUT, so add it there",
+        ):
+            found.plan({"indigo.Other": "helpers"})
+
+    def test_class_the_package_defines_is_exported_not_created(self, project, tmp_path):
+        helpers = write(tmp_path, "helpers.py", "class Defined:\n    pass\n")
+        found = project("class Defined: ...\n", module_text())
+
+        plan = found.plan({"indigo.Defined": "elsewhere"})
+
+        assert plan.classes == []
+        assert plan.wired == ["indigo.Defined"]
+        assert plan.created == {}
+        assert plan.again
+        assert plan.apply() == [found.path]
+        assert helpers.read_text() == "class Defined:\n    pass\n"
+        assert found.text == lines(
+            """
+            from types import ModuleType
+            from helpers import Defined
+
+
+            class Mock(ModuleType):
+                Defined = Defined
+                def __init__(self):
+                    super().__init__("indigo")
+            """
+        )
+        assert found.reload().mock.Defined is importlib.import_module("helpers").Defined
+
+    def test_two_classes_into_one_existing_file(self, project, tmp_path):
+        extra = write(tmp_path, "extra.py", "x = 1\n")
+        found = project("class First: ...\nclass Second(First): ...\n", module_text())
+
+        found.plan({"indigo.First": "extra", "indigo.Second": "extra"}).apply()
+
+        assert extra.read_text() == lines(
+            f"""
+            x = 1
+
+
+            class First:
+                {NO_DOCSTRING}
+
+
+            class Second(First):
+                {NO_DOCSTRING}
+            """
+        )
+
+    def test_two_classes_into_one_new_file(self, project, tmp_path):
+        found = project("class First: ...\nclass Second(First): ...\n", module_text())
+        layout = {"indigo.First": "newpkg.models", "indigo.Second": "newpkg.models"}
+
+        found.plan(layout).apply()
+
+        assert (tmp_path / "newpkg" / "models.py").read_text() == lines(
+            f"""
+            from __future__ import annotations
+
+
+            class First:
+                {NO_DOCSTRING}
+
+
+            class Second(First):
+                {NO_DOCSTRING}
+            """
+        )
+
+    def test_existing_package_file_is_kept(self, project, tmp_path):
+        init = write(tmp_path, "newpkg/__init__.py", "x = 1\n")
+        found = project("class Thing: ...\n", module_text())
+
+        found.plan({"indigo.Thing": "newpkg.models"}).apply()
+
+        assert init.read_text() == "x = 1\n"
+        assert (tmp_path / "newpkg" / "models.py").exists()
+
+    def test_class_of_a_submodule_is_created_in_the_submodules_module(
+        self, project, tmp_path
+    ):
+        found = project(
+            "from . import utils\n",
+            module_text(),
+            utils="class Helper:\n    '''Helps.'''\n",
+        )
+        layout = {"indigo.utils": "newpkg.utils"}
+
+        plan = found.plan(layout)
+        plan.apply()
+
+        assert plan.classes == ["indigo.utils.Helper"]
+        assert plan.wired == ["indigo.utils"]
+        assert (tmp_path / "newpkg" / "utils.py").read_text() == lines(
+            """
+            from __future__ import annotations
+
+
+            class Helper:
+                '''Helps.'''
+            """
+        )
+        # The class is reached through the submodule, so the mock doesn't export it
+        assert found.text == lines(
+            """
+            from types import ModuleType
+            from newpkg import utils
+
+
+            class Mock(ModuleType):
+                utils = utils
+                def __init__(self):
+                    super().__init__("indigo")
+            """
+        )
+        assert found.reload().mock.utils.Helper.__name__ == "Helper"
+
+    def test_enumeration_is_created_without_its_members(self, project, tmp_path):
+        found = project(
+            """
+            from enum import Enum
+            class Color(Enum):
+                \"\"\"Colors.\"\"\"
+                RED = 1
+            """,
+            module_text(),
+        )
+        layout = {"indigo.Color": "newpkg.enums"}
+
+        plan = found.plan(layout)
+        plan.apply()
+
+        assert plan.classes == ["indigo.Color"]
+        assert plan.skipped == []
+        assert (tmp_path / "newpkg" / "enums.py").read_text() == lines(
+            '''
+            from __future__ import annotations
+
+            from enum import Enum
+
+
+            class Color(Enum):
+                """Colors."""
+            '''
+        )
+
+
+# MARK: Enumerations
+class TestEnumerations:
+    STUB = """
+        from enum import Enum
+        class Base(Enum): ...
+        class Color(Base):
+            RED = 1
+    """
+
+    def test_members_are_left_for_the_next_run(self, project):
+        found = project(
+            self.STUB,
+            module_text(
+                """
+                from enum import Enum
+
+
+                class Base(Enum):
+                    pass
+
+
+                class Color(Base):
+                    pass
+                """,
+                exports={"Base": "Base", "Color": "Color"},
+            ),
+        )
+        before = found.text
+
+        plan = found.plan()
+
+        assert plan.skipped == [
+            "indigo.Color: enumerations need their members' values, which the stubs don't have, so add them by hand"
+        ]
+        assert plan.added == []
+        assert plan.edits == {}
+        assert found.text == before
+
+    def test_no_message_when_nothing_is_missing(self, project):
+        found = project(
+            self.STUB,
+            module_text(
+                """
+                from enum import Enum
+
+
+                class Base(Enum):
+                    pass
+
+
+                class Color(Base):
+                    RED = 1
+                """,
+                exports={"Base": "Base", "Color": "Color"},
+            ),
+        )
+
+        plan = found.plan()
+
+        assert plan.skipped == []
+        assert plan.edits == {}
+
+    def test_enumeration_is_detected_through_a_base_in_the_stub(self, tmp_path):
+        path = tmp_path / "__init__.pyi"
+        path.write_text(
+            "import enum\n"
+            "class A(enum.Flag): ...\n"
+            "class B(A): ...\n"
+            "class C(B, Other): ...\n"
+            "class D(Other): ...\n"
+            "class E(call()): ...\n"
+            "class F: ...\n"
+        )
+        stub = _StubFile(path)
+
+        assert [stub.is_enum(stub.classes[name]) for name in "ABCDEF"] == [
+            True,
+            True,
+            True,
+            False,
+            False,
+            False,
+        ]
+
+
+# MARK: Submodules
+class TestSubmodules:
+    def test_missing_submodule_is_exported(self, project, tmp_path):
+        write(tmp_path, "newpkg/__init__.py")
+        write(tmp_path, "newpkg/utils.py", "def beep():\n    return 1\n")
+        found = project("from . import utils\n", module_text(), utils="")
+
+        plan = found.plan({"indigo.utils": "newpkg.utils"})
+        plan.apply()
+
+        assert plan.wired == ["indigo.utils"]
+        assert plan.classes == []
+        assert plan.again
+        assert found.text == lines(
+            """
+            from types import ModuleType
+            from newpkg import utils
+
+
+            class Mock(ModuleType):
+                utils = utils
+                def __init__(self):
+                    super().__init__("indigo")
+            """
+        )
+        assert found.reload().mock.utils.beep() == 1
+
+    def test_submodule_is_exported_as_its_name_when_the_module_differs(
+        self, project, tmp_path
+    ):
+        write(tmp_path, "newpkg/__init__.py")
+        write(tmp_path, "newpkg/helpers.py", "VALUE = 1\n")
+        found = project("from . import utils\n", module_text(), utils="")
+
+        found.plan({"indigo.utils": "newpkg.helpers"}).apply()
+
+        assert "from newpkg import helpers as utils\n" in found.text
+        assert "    utils = utils\n" in found.text
+        assert found.reload().mock.utils.VALUE == 1
+
+    def test_missing_submodule_without_a_layout_entry(self, project):
+        found = project("from . import utils\n", module_text(), utils="")
+
+        with pytest.raises(
+            ScaffoldError, match=r"indigo\.utils has no module in LAYOUT"
+        ):
+            found.plan()
+
+    def test_alias_in_a_submodule_without_a_layout_entry(self, project, tmp_path):
+        found = project(
+            "from . import utils\n",
+            module_text(),
+            utils="class Encoder: ...\nAlias = Encoder\n",
+        )
+        found.mock.utils = SimpleNamespace(
+            __file__=str(tmp_path / "missing_utils.py"),
+            Encoder=type("Encoder", (), {}),
+        )
+
+        with pytest.raises(
+            ScaffoldError, match=r"indigo\.utils has no module in LAYOUT"
+        ):
+            found.plan({})
+
+    def test_function_is_added_to_a_submodule_file_that_does_not_exist(
+        self, project, tmp_path
+    ):
+        found = project(
+            "from . import utils\n",
+            module_text(),
+            utils="def beep(a: int) -> None: ...\n",
+        )
+        missing = tmp_path / "missing_utils.py"
+        found.mock.utils = SimpleNamespace(__file__=str(missing))
+
+        plan = found.plan({"indigo.utils": "missing_utils"})
+
+        assert plan.added == ["indigo.utils.beep"]
+        assert plan.created == {
+            missing: [
+                "from __future__ import annotations",
+                "",
+                "from pytest_indigo.decorators import not_implemented",
+                "",
+                "",
+                "@not_implemented",
+                "def beep(a: int) -> None:",
+                f"    {NO_DOCSTRING}",
+            ]
+        }
+
+    def test_function_is_added_to_the_submodules_file(self, project, tmp_path):
+        utils = write(
+            tmp_path,
+            "utils_mod.py",
+            """
+            from typing import Any
+
+
+            def have(a: Any):
+                return a
+            """,
+        )
+        found = project(
+            "from . import utils\n",
+            module_text(),
+            utils='''
+            from typing import Any
+            def have(a: Any) -> None: ...
+            async def beep(a: Any, *, loud: bool = False) -> int:
+                """Beep."""
+            ''',
+        )
+        found.mock.utils = importlib.import_module("utils_mod")
+
+        plan = found.plan({"indigo.utils": "utils_mod"})
+
+        assert plan.added == ["indigo.utils.beep"]
+        assert plan.wired == []
+        assert plan.apply() == [utils]
+        assert utils.read_text() == lines(
+            '''
+            from __future__ import annotations
+            from typing import Any
+            from pytest_indigo.decorators import not_implemented
+
+
+            def have(a: Any):
+                return a
+
+
+            @not_implemented
+            async def beep(a: Any, *, loud: bool=False) -> int:
+                """Beep."""
+            '''
+        )
+        reloaded = importlib.reload(importlib.import_module("utils_mod"))
+        with pytest.raises(NotImplementedException):
+            asyncio.run(reloaded.beep(1))
+
+    def test_function_is_added_to_a_file_the_run_creates(self, project, tmp_path):
+        path = tmp_path / "gone" / "utils_mod.py"
+        found = project(
+            "from . import utils\nclass Thing: ...\n",
+            module_text(),
+            utils="def beep(a: int) -> None: ...\n",
+        )
+        # The mock's submodule is in the file that the new class is created in
+        found.mock.utils = SimpleNamespace(__file__=str(path))
+
+        plan = found.plan(
+            {"indigo.Thing": "gone.utils_mod", "indigo.utils": "utils_mod"}
+        )
+
+        assert plan.created == {
+            path: [
+                "from __future__ import annotations",
+                "",
+                "from pytest_indigo.decorators import not_implemented",
+                "",
+                "",
+                "class Thing:",
+                f"    {NO_DOCSTRING}",
+                "",
+                "",
+                "@not_implemented",
+                "def beep(a: int) -> None:",
+                f"    {NO_DOCSTRING}",
+            ]
+        }
+        assert plan.added == ["indigo.utils.beep"]
+
+    def test_alias_is_added_to_the_submodules_file(self, project, tmp_path):
+        utils = write(tmp_path, "utils_mod.py", "class Helper:\n    pass\n")
+        found = project(
+            "from . import utils\n",
+            module_text(),
+            utils="class Helper: ...\nAlias = Helper\n",
+        )
+        found.mock.utils = importlib.import_module("utils_mod")
+
+        plan = found.plan({"indigo.utils": "utils_mod"})
+        plan.apply()
+
+        assert plan.added == ["indigo.utils.Alias"]
+        assert utils.read_text() == lines(
+            """
+            class Helper:
+                pass
+
+
+            Alias = Helper
+            """
+        )
+        assert (
+            importlib.reload(importlib.import_module("utils_mod")).Alias.__name__
+            == "Helper"
+        )
+
+    def test_alias_of_a_name_the_submodule_does_not_define(self, project, tmp_path):
+        utils = write(tmp_path, "utils_mod.py", "x = 1\n")
+        found = project(
+            "from . import utils\n",
+            module_text(),
+            utils="from typing import Any\nAlias = Any\n",
+        )
+        found.mock.utils = importlib.import_module("utils_mod")
+
+        found.plan({"indigo.utils": "utils_mod"}).apply()
+
+        assert utils.read_text() == "from typing import Any\nx = 1\n\n\nAlias = Any\n"
+
+
+# MARK: Module members
+class TestModuleMembers:
+    def test_class_the_mock_has_is_exported(self, project, tmp_path):
+        write(
+            tmp_path,
+            "helpers.py",
+            """
+            class DeviceCmds:
+                pass
+            """,
+        )
+        found = project(
+            "class DeviceCmds: ...\ndevices: DeviceCmds\n",
+            module_text(
+                header=f"{HEADER}\nfrom helpers import DeviceCmds",
+                exports={"devices": "DeviceCmds()"},
+            ),
+        )
+
+        plan = found.plan()
+        plan.apply()
+
+        assert plan.wired == ["indigo.DeviceCmds"]
+        assert plan.classes == []
+        assert plan.again
+        assert found.text == lines(
+            """
+            from types import ModuleType
+            from helpers import DeviceCmds
+
+
+            class Mock(ModuleType):
+                DeviceCmds = DeviceCmds
+                def __init__(self):
+                    super().__init__("indigo")
+                    self.devices = DeviceCmds()
+            """
+        )
+        assert (
+            found.reload().mock.DeviceCmds
+            is importlib.import_module("helpers").DeviceCmds
+        )
+
+    def test_class_the_package_does_not_define_is_left_alone(self, project):
+        class Hidden:
+            pass
+
+        Hidden.__module__ = "elsewhere"
+        found = project(
+            "class Hidden: ...\nhidden: Hidden\n",
+            module_text(),
+        )
+        found.mock.hidden = Hidden()
+        before = found.text
+
+        plan = found.plan()
+
+        assert plan.wired == []
+        assert plan.edits == {}
+        assert found.text == before
+
+    def test_class_of_a_submodule_is_not_exported_by_the_mock(self, project, tmp_path):
+        write(tmp_path, "utils_mod.py", "class Helper:\n    pass\n")
+        found = project(
+            "from . import utils\n",
+            module_text(),
+            utils="class Helper: ...\nclass Other: ...\n",
+        )
+        found.mock.utils = importlib.import_module("utils_mod")
+
+        plan = found.plan(
+            {"indigo.utils": "utils_mod", "indigo.utils.Other": "utils_mod"}
+        )
+
+        assert plan.wired == []
+
+    def test_alias_in_the_package_goes_in_the_mocks_class_body(self, project):
+        found = project(
+            "class Device: ...\nAlias = Device\n",
+            module_text(
+                "class Device:\n    pass",
+                exports={"Device": "Device"},
+            ),
+        )
+
+        plan = found.plan()
+        plan.apply()
+
+        assert plan.added == ["indigo.Alias"]
+        assert plan.wired == []
+        assert found.text == lines(
+            """
+            from types import ModuleType
+
+
+            class Device:
+                pass
+
+
+            class Mock(ModuleType):
+                Alias = Device
+                def __init__(self):
+                    super().__init__("indigo")
+                    self.Device = Device
+            """
+        )
+        assert found.reload().mock.Alias.__name__ == "Device"
+
+    def test_alias_in_the_package_imports_the_name_the_stub_imports(self, project):
+        found = project(
+            "from typing import Any\nAlias = Any\n",
+            module_text(),
+        )
+
+        found.plan().apply()
+
+        assert found.text == lines(
+            """
+            from types import ModuleType
+            from typing import Any
+
+
+            class Mock(ModuleType):
+                Alias = Any
+                def __init__(self):
+                    super().__init__("indigo")
+            """
+        )
+
+    def test_unannotated_attribute_the_package_defines_is_exported(
+        self, project, tmp_path
+    ):
+        write(tmp_path, "helpers.py", "ElemKey = tuple[int, int]\n")
+        found = project("ElemKey = tuple[int, int]\n", module_text())
+
+        plan = found.plan()
+        plan.apply()
+
+        assert plan.wired == ["indigo.ElemKey"]
+        assert plan.added == []
+        assert found.text == lines(
+            """
+            from types import ModuleType
+            from helpers import ElemKey
+
+
+            class Mock(ModuleType):
+                ElemKey = ElemKey
+                def __init__(self):
+                    super().__init__("indigo")
+            """
+        )
+        assert found.reload().mock.ElemKey == tuple[int, int]
+
+    def test_constants_are_skipped(self, project):
+        found = project("kVersion: int\nkName = 'x'\nkOther = 1 + 1\n", module_text())
+
+        plan = found.plan()
+
+        reason = (
+            "constants need their values, which the stubs don't have, so add it by hand"
+        )
+        assert plan.skipped == [
+            f"indigo.kVersion: {reason}",
+            f"indigo.kName: {reason}",
+            f"indigo.kOther: {reason}",
+        ]
+        assert plan.edits == {}
+        assert plan.wired == []
+
+    def test_class_created_in_the_same_run_is_not_exported_twice(self, project):
+        found = project("class Thing: ...\n", module_text())
+
+        plan = found.plan({"indigo.Thing": "newpkg.models"})
+        plan.apply()
+
+        assert found.text.count("Thing = Thing") == 1
+        assert plan.wired == []
+        assert plan.classes == ["indigo.Thing"]
+
+
+# MARK: Wire attributes
+class TestInstances:
+    STUBS = '''
+        class VariableList: ...
+        variables: VariableList
+        """All the variables."""
+    '''
+
+    def mock(self, extra: str = "", **kwargs) -> str:
+        return module_text(
+            "class VariableList:\n    pass",
+            exports={"VariableList": "VariableList", **kwargs.pop("exports", {})},
+            methods=extra,
+            **kwargs,
+        )
+
+    def test_created_when_the_mock_resets(self, project):
+        found = project(
+            self.STUBS,
+            self.mock(
+                """
+
+                def reset(self):
+                    self.other = 1
+
+                def later(self):
+                    return 1
+                """
+            ),
+        )
+
+        plan = found.plan()
+        plan.apply()
+
+        assert plan.wired == ["indigo.variables"]
+        assert plan.added == []
+        assert plan.again
+        assert found.text == lines(
+            '''
+            from types import ModuleType
+
+
+            class VariableList:
+                pass
+
+
+            class Mock(ModuleType):
+                variables: VariableList
+                """All the variables."""
+                def __init__(self):
+                    super().__init__("indigo")
+                    self.VariableList = VariableList
+
+                def reset(self):
+                    self.other = 1
+                    self.variables = VariableList()
+
+                def later(self):
+                    return 1
+            '''
+        )
+
+    def test_created_in_init_when_there_is_no_reset(self, project):
+        found = project(self.STUBS, self.mock())
+
+        found.plan().apply()
+
+        assert (
+            "        self.VariableList = VariableList\n        self.variables = VariableList()\n"
+            in found.text
+        )
+        assert type(found.reload().mock.variables).__name__ == "VariableList"
+
+    def test_without_a_docstring(self, project):
+        found = project(
+            "class VariableList: ...\nvariables: VariableList\n", self.mock()
+        )
+
+        found.plan().apply()
+
+        assert "    variables: VariableList\n    def __init__" in found.text
+
+    def test_error_when_there_is_no_reset_or_init(self, project):
+        found = project(
+            self.STUBS,
+            "from types import SimpleNamespace\n\n\n"
+            "class VariableList:\n    pass\n\n\n"
+            "class Mock(SimpleNamespace):\n    VariableList = VariableList\n",
+        )
+
+        with pytest.raises(
+            ScaffoldError,
+            match=r"Mock has no reset\(\) or __init__\(\) to create variables in",
+        ):
+            found.plan()
+
+    def test_the_class_the_scaffold_creates(self, project, tmp_path):
+        found = project(
+            "class VariableList: ...\nvariables: VariableList\n", module_text()
+        )
+
+        found.plan({"indigo.VariableList": "newpkg.lists"}).apply()
+
+        assert found.text == lines(
+            """
+            from types import ModuleType
+            from newpkg.lists import VariableList
+
+
+            class Mock(ModuleType):
+                VariableList = VariableList
+                variables: VariableList
+                def __init__(self):
+                    super().__init__("indigo")
+                    self.variables = VariableList()
+            """
+        )
+        assert found.reload().mock.variables.__class__.__name__ == "VariableList"
+
+    def test_arguments_come_from_the_nearest_base_the_package_defines(
+        self, project, tmp_path
+    ):
+        write(
+            tmp_path,
+            "helpers.py",
+            """
+            class ElemList:
+                def __init__(self, ids, kind=None, *args, name, flag=False, **kwargs):
+                    self.ids = ids
+                    self.name = name
+            """,
+        )
+        found = project(
+            "class ElemList: ...\nclass DeviceList(ElemList): ...\ndevices: DeviceList\n",
+            module_text(exports={"ids": "{}", "name": "'x'"}),
+        )
+
+        plan = found.plan({"indigo.DeviceList": "newpkg.lists"})
+        plan.apply()
+
+        assert plan.classes == ["indigo.DeviceList"]
+        assert plan.wired == ["indigo.ElemList", "indigo.devices"]
+        assert (
+            "        self.devices = DeviceList(ids=self.ids, name=self.name)\n"
+            in found.text
+        )
+        assert found.reload().mock.devices.ids == {}
+
+    def test_arguments_from_a_class_the_package_defines(self, project, tmp_path):
+        write(
+            tmp_path,
+            "helpers.py",
+            """
+            class DeviceList:
+                def __init__(self, ids):
+                    self.ids = ids
+            """,
+        )
+        found = project(
+            "class DeviceList: ...\ndevices: DeviceList\n",
+            module_text(exports={"ids": "{}"}),
+        )
+
+        found.plan().apply()
+
+        assert "        self.devices = DeviceList(ids=self.ids)\n" in found.text
+
+    def test_no_arguments_when_the_class_has_no_init(self, project, tmp_path):
+        write(tmp_path, "helpers.py", "class Plain:\n    pass\n")
+        found = project("class Plain: ...\nplain: Plain\n", module_text())
+
+        found.plan().apply()
+
+        assert "        self.plain = Plain()\n" in found.text
+
+    def test_no_arguments_when_nothing_defines_a_base(self, project):
+        found = project(
+            "class Base: ...\nclass Solo(Base): ...\nsolo: Solo\n",
+            module_text(),
+        )
+
+        found.plan({"indigo.Base": "newpkg.base", "indigo.Solo": "newpkg.solo"}).apply()
+
+        assert "        self.solo = Solo()\n" in found.text
+
+    def test_error_when_the_mock_lacks_an_argument(self, project, tmp_path):
+        write(
+            tmp_path,
+            "helpers.py",
+            """
+            class DeviceList:
+                def __init__(self, ids, names):
+                    pass
+            """,
+        )
+        found = project(
+            "class DeviceList: ...\ndevices: DeviceList\n",
+            module_text(exports={"names": "1"}),
+        )
+
+        with pytest.raises(
+            ScaffoldError,
+            match="can't create DeviceList: the mock has no ids to pass to it",
+        ):
+            found.plan()
+
+    def test_annotation_of_a_class_the_stub_does_not_define_is_a_constant(
+        self, project
+    ):
+        found = project("from typing import Any\nthing: Any\n", module_text())
+
+        plan = found.plan()
+
+        assert plan.wired == []
+        assert plan.skipped == [
+            "indigo.thing: constants need their values, which the stubs don't have, so add it by hand"
+        ]
+
+
+# MARK: Mock class
+class TestMockClass:
+    def test_exports_go_above_the_decorators_of_the_first_method(
+        self, project, tmp_path
+    ):
+        write(tmp_path, "helpers.py", "class Defined:\n    pass\n")
+        found = project(
+            "class Defined: ...\n",
+            lines(
+                """
+                import functools
+                from types import SimpleNamespace
+
+
+                class Mock(SimpleNamespace):
+                    @functools.cache
+                    @staticmethod
+                    def other():
+                        return 1
+                """
+            ),
+        )
+
+        found.plan().apply()
+
+        assert found.text == lines(
+            """
+            import functools
+            from types import SimpleNamespace
+            from helpers import Defined
+
+
+            class Mock(SimpleNamespace):
+                Defined = Defined
+                @functools.cache
+                @staticmethod
+                def other():
+                    return 1
+            """
+        )
+
+    def test_exports_go_at_the_end_of_a_class_without_methods(self, project, tmp_path):
+        write(tmp_path, "helpers.py", "class Defined:\n    pass\n")
+        found = project(
+            "class Defined: ...\n",
+            "from types import SimpleNamespace\n\n\nclass Mock(SimpleNamespace):\n    pass\n",
+        )
+
+        found.plan().apply()
+
+        assert found.text == lines(
+            """
+            from types import SimpleNamespace
+            from helpers import Defined
+
+
+            class Mock(SimpleNamespace):
+                pass
+                Defined = Defined
+            """
+        )
+
+
+# MARK: Copied code
+class TestCopiedCode:
+    def test_names_of_the_package_are_unqualified_in_signatures(self, project):
+        found = project(
+            """
+            class Device: ...
+            class Other:
+                def go(
+                    self,
+                    a: indigo.Device,
+                    b: 'indigo.Device' = 'indigo.Device',
+                    *args: 'indigo.Device | None',
+                    c=indigo.Device,
+                    d,
+                    **kwargs: "list[indigo.Device]",
+                ) -> 'indigo.Device': ...
+            """,
+            module_text(
+                "class Device:\n    pass\n\n\nclass Other:\n    pass",
+                exports={"Device": "Device", "Other": "Other"},
+            ),
+        )
+
+        found.plan().apply()
+
+        assert (
+            "    def go(self, a: Device, b: Device='indigo.Device', *args: Device | None, "
+            "c=Device, d, **kwargs: list[Device]) -> Device:\n"
+        ) in found.text
+        assert found.reload().mock.Other is not None
+
+    def test_a_name_of_the_package_is_imported_from_where_it_is_defined(
+        self, project, tmp_path
+    ):
+        write(tmp_path, "helpers.py", "class Device:\n    pass\n")
+        found = project(
+            "class Other:\n    def go(self, a: 'indigo.Device') -> None: ...\n",
+            module_text("class Other:\n    pass", exports={"Other": "Other"}),
+        )
+
+        found.plan().apply()
+
+        assert found.text == lines(
+            f"""
+            {FUTURE}
+            from types import ModuleType
+            from helpers import Device
+            {IMPORT}
+
+
+            class Other:
+                pass
+
+                @not_implemented
+                def go(self, a: Device) -> None:
+                    {NO_DOCSTRING}
+
+
+            class Mock(ModuleType):
+                def __init__(self):
+                    super().__init__("indigo")
+                    self.Other = Other
+            """
+        )
+
+    def test_future_import_goes_after_the_module_docstring(self, project):
+        found = project(
+            "class Device:\n    def go(self) -> None: ...\n",
+            module_text(
+                "class Device:\n    pass",
+                exports={"Device": "Device"},
+                header=f'"""The mock."""\n\n{HEADER}',
+            ),
+        )
+
+        found.plan().apply()
+
+        assert found.text.startswith(
+            f'"""The mock."""\n{FUTURE}\n\n{HEADER}\n{IMPORT}\n'
+        )
+        assert found.reload().mock.Device is not None
+
+    def test_future_import_is_not_repeated(self, project):
+        found = project(
+            "class Device:\n    def go(self) -> None: ...\n",
+            module_text(
+                "class Device:\n    pass",
+                exports={"Device": "Device"},
+                header=f"{FUTURE}\n{HEADER}",
+            ),
+        )
+
+        found.plan().apply()
+
+        assert found.text.count(FUTURE) == 1
+        assert found.text.startswith(f"{FUTURE}\n{HEADER}\n{IMPORT}\n")
+
+    def test_decorating_does_not_add_the_future_import(self, project):
+        found = project(
+            "class Device:\n    def go(self): ...\n",
+            module_text(
+                "class Device:\n    def go(self): ...", exports={"Device": "Device"}
+            ),
+        )
+
+        found.plan().apply()
+
+        assert FUTURE not in found.text
+
+
+# MARK: Import names
+class TestImportNames:
+    def test_the_stubs_imports_come_before_the_package(self, project, tmp_path):
+        write(tmp_path, "helpers.py", "class Any:\n    pass\n")
+        found = project(
+            "from typing import Any\nclass Device:\n    def go(self, a: Any) -> None: ...\n",
+            module_text("class Device:\n    pass", exports={"Device": "Device"}),
+        )
+
+        found.plan().apply()
+
+        assert "from typing import Any\n" in found.text
+        assert "helpers" not in found.text
+
+    def test_a_class_created_in_the_run_is_imported_from_its_new_module(self, project):
+        found = project(
+            "class Thing: ...\nclass Device:\n    def go(self, a: Thing) -> None: ...\n",
+            module_text("class Device:\n    pass", exports={"Device": "Device"}),
+        )
+
+        found.plan({"indigo.Thing": "newpkg.models"}).apply()
+
+        assert "from newpkg.models import Thing\n" in found.text
+
+    def test_a_name_the_package_defines_twice_is_an_error_when_needed(
+        self, project, tmp_path
+    ):
+        write(tmp_path, "one.py", "class Thing:\n    pass\n")
+        write(tmp_path, "two.py", "class Thing:\n    pass\n")
+        found = project(
+            "class Device:\n    def go(self, a: Thing) -> None: ...\n",
+            module_text("class Device:\n    pass", exports={"Device": "Device"}),
+        )
+
+        with pytest.raises(
+            ScaffoldError,
+            match=r"Thing is defined in (one, two|two, one), so the scaffold can't tell which to use",
+        ):
+            found.plan()
+
+    def test_a_name_the_package_defines_twice_is_fine_when_not_needed(
+        self, project, tmp_path
+    ):
+        write(tmp_path, "one.py", "class Thing:\n    pass\n")
+        write(tmp_path, "two.py", "class Thing:\n    pass\n")
+        found = project(
+            "class Device:\n    def go(self) -> None: ...\n",
+            module_text("class Device:\n    pass", exports={"Device": "Device"}),
+        )
+
+        assert found.plan().added == ["indigo.Device.go"]
+
+    def test_a_name_defined_in_the_file_is_not_imported(self, project, tmp_path):
+        extra = write(tmp_path, "extra.py", "class First:\n    pass\n")
+        found = project(
+            "class First: ...\nclass Second(First): ...\n",
+            module_text(),
+        )
+
+        found.plan({"indigo.First": "extra", "indigo.Second": "extra"}).apply()
+
+        assert "import" not in extra.read_text()
+
+    def test_error_names_the_file_and_the_name(self, project):
+        found = project(
+            "class Device:\n    def go(self, a: Unknown) -> None: ...\n",
+            module_text("class Device:\n    pass", exports={"Device": "Device"}),
+        )
+
+        with pytest.raises(ScaffoldError) as error:
+            found.plan()
+
+        assert str(error.value) == (
+            f"can't import Unknown into {found.path}: neither the stubs nor the mock "
+            "define it, so add it by hand"
+        )
+
+
+# MARK: _Unqualify
+class TestUnqualify:
+    def unqualify(self, source: str, strings: bool = True) -> str:
+        tree = ast.parse(source, mode="eval").body
+        return ast.unparse(_Unqualify("indigo", strings=strings).visit(tree))
+
+    def test_attribute_of_the_package(self):
+        assert self.unqualify("indigo.Device") == "Device"
+
+    def test_other_attributes_are_untouched(self):
+        assert self.unqualify("typing.Any") == "typing.Any"
+        assert self.unqualify("a.indigo.Device") == "a.indigo.Device"
+        assert self.unqualify("indigo.devices.Device") == "devices.Device"
+
+    def test_inside_a_subscript(self):
+        assert self.unqualify("list[indigo.Device]") == "list[Device]"
+
+    def test_string_annotation_is_unquoted(self):
+        assert self.unqualify("'indigo.Device'") == "Device"
+        assert self.unqualify("'list[indigo.Device]'") == "list[Device]"
+
+    def test_nested_string_annotation(self):
+        assert self.unqualify("'indigo.Device' | None") == "Device | None"
+        assert self.unqualify("list['indigo.Device']") == "list[Device]"
+
+    def test_string_that_is_not_an_annotation_is_left_quoted(self):
+        assert self.unqualify("'not valid(' ") == "'not valid('"
+
+    def test_other_constants_are_untouched(self):
+        assert self.unqualify("None | 1") == "None | 1"
+
+    def test_strings_are_left_quoted_without_strings(self):
+        assert self.unqualify("'indigo.Device'", strings=False) == "'indigo.Device'"
+        assert self.unqualify("indigo.Device", strings=False) == "Device"
+
+
+# MARK: _Index
+class TestIndex:
+    def test_top_level_module_reads_its_folder(self, project, tmp_path):
+        write(tmp_path, "one.py", "class A:\n    pass\n\n\ndef f():\n    pass\n")
+        write(tmp_path, "sub/two.py", "class Hidden:\n    pass\n")
+        found = project("", module_text("class Own:\n    pass"))
+
+        index = _Index(found.mock)
+
+        assert index.root == tmp_path
+        assert index.module_of("A") == "one"
+        assert index.module_of("f") == "one"
+        assert index.module_of("Own") == found.path.stem
+        assert index.module_of("Hidden") is None
+        assert index.module_of("Nothing") is None
+
+    def test_package_reads_its_folders_recursively(self, tmp_path, monkeypatch):
+        monkeypatch.syspath_prepend(str(tmp_path))
+        before = set(sys.modules)
+        write(tmp_path, "mockpkg/__init__.py", "from .server import Mock\nTop = 1\n")
+        write(
+            tmp_path,
+            "mockpkg/server.py",
+            "from types import ModuleType\n\n\nclass Mock(ModuleType):\n    pass\n",
+        )
+        write(tmp_path, "mockpkg/sub/deep.py", "class Deep:\n    pass\n")
+        write(tmp_path, "mockpkg/sub/__init__.py", "class InSub:\n    pass\n")
+        write(tmp_path, "toplevel.py", "class Outside:\n    pass\n")
+        try:
+            mock = importlib.import_module("mockpkg").Mock("indigo")
+
+            index = _Index(mock)
+
+            assert index.root == tmp_path
+            assert index.module_of("Deep") == "mockpkg.sub.deep"
+            assert index.module_of("InSub") == "mockpkg.sub"
+            assert index.module_of("Top") == "mockpkg"
+            assert index.module_of("Mock") == "mockpkg.server"
+            assert index.module_of("Outside") is None
+        finally:
+            for name in set(sys.modules) - before:
+                del sys.modules[name]
+
+    def test_defined_twice(self, project, tmp_path):
+        write(tmp_path, "one.py", "class A:\n    pass\n")
+        write(tmp_path, "two.py", "class A:\n    pass\n\n\nclass B:\n    pass\n")
+        found = project("", module_text())
+
+        index = _Index(found.mock)
+
+        assert index.module_of("B") == "two"
+        with pytest.raises(
+            ScaffoldError, match=r"A is defined in one, two, so the scaffold can't tell"
+        ):
+            index.module_of("A")
+
+    def test_path_of_a_module_and_a_package(self, project, tmp_path):
+        found = project("", module_text())
+        write(tmp_path, "pkg/__init__.py")
+        write(tmp_path, "pkg/mod.py")
+        index = _Index(found.mock)
+
+        assert index.path_of("pkg") == tmp_path / "pkg" / "__init__.py"
+        assert index.path_of("pkg.mod") == tmp_path / "pkg" / "mod.py"
+        assert index.path_of("pkg.new") == tmp_path / "pkg" / "new.py"
+        assert index.path_of("top") == tmp_path / "top.py"
+
+    def test_load(self, project, tmp_path):
+        write(tmp_path, "helpers.py", "class A:\n    pass\n")
+        found = project("", module_text())
+        index = _Index(found.mock)
+
+        assert index.load("A") is importlib.import_module("helpers").A
+        assert index.load("Nothing") is None
+
+
+class TestDefinedNames:
+    def test_names(self):
+        tree = ast.parse(
+            textwrap.dedent(
+                """
+                import os
+                from a import b
+                class C: ...
+                def d(): ...
+                async def e(): ...
+                f = g = 1
+                h: int = 1
+                i: int
+                j.k = 1
+                (l, m) = 1, 2
+                n.o: int = 1
+                if True:
+                    p = 1
+                """
+            )
+        )
+
+        assert _defined_names(tree) == {"C", "d", "e", "f", "g", "h"}
+
+    def test_empty_module(self):
+        assert _defined_names(ast.parse("")) == set()
+
+
+# MARK: Scaffold
+class TestScaffoldPlan:
+    def test_again(self):
+        assert not Scaffold().again
+        assert not Scaffold(decorated=["a"], added=["b"], skipped=["c"]).again
+        assert Scaffold(classes=["a"]).again
+        assert Scaffold(wired=["a"]).again
+
+    def test_apply_returns_created_and_edited_paths(self, tmp_path):
+        edited = tmp_path / "edited.py"
+        edited.write_text("x\n")
+        created = tmp_path / "newpkg" / "created.py"
+        plan = Scaffold()
+        plan.edits[edited] = [Edit(1, 1, ["y"])]
+        plan.created[created] = ["", "", "class A: ..."]
+
+        assert plan.apply() == sorted([edited, created])
+
+        assert edited.read_text() == "x\ny\n"
+        assert created.read_text() == "\n\nclass A: ...\n"
+        assert (tmp_path / "newpkg" / "__init__.py").read_text() == ""
 
 
 # MARK: Imports
@@ -981,7 +2465,7 @@ class TestImports:
 
         found.plan().apply()
 
-        assert found.text == before.replace(
+        assert found.text == f"{FUTURE}\n" + before.replace(
             "class Device:\n    pass\n",
             "class Device:\n    pass\n\n"
             "    @not_implemented\n"
@@ -1020,7 +2504,7 @@ class TestImports:
             """,
             exports={"Device": "Device"},
             header=(
-                f"{HEADER}\nfrom typing import Any, Callable\nimport datetime\n{IMPORT}"
+                f"{FUTURE}\n{HEADER}\nfrom typing import Any, Callable\nimport datetime\n{IMPORT}"
             ),
         )
         assert found.reload().mock.Device is not None
@@ -1053,7 +2537,7 @@ class TestImports:
             """,
             exports={"Device": "Device"},
             header=(
-                f"{HEADER}\nfrom typing import Any as A, Callable\nimport numbers as nb\n{IMPORT}"
+                f"{FUTURE}\n{HEADER}\nfrom typing import Any as A, Callable\nimport numbers as nb\n{IMPORT}"
             ),
         )
         assert found.reload().mock.Device is not None
@@ -1195,7 +2679,7 @@ class TestImports:
             found.plan()
 
         assert str(found.path) in str(error.value)
-        assert "add it to" in str(error.value)
+        assert "neither the stubs nor the mock define it" in str(error.value)
 
     def test_name_in_a_default_value_is_imported(self, project):
         found = project(
@@ -1471,10 +2955,17 @@ class TestNamed:
 
         assert len(_named(body, "x")) == 1
 
-    def test_plain_assignment_and_attribute_targets_are_not_named(self):
-        body = self.parse("x = 1\nself.x: int\n")
+    def test_plain_assignment_is_named(self):
+        body = self.parse("x = 1\ny = x\nz, w = 1, 2\n")
+
+        assert [n.lineno for n in _named(body, "x")] == [1]
+        assert [n.lineno for n in _named(body, "y")] == [2]
+
+    def test_assignment_to_an_attribute_or_a_tuple_is_not_named(self):
+        body = self.parse("self.x = 1\nself.x: int\nz, w = 1, 2\n")
 
         assert _named(body, "x") == []
+        assert _named(body, "z") == []
 
 
 class TestClassNode:
