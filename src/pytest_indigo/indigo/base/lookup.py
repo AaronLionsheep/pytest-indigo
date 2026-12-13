@@ -57,7 +57,7 @@ class _ElemLookup:
             except KeyError:
                 raise KeyError(f"'key id {key} not found in database'")
         elif isinstance(key, str):
-            for elem in self:
+            for elem in self._elements.values():
                 if elem.name == key:
                     return elem._copy_from_server()
 
@@ -83,7 +83,7 @@ class _ElemLookup:
                 "elem or key type must be either an elem integer ID, elem string name, or elem instance"
             )
 
-        for elem in self:
+        for elem in self._elements.values():
             if (
                 isinstance(key, int)
                 and elem.id == key
@@ -97,7 +97,7 @@ class _ElemLookup:
         return False
 
     def __iter__(self) -> Iterator[Any]:
-        return self._elements.values().__iter__()
+        return self.iter()
 
     def __len__(self) -> int:
         return len(self._elements)

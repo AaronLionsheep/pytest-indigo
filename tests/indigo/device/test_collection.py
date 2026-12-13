@@ -207,3 +207,12 @@ class TestOtherCollections:
         assert variables._subscribed_to_changes is False
         variables.subscribeToChanges()
         assert variables._subscribed_to_changes is True
+
+
+def test_iter_dunder_yields_copies(devices):
+    dev = add(devices, "lamp")
+
+    for item in devices:
+        item.name = "UPDATED"
+
+    assert devices._elements[dev.id].name == "lamp"

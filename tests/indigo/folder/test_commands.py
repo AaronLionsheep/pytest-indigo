@@ -100,7 +100,14 @@ class TestDunderContains:
 
 
 # MARK: __iter__()
-class TestDunderIter: ...
+class TestDunderIter:
+    def test_yields_copies(self, folder: FolderCmds):
+        f = folder.create("pytest")
+
+        for item in folder:
+            item.name = "UPDATED"
+
+        assert folder._elements[f.id].name == "pytest"
 
 
 # MARK: __len__()

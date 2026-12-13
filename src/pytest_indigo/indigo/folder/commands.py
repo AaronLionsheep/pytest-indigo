@@ -31,7 +31,7 @@ class FolderCmds(_ElemLookup):
                     i += 1
 
         # Ensure the desired name is unique
-        for folder in self:
+        for folder in self._elements.values():
             if folder.name == name:
                 raise ValueError("NameNotUniqueError")
 
