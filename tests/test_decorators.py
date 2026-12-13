@@ -2,9 +2,11 @@ import pytest
 
 from pytest_indigo import IndigoMock
 from pytest_indigo.decorators import (
+    IMPLEMENTED,
     NOT_IMPLEMENTED,
     PARTIAL,
     STATUS_ATTRIBUTE,
+    does_nothing,
     min_api_version,
     not_implemented,
     partially_implemented,
@@ -87,6 +89,21 @@ class TestPartiallyImplemented:
 
 
 # MARK: not_implemented()
+class TestDoesNothing:
+    def test_returns_the_function_itself(self):
+        def func():
+            """Docstring."""
+
+        assert does_nothing(func) is func
+        assert func() is None
+
+    def test_sets_status_attribute(self):
+        @does_nothing
+        def func(): ...
+
+        assert getattr(func, STATUS_ATTRIBUTE) == IMPLEMENTED == "implemented"
+
+
 class TestNotImplemented:
     def test_raises(self):
         @not_implemented

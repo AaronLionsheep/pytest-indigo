@@ -5,8 +5,10 @@ from types import SimpleNamespace
 
 import pytest
 
+from pytest_indigo.audit import resolve, run
 from pytest_indigo.audit.resolve import (
     _MISSING,
+    NOT_IN_INDIGO,
     AuditResult,
     MemberResult,
     Status,
@@ -21,6 +23,7 @@ from pytest_indigo.audit.resolve import (
 from pytest_indigo.audit.signatures import Param, ParamKind
 from pytest_indigo.audit.stubs import Kind, StubModule, read_module
 from pytest_indigo.decorators import (
+    does_nothing,
     min_api_version,
     not_implemented,
     partially_implemented,
@@ -274,6 +277,12 @@ class TestClassifyFunction:
     def test_plain_function_has_no_status(self):
         assert classify_function(returns_value) is Status.IMPLEMENTED
 
+    def test_does_nothing_is_implemented(self):
+        @does_nothing
+        def callback(): ...
+
+        assert classify_function(callback) is Status.IMPLEMENTED
+
 
 # MARK: is_empty()
 class TestIsEmpty:
@@ -499,6 +508,50 @@ class TestAuditModules:
 
 # MARK: audit() class members
 class TestAuditClassMembers:
+    def test_missing_member_not_in_indigo(self, monkeypatch):
+        monkeypatch.setitem(NOT_IN_INDIGO, "indigo.Thing.absent", "Not in Indigo.")
+
+        class Thing:
+            pass
+
+        classes = audit_classes(
+            "class Thing:\n    def absent(self): ...\n    def other(self): ...",
+            SimpleNamespace(Thing=Thing),
+        )
+
+        absent, other = classes["indigo.Thing"].members
+        assert (absent.status, absent.reason) == (
+            Status.NOT_IN_INDIGO,
+            "Not in Indigo.",
+        )
+        assert (other.status, other.reason) == (Status.MISSING, None)
+
+    def test_member_not_in_indigo_keeps_its_status_when_the_mock_has_it(
+        self, monkeypatch
+    ):
+        monkeypatch.setitem(NOT_IN_INDIGO, "indigo.Thing.present", "Not in Indigo.")
+
+        class Thing:
+            def present(self):
+                return 1
+
+        classes = audit_classes(
+            "class Thing:\n    def present(self): ...", SimpleNamespace(Thing=Thing)
+        )
+
+        (present,) = classes["indigo.Thing"].members
+        assert (present.status, present.reason) == (Status.IMPLEMENTED, None)
+
+    def test_not_in_indigo_names_stub_members(self):
+        """Every entry names a member of the stubs, so a typo can't hide a missing member."""
+        names = {
+            f"{klass.name}.{member.name}"
+            for klass in run().classes
+            for member in klass.members
+        }
+
+        assert set(resolve.NOT_IN_INDIGO) <= names
+
     def test_statuses(self):
         class Thing:
             def implemented(self):

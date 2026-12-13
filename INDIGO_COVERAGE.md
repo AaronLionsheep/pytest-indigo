@@ -11,8 +11,9 @@ Every member of the stubs has one status:
 - 🔴 **Not implemented**: raises `NotImplementedException` when used.
 - 🔴 **Empty**: the body is only a docstring, `...` or `pass`, so it returns `None` silently.
 - 🔴 **Missing**: not in the mock.
+- ⚪ **Not in Indigo**: the stubs declare it, but Indigo doesn't define it either, so the mock leaves it out. The reason is listed under its entry.
 
-Coverage is the share of members that are implemented:
+Coverage is the share of members that are implemented, leaving out members that aren't in Indigo:
 
 - 🟩 Mostly covered: 80% or more
 - 🟨 Partially covered: 25% to 79%
@@ -22,18 +23,19 @@ Coverage is the share of members that are implemented:
 
 | Status | Members |
 |---|---:|
-| 🟢 Implemented | 598 |
+| 🟢 Implemented | 633 |
 | 🟡 Partial | 3 |
 | 🔴 Not implemented | 519 |
-| 🔴 Empty | 1 |
-| 🔴 Missing | 54 |
+| 🔴 Empty | 0 |
+| 🔴 Missing | 0 |
+| ⚪ Not in Indigo | 20 |
 | **Total** | **1175** |
 
 Signature drift: 1 member's parameters differ from the stub's, listed under their entries.
 
 | API | Coverage | Implemented |
 |---|---|---:|
-| **Total** | 🟨⁠🟨⁠🟨⁠🟨⁠🟨⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 50% | 598 / 1175 |
+| **Total** | 🟨⁠🟨⁠🟨⁠🟨⁠🟨⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 54% | 633 / 1155 |
 | **[All elements](#all-elements)** | 🟨⁠🟨⁠🟨⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 39% | 9 / 23 |
 | [Every element](#every-element) | 🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩 100% | 8 / 8 |
 | [Every collection](#every-collection) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 6% | 1 / 15 |
@@ -98,8 +100,8 @@ Signature drift: 1 member's parameters differ from the stub's, listed under thei
 | [`indigo.host.*`](#indigohost) | 🟥⁠🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 20% | 1 / 5 |
 | [`indigo.PluginInfo`](#indigoplugininfo) | 🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 8% | 2 / 23 |
 | | | |
-| **[Plugins](#plugins)** | 🟨⁠🟨⁠🟨⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 30% | 26 / 85 |
-| [`indigo.PluginBase`](#indigopluginbase) | 🟨⁠🟨⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 29% | 23 / 78 |
+| **[Plugins](#plugins)** | 🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠⬜ 93% | 61 / 65 |
+| [`indigo.PluginBase`](#indigopluginbase) | 🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩 100% | 58 / 58 |
 | [`indigo.IndigoLogger`](#indigoindigologger) | 🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩 100% | 2 / 2 |
 | [`indigo.CallbackCompleteHandler`](#indigocallbackcompletehandler) | 🟥⁠🟥⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 20% | 1 / 5 |
 | | | |
@@ -1167,11 +1169,11 @@ Stub class `PluginInfo`, mocked by `pytest_indigo.indigo.plugin.PluginInfo`, fou
 
 ## Plugins
 
-Coverage: 🟨⁠🟨⁠🟨⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 30%: 26 implemented, 0 partial, 4 not implemented, 1 empty, 54 missing.
+Coverage: 🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠⬜ 93%: 61 implemented, 0 partial, 4 not implemented, 0 empty, 0 missing, 20 not in Indigo.
 
 ### `indigo.PluginBase`
 
-Coverage: 🟨⁠🟨⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ 29%: 23 implemented, 0 partial, 0 not implemented, 1 empty, 54 missing.
+Coverage: 🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩⁠🟩 100%: 58 implemented, 0 partial, 0 not implemented, 0 empty, 0 missing, 20 not in Indigo.
 
 The base class of a plugin, and `indigo.activePlugin`.
 
@@ -1199,64 +1201,87 @@ Stub class `PluginBase`, mocked by `pytest_indigo.indigo.plugin_base.PluginBase`
 | `plugin_file_handler` | attribute | 🟢 Implemented |
 | `stop_thread` | attribute | 🟢 Implemented |
 | `debug` | property | 🟢 Implemented |
-| `__getattr__` | method | 🔴 Missing |
+| `__getattr__` | method | ⚪ Not in Indigo |
 | `__init__` | method | 🟢 Implemented |
-| `startup` | method | 🔴 Missing |
-| `shutdown` | method | 🔴 Missing |
-| `runConcurrentThread` | method | 🔴 Missing |
-| `stopConcurrentThread` | method | 🔴 Missing |
-| `update` | method | 🔴 Missing |
-| `sleep` | method | 🔴 Missing |
+| `startup` | method | ⚪ Not in Indigo |
+| `shutdown` | method | ⚪ Not in Indigo |
+| `runConcurrentThread` | method | ⚪ Not in Indigo |
+| `stopConcurrentThread` | method | 🟢 Implemented |
+| `update` | method | ⚪ Not in Indigo |
+| `sleep` | method | 🟢 Implemented |
 | `getPrefsConfigUiValues` | method | 🟢 Implemented |
 | `validatePrefsConfigUi` | method | 🟢 Implemented |
-| `closedPrefsConfigUi` | method | 🔴 Empty |
-| `deviceStartComm` | method | 🔴 Missing |
-| `deviceStopComm` | method | 🔴 Missing |
-| `deviceCreated` | method | 🔴 Missing |
-| `deviceDeleted` | method | 🔴 Missing |
-| `deviceUpdated` | method | 🔴 Missing |
-| `getDeviceConfigUiValues` | method | 🔴 Missing |
-| `validateDeviceConfigUi` | method | 🔴 Missing |
-| `closedDeviceConfigUi` | method | 🔴 Missing |
-| `getDeviceStateList` | method | 🔴 Missing |
-| `getDeviceDisplayStateId` | method | 🔴 Missing |
-| `executeAction` | method | 🔴 Missing |
-| `getActionConfigUiValues` | method | 🔴 Missing |
-| `validateActionConfigUi` | method | 🔴 Missing |
-| `closedActionConfigUi` | method | 🔴 Missing |
-| `triggerCreated` | method | 🔴 Missing |
-| `triggerDeleted` | method | 🔴 Missing |
-| `triggerUpdated` | method | 🔴 Missing |
-| `triggerStartProcessing` | method | 🔴 Missing |
-| `triggerStopProcessing` | method | 🔴 Missing |
-| `didTriggerProcessingPropertyChange` | method | 🔴 Missing |
-| `getTriggerConfigUiValues` | method | 🔴 Missing |
-| `validateTriggerConfigUi` | method | 🔴 Missing |
-| `closedTriggerConfigUi` | method | 🔴 Missing |
-| `actionGroupCreated` | method | 🔴 Missing |
-| `actionGroupDeleted` | method | 🔴 Missing |
-| `actionGroupUpdated` | method | 🔴 Missing |
-| `controlPageCreated` | method | 🔴 Missing |
-| `controlPageDeleted` | method | 🔴 Missing |
-| `controlPageUpdated` | method | 🔴 Missing |
-| `scheduleCreated` | method | 🔴 Missing |
-| `scheduleDeleted` | method | 🔴 Missing |
-| `scheduleUpdated` | method | 🔴 Missing |
-| `variableCreated` | method | 🔴 Missing |
-| `variableDeleted` | method | 🔴 Missing |
-| `variableUpdated` | method | 🔴 Missing |
-| `insteonCmdIncoming` | method | 🔴 Missing |
-| `insteonCmdOutgoing` | method | 🔴 Missing |
-| `x10CmdIncoming` | method | 🔴 Missing |
-| `x10CmdOutgoing` | method | 🔴 Missing |
-| `broadcastReceived` | method | 🔴 Missing |
-| `logBroadcast` | method | 🔴 Missing |
-| `getMenuActionConfigUiValues` | method | 🔴 Missing |
-| `validateMenuActionConfigUi` | method | 🔴 Missing |
-| `closedMenuActionConfigUi` | method | 🔴 Missing |
-| `getDeviceGroupList` | method | 🔴 Missing |
-| `getDeviceList` | method | 🔴 Missing |
-| `menuChanged` | method | 🔴 Missing |
+| `closedPrefsConfigUi` | method | 🟢 Implemented |
+| `deviceStartComm` | method | 🟢 Implemented |
+| `deviceStopComm` | method | 🟢 Implemented |
+| `deviceCreated` | method | 🟢 Implemented |
+| `deviceDeleted` | method | 🟢 Implemented |
+| `deviceUpdated` | method | 🟢 Implemented |
+| `getDeviceConfigUiValues` | method | 🟢 Implemented |
+| `validateDeviceConfigUi` | method | 🟢 Implemented |
+| `closedDeviceConfigUi` | method | 🟢 Implemented |
+| `getDeviceStateList` | method | 🟢 Implemented |
+| `getDeviceDisplayStateId` | method | 🟢 Implemented |
+| `executeAction` | method | ⚪ Not in Indigo |
+| `getActionConfigUiValues` | method | 🟢 Implemented |
+| `validateActionConfigUi` | method | 🟢 Implemented |
+| `closedActionConfigUi` | method | 🟢 Implemented |
+| `triggerCreated` | method | 🟢 Implemented |
+| `triggerDeleted` | method | 🟢 Implemented |
+| `triggerUpdated` | method | 🟢 Implemented |
+| `triggerStartProcessing` | method | 🟢 Implemented |
+| `triggerStopProcessing` | method | 🟢 Implemented |
+| `didTriggerProcessingPropertyChange` | method | 🟢 Implemented |
+| `getTriggerConfigUiValues` | method | ⚪ Not in Indigo |
+| `validateTriggerConfigUi` | method | ⚪ Not in Indigo |
+| `closedTriggerConfigUi` | method | ⚪ Not in Indigo |
+| `actionGroupCreated` | method | 🟢 Implemented |
+| `actionGroupDeleted` | method | 🟢 Implemented |
+| `actionGroupUpdated` | method | 🟢 Implemented |
+| `controlPageCreated` | method | 🟢 Implemented |
+| `controlPageDeleted` | method | 🟢 Implemented |
+| `controlPageUpdated` | method | 🟢 Implemented |
+| `scheduleCreated` | method | 🟢 Implemented |
+| `scheduleDeleted` | method | 🟢 Implemented |
+| `scheduleUpdated` | method | 🟢 Implemented |
+| `variableCreated` | method | 🟢 Implemented |
+| `variableDeleted` | method | 🟢 Implemented |
+| `variableUpdated` | method | 🟢 Implemented |
+| `insteonCmdIncoming` | method | ⚪ Not in Indigo |
+| `insteonCmdOutgoing` | method | ⚪ Not in Indigo |
+| `x10CmdIncoming` | method | ⚪ Not in Indigo |
+| `x10CmdOutgoing` | method | ⚪ Not in Indigo |
+| `broadcastReceived` | method | ⚪ Not in Indigo |
+| `logBroadcast` | method | ⚪ Not in Indigo |
+| `getMenuActionConfigUiValues` | method | 🟢 Implemented |
+| `validateMenuActionConfigUi` | method | ⚪ Not in Indigo |
+| `closedMenuActionConfigUi` | method | ⚪ Not in Indigo |
+| `getDeviceGroupList` | method | ⚪ Not in Indigo |
+| `getDeviceList` | method | ⚪ Not in Indigo |
+| `menuChanged` | method | ⚪ Not in Indigo |
+
+Not in Indigo:
+
+- `__getattr__`: Only in the stubs, so type checkers accept attributes a plugin sets. Indigo's `PluginBase` doesn't define it.
+- `startup`: Indigo's `PluginBase` doesn't define it: Indigo calls it only when the plugin does.
+- `shutdown`: Indigo's `PluginBase` doesn't define it: Indigo calls it only when the plugin does.
+- `runConcurrentThread`: Indigo's `PluginBase` doesn't define it: Indigo starts the thread only when the plugin defines it.
+- `update`: Indigo's `PluginBase` doesn't define it.
+- `executeAction`: Indigo's `PluginBase` doesn't define it.
+- `getTriggerConfigUiValues`: Indigo's `PluginBase` calls it `getEventConfigUiValues`, for the plugin's Events.xml.
+- `validateTriggerConfigUi`: Indigo's `PluginBase` calls it `validateEventConfigUi`, for the plugin's Events.xml.
+- `closedTriggerConfigUi`: Indigo's `PluginBase` calls it `closedEventConfigUi`, for the plugin's Events.xml.
+- `insteonCmdIncoming`: Indigo's `PluginBase` doesn't define it: a plugin that subscribes defines it.
+- `insteonCmdOutgoing`: Indigo's `PluginBase` doesn't define it: a plugin that subscribes defines it.
+- `x10CmdIncoming`: Indigo's `PluginBase` doesn't define it: a plugin that subscribes defines it.
+- `x10CmdOutgoing`: Indigo's `PluginBase` doesn't define it: a plugin that subscribes defines it.
+- `broadcastReceived`: Indigo's `PluginBase` doesn't define it: a plugin that subscribes defines it.
+- `logBroadcast`: Indigo's `PluginBase` doesn't define it: a plugin that subscribes defines it.
+- `validateMenuActionConfigUi`: Indigo's `PluginBase` doesn't define it: Indigo calls it only when the plugin does.
+- `closedMenuActionConfigUi`: Indigo's `PluginBase` doesn't define it: Indigo calls it only when the plugin does.
+- `getDeviceGroupList`: A name plugins give their own callbacks in their XML. Indigo's `PluginBase` doesn't define it.
+- `getDeviceList`: A name plugins give their own callbacks in their XML. Indigo's `PluginBase` doesn't define it.
+- `menuChanged`: A name plugins give their own callbacks in their XML. Indigo's `PluginBase` doesn't define it.
 
 ### `indigo.IndigoLogger`
 

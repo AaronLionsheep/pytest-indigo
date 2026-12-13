@@ -16,6 +16,7 @@ STATUS_LABELS = {  # In display order, best first
     Status.NOT_IMPLEMENTED: "Not implemented",
     Status.EMPTY: "Empty",
     Status.MISSING: "Missing",
+    Status.NOT_IN_INDIGO: "Not in Indigo",
 }
 
 STATUS_ICONS = {
@@ -24,8 +25,9 @@ STATUS_ICONS = {
     Status.NOT_IMPLEMENTED: "🔴",
     Status.EMPTY: "🔴",
     Status.MISSING: "🔴",
+    Status.NOT_IN_INDIGO: "⚪",
 }
-"""A stoplight per status: only implemented members count towards coverage."""
+"""A stoplight per status: only implemented members count towards coverage, and members not in Indigo don't count."""
 
 COVERAGE_LEVELS = [
     (0.8, "🟩", "Mostly covered", "80% or more"),
@@ -51,17 +53,23 @@ WORD_JOINER = "\u2060"
 
 def summarize(members: list[MemberResult]) -> dict:
     """
-    Counts per status, coverage (the share of members that are fully implemented), and how many members' parameters
-    differ from the stub's.
+    Counts per status, coverage (the share of members that are fully implemented, leaving out members that aren't in
+    Indigo), and how many members' parameters differ from the stub's.
     """
     counts = Counter(member.status for member in members)
     summary: dict = {"total": len(members)}
     summary.update({status.value: counts[status] for status in Status})
+    counted = _counted(summary)
     summary["coverage"] = (
-        round(counts[Status.IMPLEMENTED] / len(members), 4) if members else 1.0
+        round(counts[Status.IMPLEMENTED] / counted, 4) if counted else 1.0
     )
     summary["drift"] = sum(1 for member in members if member.drift)
     return summary
+
+
+def _counted(summary: dict) -> int:
+    """How many members count towards coverage: all but those not in Indigo."""
+    return summary["total"] - summary.get(Status.NOT_IN_INDIGO.value, 0)
 
 
 def to_json(result: AuditResult, stubs: str) -> str:
@@ -72,6 +80,7 @@ def to_json(result: AuditResult, stubs: str) -> str:
                 "kind": m.kind.value,
                 "status": m.status.value,
                 "drift": list(m.drift),
+                **({"reason": m.reason} if m.reason else {}),
             }
             for m in items
         ]
@@ -119,8 +128,12 @@ def to_markdown(result: AuditResult, stubs: str) -> str:
         f"- {_status(Status.NOT_IMPLEMENTED, bold=True)}: raises `NotImplementedException` when used.",
         f"- {_status(Status.EMPTY, bold=True)}: the body is only a docstring, `...` or `pass`, so it returns `None` silently.",
         f"- {_status(Status.MISSING, bold=True)}: not in the mock.",
+        (
+            f"- {_status(Status.NOT_IN_INDIGO, bold=True)}: the stubs declare it, but Indigo doesn't define it "
+            "either, so the mock leaves it out. The reason is listed under its entry."
+        ),
         "",
-        "Coverage is the share of members that are implemented:",
+        "Coverage is the share of members that are implemented, leaving out members that aren't in Indigo:",
         "",
         *[
             f"- {colour} {label}: {description}"
@@ -167,6 +180,7 @@ def to_markdown(result: AuditResult, stubs: str) -> str:
             ]
             lines += _member_table(entry.members)
             lines += _drift_list(entry.members)
+            lines += _reason_list(entry.members)
 
     # Sections end with a blank line when they have no note, so drop the repeats
     lines = [
@@ -251,7 +265,7 @@ def _status_table(summary: dict) -> list[str]:
 
 def _summary_row(name: str, summary: dict) -> str:
     implemented = summary[Status.IMPLEMENTED.value]
-    return f"| {name} | {coverage(summary)} | {implemented} / {summary['total']} |"
+    return f"| {name} | {coverage(summary)} | {implemented} / {_counted(summary)} |"
 
 
 def coverage(summary: dict) -> str:
@@ -261,7 +275,7 @@ def coverage(summary: dict) -> str:
     The bar and the percentage round down, so only a fully covered section shows a full bar and 100%. The first
     square always shows the level's colour, so a section under 10% still reads as red.
     """
-    total, implemented = summary["total"], summary[Status.IMPLEMENTED.value]
+    total, implemented = _counted(summary), summary[Status.IMPLEMENTED.value]
     share = implemented / total if total else 1.0
     colour = next(
         colour for minimum, colour, _, _ in COVERAGE_LEVELS if share >= minimum
@@ -276,9 +290,11 @@ def _coverage_line(members: list[MemberResult]) -> list[str]:
     if not members:
         return []
     summary = summarize(members)
+    # Most sections have nothing that isn't in Indigo, so leave that count out unless there is
     counts = ", ".join(
-        f"{summary[status.value]} {label.lower()}"
+        f"{summary[status.value]} {label[0].lower()}{label[1:]}"
         for status, label in STATUS_LABELS.items()
+        if status is not Status.NOT_IN_INDIGO or summary[status.value]
     )
     return [f"Coverage: {coverage(summary)}: {counts}.", ""]
 
@@ -301,6 +317,16 @@ def _drift_list(members: list[MemberResult]) -> list[str]:
         return []
     lines = ["", "Parameters that differ from the stub's:", ""]
     lines += [f"- `{m.name}`: {'; '.join(m.drift)}." for m in drifted]
+    return lines
+
+
+def _reason_list(members: list[MemberResult]) -> list[str]:
+    """Why each member that isn't in Indigo is left out, below an entry's member table."""
+    excluded = [member for member in members if member.reason]
+    if not excluded:
+        return []
+    lines = ["", "Not in Indigo:", ""]
+    lines += [f"- `{m.name}`: {m.reason}" for m in excluded]
     return lines
 
 

@@ -5,6 +5,7 @@ import logging
 from typing import Any, Tuple  # noqa: UP035
 
 from pytest_indigo.decorators import (
+    does_nothing,
     min_api_version,
     not_implemented,
     partially_implemented,
@@ -153,6 +154,9 @@ class ServerInfo:
         Order: reflector URL > Bonjour name > localhost. No trailing slash.
         """
 
+    # pytest-indigo has no event log yet, so the entry is dropped. The plugin's logger calls this for every message, so
+    # it must never raise.
+    @does_nothing
     def log(
         self,
         message: str,
@@ -164,9 +168,6 @@ class ServerInfo:
         Write a log entry to the Indigo event log.
         Use level=logging.WARNING for orange text, level=logging.ERROR or isError=True for red.
         """
-        # pytest-indigo has no event log, so the entry is dropped. The body isn't empty on purpose: the plugin's
-        # logger calls this for every message, so it must never raise, and the scaffold must not decorate it.
-        return
 
     @not_implemented
     def removeAllDelayedActions(self) -> None:

@@ -11,6 +11,16 @@ STATUS_ATTRIBUTE = "__pytest_indigo_status__"
 
 NOT_IMPLEMENTED = "not_implemented"
 PARTIAL = "partial"
+IMPLEMENTED = "implemented"
+
+
+def does_nothing(f):
+    """
+    Mark a member that does nothing on purpose, because it does nothing in Indigo either, such as a callback a plugin
+    overrides. The coverage audit then counts it as implemented instead of empty.
+    """
+    setattr(f, STATUS_ATTRIBUTE, IMPLEMENTED)
+    return f
 
 
 def partially_implemented(notes: str = ""):

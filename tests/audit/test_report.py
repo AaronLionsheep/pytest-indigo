@@ -16,6 +16,7 @@ from pytest_indigo.audit.report import (
     _anchors,
     _drift_list,
     _drift_sentence,
+    _reason_list,
     _title,
     coverage,
     summarize,
@@ -102,9 +103,26 @@ class TestSummarize:
             "not_implemented": 1,
             "partial": 1,
             "implemented": 2,
+            "not_in_indigo": 0,
             "coverage": 0.3333,
             "drift": 0,
         }
+
+    def test_members_not_in_indigo_dont_count_towards_coverage(self):
+        summary = summarize(
+            [
+                member("a", Status.IMPLEMENTED),
+                member("b", Status.MISSING),
+                member("c", Status.NOT_IN_INDIGO),
+            ]
+        )
+
+        assert summary["total"] == 3
+        assert summary["not_in_indigo"] == 1
+        assert summary["coverage"] == 0.5
+
+    def test_only_members_not_in_indigo_is_fully_covered(self):
+        assert summarize([member("a", Status.NOT_IN_INDIGO)])["coverage"] == 1.0
 
     def test_counts_members_with_drift(self):
         summary = summarize(
@@ -211,6 +229,18 @@ class TestToJson:
                 ],
             },
         ]
+
+    def test_reason_is_listed_for_members_not_in_indigo(self, result):
+        result.modules[0].members[0] = replace(
+            result.modules[0].members[0],
+            status=Status.NOT_IN_INDIGO,
+            reason="Indigo doesn't define it.",
+        )
+
+        data = json.loads(to_json(result, stubs="indigo-stubs/"))
+
+        assert data["modules"][0]["members"][0]["reason"] == "Indigo doesn't define it."
+        assert "reason" not in data["modules"][1]["members"][0]
 
     def test_drift_is_listed_per_member(self, result):
         result.modules[0].members[0] = replace(
@@ -338,6 +368,26 @@ class TestDriftSentence:
 
 
 # MARK: _drift_list()
+class TestReasonList:
+    def test_no_members_not_in_indigo(self):
+        assert _reason_list([member("a"), member("b", Status.MISSING)]) == []
+
+    def test_lists_why_members_are_not_in_indigo(self):
+        members = [
+            member("a"),
+            replace(
+                member("b", Status.NOT_IN_INDIGO), reason="Indigo doesn't define it."
+            ),
+        ]
+
+        assert _reason_list(members) == [
+            "",
+            "Not in Indigo:",
+            "",
+            "- `b`: Indigo doesn't define it.",
+        ]
+
+
 class TestDriftList:
     def test_no_members(self):
         assert _drift_list([]) == []
@@ -486,7 +536,7 @@ class TestToMarkdown:
     def test_status_legend(self, lines):
         start = lines.index("Every member of the stubs has one status:")
 
-        assert lines[start : start + 8] == [
+        assert lines[start : start + 9] == [
             "Every member of the stubs has one status:",
             "",
             "- 🟢 **Implemented**: works like Indigo.",
@@ -494,14 +544,17 @@ class TestToMarkdown:
             "- 🔴 **Not implemented**: raises `NotImplementedException` when used.",
             "- 🔴 **Empty**: the body is only a docstring, `...` or `pass`, so it returns `None` silently.",
             "- 🔴 **Missing**: not in the mock.",
+            (
+                "- ⚪ **Not in Indigo**: the stubs declare it, but Indigo doesn't define it either, so the mock "
+                "leaves it out. The reason is listed under its entry."
+            ),
             "",
         ]
 
     def test_coverage_legend(self, lines):
-        assert section(
-            lines, "Coverage is the share of members that are implemented:", 6
-        ) == [
-            "Coverage is the share of members that are implemented:",
+        legend = "Coverage is the share of members that are implemented, leaving out members that aren't in Indigo:"
+        assert section(lines, legend, 6) == [
+            legend,
             "",
             "- 🟩 Mostly covered: 80% or more",
             "- 🟨 Partially covered: 25% to 79%",
@@ -510,7 +563,7 @@ class TestToMarkdown:
         ]
 
     def test_status_table(self, lines):
-        assert section(lines, "## Summary", 14) == [
+        assert section(lines, "## Summary", 15) == [
             "## Summary",
             "",
             "| Status | Members |",
@@ -520,6 +573,7 @@ class TestToMarkdown:
             "| 🔴 Not implemented | 1 |",
             "| 🔴 Empty | 2 |",
             "| 🔴 Missing | 2 |",
+            "| ⚪ Not in Indigo | 0 |",
             "| **Total** | **11** |",
             "",
             "Signature drift: every member's parameters match the stub's.",
@@ -636,6 +690,34 @@ class TestToMarkdown:
             "",
         ]
         assert lines.count("Parameters that differ from the stub's:") == 1
+
+    def test_members_not_in_indigo_are_listed_and_counted(
+        self, markdown_result, monkeypatch
+    ):
+        monkeypatch.setattr(report, "arrange", lambda r: arrange(r, GROUPS))
+        device = markdown_result.classes[2]
+        device.members[1] = replace(
+            device.members[1],
+            status=Status.NOT_IN_INDIGO,
+            reason="Indigo doesn't define it.",
+        )
+        lines = (
+            report.to_markdown(markdown_result, stubs="s/")
+            .replace(WORD_JOINER, "")
+            .splitlines()
+        )
+
+        assert "| ⚪ Not in Indigo | 1 |" in lines
+        assert "| `todo` | method | ⚪ Not in Indigo |" in lines
+        table_end = lines.index("| `empty` | method | 🔴 Empty |")
+        assert lines[table_end : table_end + 5] == [
+            "| `empty` | method | 🔴 Empty |",
+            "",
+            "Not in Indigo:",
+            "",
+            "- `todo`: Indigo doesn't define it.",
+        ]
+        assert any(line.endswith(", 1 not in Indigo.") for line in lines)
 
     def test_no_drift_list_when_nothing_drifts(self, text):
         assert "Parameters that differ" not in text
