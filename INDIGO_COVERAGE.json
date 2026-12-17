@@ -4,15 +4,15 @@
     "total": 1205,
     "missing": 0,
     "empty": 0,
-    "not_implemented": 472,
+    "not_implemented": 361,
     "partial": 3,
-    "implemented": 710,
+    "implemented": 821,
     "not_in_indigo": 20,
-    "coverage": 0.5992,
+    "coverage": 0.6928,
     "drift": 1,
     "versions": {
-      "mapped": 30,
-      "enforced": 28,
+      "mapped": 50,
+      "enforced": 48,
       "not_enforceable": 2
     }
   },
@@ -3960,7 +3960,7 @@
         {
           "name": "configured",
           "kind": "property",
-          "status": "not_implemented",
+          "status": "implemented",
           "drift": []
         },
         {
@@ -3972,37 +3972,37 @@
         {
           "name": "protocol",
           "kind": "property",
-          "status": "not_implemented",
+          "status": "implemented",
           "drift": []
         },
         {
           "name": "model",
           "kind": "property",
-          "status": "not_implemented",
+          "status": "implemented",
           "drift": []
         },
         {
           "name": "subType",
           "kind": "property",
-          "status": "not_implemented",
+          "status": "implemented",
           "drift": []
         },
         {
           "name": "subModel",
           "kind": "property",
-          "status": "not_implemented",
+          "status": "implemented",
           "drift": []
         },
         {
           "name": "version",
           "kind": "property",
-          "status": "not_implemented",
+          "status": "implemented",
           "drift": []
         },
         {
           "name": "address",
           "kind": "property",
-          "status": "not_implemented",
+          "status": "implemented",
           "drift": []
         },
         {
@@ -4020,182 +4020,214 @@
         {
           "name": "errorState",
           "kind": "property",
-          "status": "not_implemented",
+          "status": "implemented",
           "drift": []
         },
         {
           "name": "displayStateId",
           "kind": "property",
-          "status": "not_implemented",
-          "drift": []
+          "status": "implemented",
+          "drift": [],
+          "added": "1.15",
+          "enforced": "1.15"
         },
         {
           "name": "displayStateValRaw",
           "kind": "property",
-          "status": "not_implemented",
-          "drift": []
+          "status": "implemented",
+          "drift": [],
+          "added": "1.15",
+          "enforced": "1.15"
         },
         {
           "name": "displayStateValUi",
           "kind": "property",
-          "status": "not_implemented",
-          "drift": []
+          "status": "implemented",
+          "drift": [],
+          "added": "1.15",
+          "enforced": "1.15"
         },
         {
           "name": "displayStateImageSel",
           "kind": "property",
-          "status": "not_implemented",
-          "drift": []
+          "status": "implemented",
+          "drift": [],
+          "added": "1.18",
+          "enforced": "1.18"
         },
         {
           "name": "states",
           "kind": "property",
-          "status": "not_implemented",
+          "status": "implemented",
           "drift": []
         },
         {
           "name": "buttonGroupCount",
           "kind": "property",
-          "status": "not_implemented",
+          "status": "implemented",
           "drift": []
         },
         {
           "name": "lastChanged",
           "kind": "property",
-          "status": "not_implemented",
+          "status": "implemented",
           "drift": []
         },
         {
           "name": "lastSuccessfulComm",
           "kind": "property",
-          "status": "not_implemented",
+          "status": "implemented",
           "drift": []
         },
         {
           "name": "batteryLevel",
           "kind": "property",
-          "status": "not_implemented",
-          "drift": []
+          "status": "implemented",
+          "drift": [],
+          "added": "1.9",
+          "enforced": "1.9"
         },
         {
           "name": "energyCurLevel",
           "kind": "property",
-          "status": "not_implemented",
-          "drift": []
+          "status": "implemented",
+          "drift": [],
+          "added": "1.9",
+          "enforced": "1.9"
         },
         {
           "name": "energyAccumTotal",
           "kind": "property",
-          "status": "not_implemented",
-          "drift": []
+          "status": "implemented",
+          "drift": [],
+          "added": "1.9",
+          "enforced": "1.9"
         },
         {
           "name": "energyAccumBaseTime",
           "kind": "property",
-          "status": "not_implemented",
-          "drift": []
+          "status": "implemented",
+          "drift": [],
+          "added": "1.11",
+          "enforced": "1.11"
         },
         {
           "name": "energyAccumTimeDelta",
           "kind": "property",
-          "status": "not_implemented",
-          "drift": []
+          "status": "implemented",
+          "drift": [],
+          "added": "1.11",
+          "enforced": "1.11"
         },
         {
           "name": "folderId",
           "kind": "property",
-          "status": "not_implemented",
+          "status": "implemented",
           "drift": []
         },
         {
           "name": "supportsOnState",
           "kind": "property",
-          "status": "not_implemented",
+          "status": "implemented",
           "drift": []
         },
         {
           "name": "supportsAllLightsOnOff",
           "kind": "property",
-          "status": "not_implemented",
+          "status": "implemented",
           "drift": []
         },
         {
           "name": "supportsAllOff",
           "kind": "property",
-          "status": "not_implemented",
+          "status": "implemented",
           "drift": []
         },
         {
           "name": "supportsStatusRequest",
           "kind": "property",
-          "status": "not_implemented",
+          "status": "implemented",
           "drift": []
         },
         {
           "name": "refreshFromServer",
           "kind": "method",
-          "status": "not_implemented",
+          "status": "implemented",
           "drift": []
         },
         {
           "name": "replaceOnServer",
           "kind": "method",
-          "status": "not_implemented",
+          "status": "implemented",
           "drift": []
         },
         {
           "name": "replacePluginPropsOnServer",
           "kind": "method",
-          "status": "not_implemented",
+          "status": "implemented",
           "drift": []
         },
         {
           "name": "replaceSharedPropsOnServer",
           "kind": "method",
-          "status": "not_implemented",
-          "drift": []
+          "status": "implemented",
+          "drift": [],
+          "added": "2.3",
+          "enforced": "2.3"
         },
         {
           "name": "setErrorStateOnServer",
           "kind": "method",
-          "status": "not_implemented",
+          "status": "implemented",
           "drift": []
         },
         {
           "name": "stateListOrDisplayStateIdChanged",
           "kind": "method",
-          "status": "not_implemented",
+          "status": "implemented",
           "drift": []
         },
         {
           "name": "updateStateOnServer",
           "kind": "method",
-          "status": "not_implemented",
-          "drift": []
+          "status": "implemented",
+          "drift": [],
+          "params": {
+            "uiValue": {
+              "added": "1.6",
+              "enforced": "1.6"
+            }
+          }
         },
         {
           "name": "updateStatesOnServer",
           "kind": "method",
-          "status": "not_implemented",
+          "status": "implemented",
           "drift": []
         },
         {
           "name": "updateStateImageOnServer",
           "kind": "method",
-          "status": "not_implemented",
-          "drift": []
+          "status": "implemented",
+          "drift": [],
+          "added": "1.18",
+          "enforced": "1.18"
         },
         {
           "name": "updateTimeStampOnServer",
           "kind": "method",
-          "status": "not_implemented",
-          "drift": []
+          "status": "implemented",
+          "drift": [],
+          "added": "1.7",
+          "enforced": "1.7"
         },
         {
           "name": "__iter__",
           "kind": "method",
-          "status": "not_implemented",
-          "drift": []
+          "status": "implemented",
+          "drift": [],
+          "added": "2.6",
+          "enforced": "2.6"
         }
       ]
     },
@@ -4207,19 +4239,19 @@
         {
           "name": "onState",
           "kind": "property",
-          "status": "not_implemented",
+          "status": "implemented",
           "drift": []
         },
         {
           "name": "buttonConfiguredCount",
           "kind": "property",
-          "status": "not_implemented",
+          "status": "implemented",
           "drift": []
         },
         {
           "name": "ledStates",
           "kind": "property",
-          "status": "not_implemented",
+          "status": "implemented",
           "drift": []
         }
       ]
@@ -4232,97 +4264,97 @@
         {
           "name": "brightness",
           "kind": "property",
-          "status": "not_implemented",
+          "status": "implemented",
           "drift": []
         },
         {
           "name": "defaultBrightness",
           "kind": "property",
-          "status": "not_implemented",
+          "status": "implemented",
           "drift": []
         },
         {
           "name": "onBrightensToDefaultToggle",
           "kind": "property",
-          "status": "not_implemented",
+          "status": "implemented",
           "drift": []
         },
         {
           "name": "onBrightensToLast",
           "kind": "property",
-          "status": "not_implemented",
+          "status": "implemented",
           "drift": []
         },
         {
           "name": "supportsColor",
           "kind": "property",
-          "status": "not_implemented",
+          "status": "implemented",
           "drift": []
         },
         {
           "name": "supportsRGB",
           "kind": "property",
-          "status": "not_implemented",
+          "status": "implemented",
           "drift": []
         },
         {
           "name": "supportsWhite",
           "kind": "property",
-          "status": "not_implemented",
+          "status": "implemented",
           "drift": []
         },
         {
           "name": "supportsTwoWhiteLevels",
           "kind": "property",
-          "status": "not_implemented",
+          "status": "implemented",
           "drift": []
         },
         {
           "name": "supportsWhiteTemperature",
           "kind": "property",
-          "status": "not_implemented",
+          "status": "implemented",
           "drift": []
         },
         {
           "name": "supportsRGBandWhiteSimultaneously",
           "kind": "property",
-          "status": "not_implemented",
+          "status": "implemented",
           "drift": []
         },
         {
           "name": "redLevel",
           "kind": "property",
-          "status": "not_implemented",
+          "status": "implemented",
           "drift": []
         },
         {
           "name": "greenLevel",
           "kind": "property",
-          "status": "not_implemented",
+          "status": "implemented",
           "drift": []
         },
         {
           "name": "blueLevel",
           "kind": "property",
-          "status": "not_implemented",
+          "status": "implemented",
           "drift": []
         },
         {
           "name": "whiteLevel",
           "kind": "property",
-          "status": "not_implemented",
+          "status": "implemented",
           "drift": []
         },
         {
           "name": "whiteLevel2",
           "kind": "property",
-          "status": "not_implemented",
+          "status": "implemented",
           "drift": []
         },
         {
           "name": "whiteTemperature",
           "kind": "property",
-          "status": "not_implemented",
+          "status": "implemented",
           "drift": []
         }
       ]
@@ -4335,31 +4367,37 @@
         {
           "name": "onState",
           "kind": "property",
-          "status": "not_implemented",
+          "status": "implemented",
           "drift": []
         },
         {
           "name": "allowOnStateChange",
           "kind": "property",
-          "status": "not_implemented",
-          "drift": []
+          "status": "implemented",
+          "drift": [],
+          "added": "1.6",
+          "enforced": "1.6"
         },
         {
           "name": "sensorValue",
           "kind": "property",
-          "status": "not_implemented",
-          "drift": []
+          "status": "implemented",
+          "drift": [],
+          "added": "1.6",
+          "enforced": "1.6"
         },
         {
           "name": "allowSensorValueChange",
           "kind": "property",
-          "status": "not_implemented",
-          "drift": []
+          "status": "implemented",
+          "drift": [],
+          "added": "1.6",
+          "enforced": "1.6"
         },
         {
           "name": "supportsSensorValue",
           "kind": "property",
-          "status": "not_implemented",
+          "status": "implemented",
           "drift": []
         }
       ]
@@ -4372,25 +4410,25 @@
         {
           "name": "onState",
           "kind": "property",
-          "status": "not_implemented",
+          "status": "implemented",
           "drift": []
         },
         {
           "name": "speedLevel",
           "kind": "property",
-          "status": "not_implemented",
+          "status": "implemented",
           "drift": []
         },
         {
           "name": "speedIndex",
           "kind": "property",
-          "status": "not_implemented",
+          "status": "implemented",
           "drift": []
         },
         {
           "name": "speedIndexCount",
           "kind": "property",
-          "status": "not_implemented",
+          "status": "implemented",
           "drift": []
         }
       ]
@@ -4403,181 +4441,181 @@
         {
           "name": "hvacMode",
           "kind": "property",
-          "status": "not_implemented",
+          "status": "implemented",
           "drift": []
         },
         {
           "name": "fanMode",
           "kind": "property",
-          "status": "not_implemented",
+          "status": "implemented",
           "drift": []
         },
         {
           "name": "coolSetpoint",
           "kind": "property",
-          "status": "not_implemented",
+          "status": "implemented",
           "drift": []
         },
         {
           "name": "heatSetpoint",
           "kind": "property",
-          "status": "not_implemented",
+          "status": "implemented",
           "drift": []
         },
         {
           "name": "temperatures",
           "kind": "property",
-          "status": "not_implemented",
+          "status": "implemented",
           "drift": []
         },
         {
           "name": "humidities",
           "kind": "property",
-          "status": "not_implemented",
+          "status": "implemented",
           "drift": []
         },
         {
           "name": "coolSetpoints",
           "kind": "property",
-          "status": "not_implemented",
+          "status": "implemented",
           "drift": []
         },
         {
           "name": "heatSetpoints",
           "kind": "property",
-          "status": "not_implemented",
+          "status": "implemented",
           "drift": []
         },
         {
           "name": "hvacOperationModeIsOff",
           "kind": "property",
-          "status": "not_implemented",
+          "status": "implemented",
           "drift": []
         },
         {
           "name": "hvacOperationModeIsHeat",
           "kind": "property",
-          "status": "not_implemented",
+          "status": "implemented",
           "drift": []
         },
         {
           "name": "hvacOperationModeIsCool",
           "kind": "property",
-          "status": "not_implemented",
+          "status": "implemented",
           "drift": []
         },
         {
           "name": "hvacOperationModeIsHeatCool",
           "kind": "property",
-          "status": "not_implemented",
+          "status": "implemented",
           "drift": []
         },
         {
           "name": "hvacOperationModeIsProgramHeat",
           "kind": "property",
-          "status": "not_implemented",
+          "status": "implemented",
           "drift": []
         },
         {
           "name": "hvacOperationModeIsProgramCool",
           "kind": "property",
-          "status": "not_implemented",
+          "status": "implemented",
           "drift": []
         },
         {
           "name": "hvacOperationModeIsProgramHeatCool",
           "kind": "property",
-          "status": "not_implemented",
+          "status": "implemented",
           "drift": []
         },
         {
           "name": "hvacFanModeIsAuto",
           "kind": "property",
-          "status": "not_implemented",
+          "status": "implemented",
           "drift": []
         },
         {
           "name": "hvacFanModeIsAlwaysOn",
           "kind": "property",
-          "status": "not_implemented",
+          "status": "implemented",
           "drift": []
         },
         {
           "name": "fanIsOn",
           "kind": "property",
-          "status": "not_implemented",
+          "status": "implemented",
           "drift": []
         },
         {
           "name": "coolIsOn",
           "kind": "property",
-          "status": "not_implemented",
+          "status": "implemented",
           "drift": []
         },
         {
           "name": "heatIsOn",
           "kind": "property",
-          "status": "not_implemented",
+          "status": "implemented",
           "drift": []
         },
         {
           "name": "temperatureInputsAll",
           "kind": "property",
-          "status": "not_implemented",
+          "status": "implemented",
           "drift": []
         },
         {
           "name": "humidityInputsAll",
           "kind": "property",
-          "status": "not_implemented",
+          "status": "implemented",
           "drift": []
         },
         {
           "name": "numTemperatureInputs",
           "kind": "property",
-          "status": "not_implemented",
+          "status": "implemented",
           "drift": []
         },
         {
           "name": "numHumidityInputs",
           "kind": "property",
-          "status": "not_implemented",
+          "status": "implemented",
           "drift": []
         },
         {
           "name": "supportsHvacOperationMode",
           "kind": "property",
-          "status": "not_implemented",
+          "status": "implemented",
           "drift": []
         },
         {
           "name": "supportsHvacFanMode",
           "kind": "property",
-          "status": "not_implemented",
+          "status": "implemented",
           "drift": []
         },
         {
           "name": "supportsCoolSetpoint",
           "kind": "property",
-          "status": "not_implemented",
+          "status": "implemented",
           "drift": []
         },
         {
           "name": "supportsHeatSetpoint",
           "kind": "property",
-          "status": "not_implemented",
+          "status": "implemented",
           "drift": []
         },
         {
           "name": "supportsTemperatureReporting",
           "kind": "property",
-          "status": "not_implemented",
+          "status": "implemented",
           "drift": []
         },
         {
           "name": "supportsHumidityReporting",
           "kind": "property",
-          "status": "not_implemented",
+          "status": "implemented",
           "drift": []
         }
       ]
@@ -4590,50 +4628,56 @@
         {
           "name": "activeZone",
           "kind": "property",
-          "status": "not_implemented",
+          "status": "implemented",
           "drift": []
         },
         {
           "name": "zoneCount",
           "kind": "property",
-          "status": "not_implemented",
+          "status": "implemented",
           "drift": []
         },
         {
           "name": "zoneEnableList",
           "kind": "property",
-          "status": "not_implemented",
-          "drift": []
+          "status": "implemented",
+          "drift": [],
+          "added": "1.13",
+          "enforced": "1.13"
         },
         {
           "name": "zoneNames",
           "kind": "property",
-          "status": "not_implemented",
+          "status": "implemented",
           "drift": []
         },
         {
           "name": "zoneMaxDurations",
           "kind": "property",
-          "status": "not_implemented",
+          "status": "implemented",
           "drift": []
         },
         {
           "name": "zoneScheduledDurations",
           "kind": "property",
-          "status": "not_implemented",
+          "status": "implemented",
           "drift": []
         },
         {
           "name": "pausedScheduleZone",
           "kind": "property",
-          "status": "not_implemented",
-          "drift": []
+          "status": "implemented",
+          "drift": [],
+          "added": "1.16",
+          "enforced": "1.16"
         },
         {
           "name": "pausedScheduleRemainingZoneDuration",
           "kind": "property",
-          "status": "not_implemented",
-          "drift": []
+          "status": "implemented",
+          "drift": [],
+          "added": "1.16",
+          "enforced": "1.16"
         }
       ]
     },
@@ -4645,49 +4689,49 @@
         {
           "name": "analogInputCount",
           "kind": "property",
-          "status": "not_implemented",
+          "status": "implemented",
           "drift": []
         },
         {
           "name": "binaryInputCount",
           "kind": "property",
-          "status": "not_implemented",
+          "status": "implemented",
           "drift": []
         },
         {
           "name": "sensorInputCount",
           "kind": "property",
-          "status": "not_implemented",
+          "status": "implemented",
           "drift": []
         },
         {
           "name": "binaryOutputCount",
           "kind": "property",
-          "status": "not_implemented",
+          "status": "implemented",
           "drift": []
         },
         {
           "name": "analogInputs",
           "kind": "property",
-          "status": "not_implemented",
+          "status": "implemented",
           "drift": []
         },
         {
           "name": "binaryInputs",
           "kind": "property",
-          "status": "not_implemented",
+          "status": "implemented",
           "drift": []
         },
         {
           "name": "sensorInputs",
           "kind": "property",
-          "status": "not_implemented",
+          "status": "implemented",
           "drift": []
         },
         {
           "name": "binaryOutputs",
           "kind": "property",
-          "status": "not_implemented",
+          "status": "implemented",
           "drift": []
         }
       ]

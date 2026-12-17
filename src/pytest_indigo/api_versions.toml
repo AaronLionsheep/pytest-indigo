@@ -143,3 +143,89 @@ note = "dict(schedule); the 3.7 page repeats it, see Q2"
 ["indigo.ActionGroupCmds.execute.event_data"]
 added = "3.7"
 source = "https://www.indigodomo.com/indigo/api_release_notes/3.7"
+
+["indigo.SensorDevice.sensorValue"]
+added = "1.6"
+source = "https://www.indigodomo.com/indigo/api_release_notes/1.6"
+
+["indigo.SensorDevice.allowOnStateChange"]
+added = "1.6"
+source = "https://www.indigodomo.com/indigo/api_release_notes/1.6"
+
+["indigo.SensorDevice.allowSensorValueChange"]
+added = "1.6"
+source = "https://www.indigodomo.com/indigo/api_release_notes/1.6"
+
+["indigo.Device.updateStateOnServer.uiValue"]
+added = "1.6"
+source = "https://www.indigodomo.com/indigo/api_release_notes/1.6"
+note = "optional uiValue argument"
+
+["indigo.Device.updateTimeStampOnServer"]
+added = "1.7"
+source = "https://www.indigodomo.com/indigo/api_release_notes/1.7"
+
+["indigo.Device.batteryLevel"]
+added = "1.9"
+source = "https://www.indigodomo.com/indigo/api_release_notes/1.9"
+
+["indigo.Device.energyCurLevel"]
+added = "1.9"
+source = "https://www.indigodomo.com/indigo/api_release_notes/1.9"
+note = "1.11 moves energy attrs from sensor to base Device; first added to devices in 1.9"
+
+["indigo.Device.energyAccumTotal"]
+added = "1.9"
+source = "https://www.indigodomo.com/indigo/api_release_notes/1.9"
+note = "see energyCurLevel note"
+
+["indigo.Device.energyAccumBaseTime"]
+added = "1.11"
+source = "https://www.indigodomo.com/indigo/api_release_notes/1.11"
+note = "page lists it as added to the base device object"
+
+["indigo.Device.energyAccumTimeDelta"]
+added = "1.11"
+source = "https://www.indigodomo.com/indigo/api_release_notes/1.11"
+note = "page lists it as added to the base device object"
+
+["indigo.SprinklerDevice.zoneEnableList"]
+added = "1.13"
+source = "https://www.indigodomo.com/indigo/api_release_notes/1.13"
+
+["indigo.Device.displayStateId"]
+added = "1.15"
+source = "https://www.indigodomo.com/indigo/api_release_notes/1.15"
+
+["indigo.Device.displayStateValRaw"]
+added = "1.15"
+source = "https://www.indigodomo.com/indigo/api_release_notes/1.15"
+
+["indigo.Device.displayStateValUi"]
+added = "1.15"
+source = "https://www.indigodomo.com/indigo/api_release_notes/1.15"
+
+["indigo.SprinklerDevice.pausedScheduleZone"]
+added = "1.16"
+source = "https://www.indigodomo.com/indigo/api_release_notes/1.16"
+
+["indigo.SprinklerDevice.pausedScheduleRemainingZoneDuration"]
+added = "1.16"
+source = "https://www.indigodomo.com/indigo/api_release_notes/1.16"
+
+["indigo.Device.displayStateImageSel"]
+added = "1.18"
+source = "https://www.indigodomo.com/indigo/api_release_notes/1.18"
+
+["indigo.Device.updateStateImageOnServer"]
+added = "1.18"
+source = "https://www.indigodomo.com/indigo/api_release_notes/1.18"
+
+["indigo.Device.replaceSharedPropsOnServer"]
+added = "2.3"
+source = "https://www.indigodomo.com/indigo/api_release_notes/2.3"
+
+["indigo.Device.__iter__"]
+added = "2.6"
+source = "https://www.indigodomo.com/indigo/api_release_notes/2.6"
+note = "dict(device); page says Device converts to a dict of properties and states"
