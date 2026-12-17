@@ -1,5 +1,23 @@
 # Changelog
 
+## [0.5.0](https://github.com/AaronLionsheep/pytest-indigo/compare/0.4.1...0.5.0) (2026-12-17)
+
+
+### Features
+
+* add --check and --update to the coverage audit, and run --check in CI ([#77](https://github.com/AaronLionsheep/pytest-indigo/issues/77)) ([de2b9c5](https://github.com/AaronLionsheep/pytest-indigo/commit/de2b9c5ccfb272cff01db958b95ad785f1ecc36c))
+* add the API version map and check it in the coverage audit ([#81](https://github.com/AaronLionsheep/pytest-indigo/issues/81)) ([674a1dd](https://github.com/AaronLionsheep/pytest-indigo/commit/674a1ddeb2879d67073fd11b799ffb68b300be34))
+* count members inherited from outside the mock's package as missing in the coverage audit ([#79](https://github.com/AaronLionsheep/pytest-indigo/issues/79)) ([4e0c5a1](https://github.com/AaronLionsheep/pytest-indigo/commit/4e0c5a1923003caa768d2a06837ac72c97c5c8c6))
+* gate parameters with [@min](https://github.com/min)_api_version(params=) ([#80](https://github.com/AaronLionsheep/pytest-indigo/issues/80)) ([a401566](https://github.com/AaronLionsheep/pytest-indigo/commit/a401566745eaddfad682546fbf707fb9d9e0bee2))
+* implement element collection lookups and device filters for indigo.devices ([#82](https://github.com/AaronLionsheep/pytest-indigo/issues/82)) ([b9f4984](https://github.com/AaronLionsheep/pytest-indigo/commit/b9f498470746d69fce222397ce50ab474681ba2c))
+* match PluginBase to Indigo's plugin_base.py ([#73](https://github.com/AaronLionsheep/pytest-indigo/issues/73)) ([c2e1eb8](https://github.com/AaronLionsheep/pytest-indigo/commit/c2e1eb8b56a6269a93ccfdd2f108d629212452d0))
+
+
+### Miscellaneous Chores
+
+* **deps:** update googleapis/release-please-action digest to 551209b ([#84](https://github.com/AaronLionsheep/pytest-indigo/issues/84)) ([bc69820](https://github.com/AaronLionsheep/pytest-indigo/commit/bc698205905077c87c332693cb1f7558c456d5b1))
+* **deps:** update marocchino/sticky-pull-request-comment action to v4.0.2 ([#85](https://github.com/AaronLionsheep/pytest-indigo/issues/85)) ([f8aea62](https://github.com/AaronLionsheep/pytest-indigo/commit/f8aea62fca06c983febfdde9f16ae153e5ebbf09))
+
 ## [0.4.1](https://github.com/AaronLionsheep/pytest-indigo/compare/0.4.0...0.4.1) (2026-12-13)
 
 
